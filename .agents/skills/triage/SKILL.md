@@ -66,10 +66,14 @@ Show counts and a one-line summary per issue. Let the maintainer pick.
 
 3. **Reproduce (bugs only).** Before any grilling, attempt reproduction: read the reporter's steps, trace the relevant code, run tests or commands. Report what happened — successful repro with code path, failed repro, or insufficient detail (a strong `needs-info` signal). A confirmed repro makes a much stronger agent brief.
 
-4. **Grill (if needed).** If the issue needs fleshing out, run a `/grill-with-docs` session.
+4. **Grill (mandatory for `ready-for-agent`).** Run `/grill-with-docs` in **triage mode** (see that skill for the 3-phase panel definition). Pass the full issue body and codebase context as the plan under review. The grill produces:
+   - A completed 3-phase sign-off (strategic rationale → employee assignment → quality spec)
+   - An ADR filed to `docs/adr/` in the relevant codebase repo
+
+   Do not proceed to step 5 until both outputs exist.
 
 5. **Apply the outcome:**
-   - `ready-for-agent` — post an agent brief comment ([AGENT-BRIEF.md](AGENT-BRIEF.md)).
+   - `ready-for-agent` — post an agent brief comment ([AGENT-BRIEF.md](AGENT-BRIEF.md)) including `**Assigned employee:**`, `**Model:**`, and `**ADR:**` (path to the ADR written during the grill). This label may only be applied after a completed grill session.
    - `ready-for-human` — same structure as an agent brief, but note why it can't be delegated (judgment calls, external access, design decisions, manual testing).
    - `needs-info` — post triage notes (template below).
    - `wontfix` (bug) — polite explanation, then close.
@@ -78,7 +82,7 @@ Show counts and a one-line summary per issue. Let the maintainer pick.
 
 ## Quick state override
 
-If the maintainer says "move #42 to ready-for-agent", trust them and apply the role directly. Confirm what you're about to do (role changes, comment, close), then act. Skip grilling. If moving to `ready-for-agent` without a grilling session, ask whether they want to write an agent brief.
+`ready-for-agent` requires a completed grill session — do not apply it without one. If the maintainer force-moves an issue to `ready-for-agent`, warn them: "This issue hasn't been grilled. `/delegate-issue` will skip it. Do you want to run a grill session now?" If they confirm skip, apply the label but add a comment noting the grill was bypassed.
 
 ## Needs-info template
 
