@@ -54,6 +54,14 @@
       ],
       "type": "stdio"
     },
+    "freecad": {
+      "command": "powershell.exe",
+      "args": [
+        "-Command",
+        "& \"$env:USERPROFILE\\.local\\bin\\uvx.exe\" freecad-mcp"
+      ],
+      "type": "stdio"
+    },
     "github": {
       "command": "bash",
       "args": [
