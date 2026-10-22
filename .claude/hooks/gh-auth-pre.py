@@ -33,6 +33,8 @@ def mounted_submodule_paths() -> list[tuple[str, Path]]:
     raw = json.loads(submodules_file.read_text())
     results = []
     for name, entry in raw.items():
+        if entry.get("upstream"):
+            continue  # third-party repo we only pull from — nothing of ours to push
         path = AWI_ROOT / entry.get("path", "")
         if path.exists() and any(path.iterdir()):
             results.append((name, path))
