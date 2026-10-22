@@ -97,7 +97,21 @@ Update `_data/users/current-user.json` (see format below). Load and display sess
    ```bash
    gh auth status
    ```
-   If not authenticated, prompt: "Run `! gh auth login` in the terminal to authenticate, then re-run /awi-user."
+   If the person logging in is already the active account, go to step 2. Otherwise —not authenticated, or the active account belongs to someone else— authenticate them **from the browser**. Never send them to a terminal: `gh auth login` is interactive and `! gh auth login` from the chat has no TTY to prompt on.
+
+   Start the device flow in the background (`run_in_background: true`) with every option passed as a flag, so `gh` asks nothing:
+   ```bash
+   gh auth login --hostname github.com --git-protocol https --web < /dev/null > <scratchpad>/gh-login.log 2>&1
+   ```
+   Read the log for the one-time code, then give the operator:
+   ```
+   1. Abrí https://github.com/login/device
+   2. Si GitHub muestra otra cuenta, cerrá esa sesión y entrá con la tuya.
+   3. Pegá el código: <XXXX-XXXX>
+   4. Apretá "Authorize GitHub CLI".
+   El código vence en ~15 minutos.
+   ```
+   Wait for the background task to finish — it exits when they authorize. `gh` keeps every account it was given and makes the new one active; to return to a previous one: `gh auth switch --user <login>`. If the task fails or the code expires, start it again for a fresh code.
 
 2. Get user info:
    ```bash
