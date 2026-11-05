@@ -13,11 +13,11 @@ Generate a plan for the current quarter from vault contents.
 
 Before accessing any agenda files:
 
-1. Read `_data/users/current-user.md`
-2. Extract the `user:` field — this is `<user-root>` (e.g. `_data/users/42481462/`)
+1. Read `_data/users/current-user.json`
+2. Extract the `user` field — this is `<user-root>` (e.g. `_data/users/42481462/`)
 3. `<agenda-base>` = `<user-root>agenda/`
 
-If `current-user.md` does not exist: stop and tell the operator to run `/awi:user-login`.
+If `current-user.json` does not exist: stop and tell the operator to run `/awi:user-login`.
 
 ---
 

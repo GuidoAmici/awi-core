@@ -18,7 +18,7 @@
 
 1. Ensure task has `due: YYYY-MM-DD` in frontmatter
 2. Check date format matches exactly (no spaces, ISO format)
-3. Verify task is in `<user-root>agenda/tasks/` (resolved from `_data/users/current-user.md`)
+3. Verify task is in `<user-root>agenda/tasks/` (resolved from `_data/users/current-user.json`)
 
 ---
 

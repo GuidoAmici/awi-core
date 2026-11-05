@@ -70,14 +70,14 @@ Use Obsidian wiki-style links `[[slug]]` in the markdown body to connect entitie
 
 When creating a task linked to a project, update the project file to include `[[task-slug]]`. Same for project → person links.
 
-Check if person/project already exists before creating (use Glob on `<agenda-base>` subfolders, resolved from `current-user.md`). Use Read before editing existing files.
+Check if person/project already exists before creating (use Glob on `<agenda-base>` subfolders, resolved from `current-user.json`). Use Read before editing existing files.
 
 ## File Paths
 
 Resolve the agenda base path before writing any file:
 
-1. Read `_data/users/current-user.md`
-2. Extract the `user:` field (e.g. `_data/users/42481462/`)
+1. Read `_data/users/current-user.json`
+2. Extract the `user` field (e.g. `_data/users/42481462/`)
 3. Append `agenda/` — this is `<agenda-base>`
 
 Then file under `<agenda-base>`:
@@ -86,7 +86,7 @@ Then file under `<agenda-base>`:
 - People → `<agenda-base>people/<slug>.md`
 - Ideas → `<agenda-base>ideas/<slug>.md`
 
-If `current-user.md` does not exist, stop and tell the operator to run `/awi:user-login`.
+If `current-user.json` does not exist, stop and tell the operator to run `/awi:user-login`.
 
 ## Product/App/Feature References
 
