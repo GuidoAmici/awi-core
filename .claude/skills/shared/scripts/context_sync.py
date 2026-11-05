@@ -101,7 +101,7 @@ def pull_one(r: Repo) -> Result:
     en un estado del que hay que salir con comandos de git.
     """
     if not (r.path / ".git").exists():
-        return Result(r.name, "sin-clonar", "corré /awi-initialize")
+        return Result(r.name, "sin-clonar", "corré /awi:init")
 
     # Rebasear la rama activa sobre otra reescribe el trabajo de quien la abrió.
     # El guard va antes del fetch: no hay nada que traer a un repo que no vamos a

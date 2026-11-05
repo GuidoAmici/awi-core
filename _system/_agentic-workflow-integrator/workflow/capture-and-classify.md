@@ -12,7 +12,7 @@ How raw input becomes structured vault data.
 
 | Trigger | Use when |
 |---|---|
-| `/new <text>` | Quick natural-language capture during the day |
+| `/awi:new <text>` | Quick natural-language capture during the day |
 | Direct message | Describing a task, project, or situation conversationally |
 | Paste / upload | Dropping in an email, screenshot, or doc to extract from |
 
@@ -63,13 +63,13 @@ Rate classification confidence 0.0–1.0 before committing:
 
 ## Quick capture shorthand
 
-`/new` parses natural language automatically:
+`/awi:new` parses natural language automatically:
 
 ```
-/new call Ana about pricing proposal by Thursday
+/awi:new call Ana about pricing proposal by Thursday
 → task: call-ana-pricing-proposal.md (due: Thursday)
 → person: ana.md (created if missing)
 
-/new new project: migrate auth to SSO, involves backend and consumer panel
+/awi:new new project: migrate auth to SSO, involves backend and consumer panel
 → project: migrate-auth-sso.md (linked to relevant product/app)
 ```

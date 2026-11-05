@@ -14,7 +14,7 @@
 
 ---
 
-## Tasks not appearing in /today
+## Tasks not appearing in /awi:today
 
 1. Ensure task has `due: YYYY-MM-DD` in frontmatter
 2. Check date format matches exactly (no spaces, ISO format)
@@ -36,7 +36,7 @@ AWI repos are plain clones, not submodules — see ADR 0009. If a path rename le
 fix its `path` in `user-submodules.json` (or its entry in the org's `codebases.json`) and re-run:
 
 ```bash
-/awi-initialize
+/awi:init
 ```
 
 The old directory is left where it was; move or delete it yourself once you have checked it holds

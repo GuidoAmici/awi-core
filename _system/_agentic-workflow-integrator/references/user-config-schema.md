@@ -1,12 +1,12 @@
 ---
-affects: awi-user, today
+affects: awi:user, awi:today
 ---
 
 # user-config.json — Schema Reference
 
 Each AWI user has a `user-config.json` file at `_data/users/<github-id>/user-config.json`.
 
-This file is **written at user setup/config time** by the user management skill (`/awi-user`).
+This file is **written at user setup/config time** by the user management skill (`/awi:user`).
 Everything else reads it and never modifies it.
 
 ---
@@ -29,7 +29,7 @@ Everything else reads it and never modifies it.
 **Required:** no
 **Default:** `"00:00:00"`
 
-The time at which a new working day begins. `/today` uses it to resolve the working date: the
+The time at which a new working day begins. `/awi:today` uses it to resolve the working date: the
 calendar date whose `day_start_hour` most recently passed. Someone who habitually works past
 midnight sets this to, say, `"06:00:00"`, so a 2am session still files under the previous day.
 

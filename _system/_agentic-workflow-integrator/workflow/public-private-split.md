@@ -30,7 +30,7 @@ By `.gitignore` — not by a sync script, and not by merge strategy:
 ```gitignore
 _data/                      # every instance's private data
 user-submodules.json        # the manifest: what this operator materialises
-_system/agency-agents/      # materialised by /awi-initialize
+_system/agency-agents/      # materialised by /awi:init
 ```
 
 Ignoring beats mirroring because there is nothing to keep in step: the private paths never enter the index, so they cannot leak through an accidental `git add -A`.
@@ -55,8 +55,8 @@ They are declared in `_data/users/<github-id>/user-submodules.json` and operated
 ## Setup for a new operator
 
 1. Fork or clone `awi-core`
-2. Run `/awi-introduction` — links the GitHub account and creates the `my-awi-user` repo
-3. Run `/awi-initialize` — clones every repo the manifest declares active
+2. Run `/awi:introduction` — links the GitHub account and creates the `my-awi-user` repo
+3. Run `/awi:init` — clones every repo the manifest declares active
 
 No sync path to configure: there is no second repo to mirror to.
 

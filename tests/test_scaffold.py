@@ -141,7 +141,7 @@ def test_registrar_es_idempotente(tmp_path):
 
 
 def test_registrar_sin_manifiesto_falla_diciendo_qué_hacer(tmp_path):
-    with pytest.raises(scaffold.ScaffoldFallido, match="awi-user"):
+    with pytest.raises(scaffold.ScaffoldFallido, match="awi:user"):
         scaffold.registrar("x", "url", tmp_path / "no-existe.json")
 
 
@@ -312,7 +312,7 @@ def test_las_skills_retiradas_no_estan():
 def test_la_skill_que_queda_usa_el_modulo_compartido():
     from paths import AWI_ROOT
 
-    fuente = (AWI_ROOT / ".claude/skills/awi-org/scripts/init_org.py").read_text()
+    fuente = (AWI_ROOT / ".claude/skills/awi:org/scripts/init_org.py").read_text()
 
     assert "import scaffold" in fuente
     assert "AGENDA_FOLDERS" not in fuente, "volvió a tener la mecánica adentro"

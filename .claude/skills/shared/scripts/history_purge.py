@@ -9,7 +9,7 @@ Envuelve `git-filter-repo`. Lo que aporta sobre invocarlo a mano son tres cosas:
    con el criterio que la motivó no es una purga, es una esperanza.
 3. **Trabaja sobre un espejo**, nunca sobre el repo del operador. El repo
    original queda intacto hasta que el operador decida empujar el resultado —
-   el mismo criterio de rescatar en vez de destruir que ya tiene /awi-update.
+   el mismo criterio de rescatar en vez de destruir que ya tiene /awi:update.
 
 Distingue dos clases de hallazgo, porque no merecen la misma respuesta:
 
@@ -206,7 +206,7 @@ def describir_resultado(r: Resultado) -> str:
             f"  git -C {r.espejo} remote add origin <url>",
             f"  git -C {r.espejo} push --force --mirror origin",
             "",
-            "Y en cada instancia, /awi-update trae el historial nuevo.",
+            "Y en cada instancia, /awi:update trae el historial nuevo.",
             "",
             ha.LIMITE,
         ]

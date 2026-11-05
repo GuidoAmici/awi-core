@@ -10,9 +10,9 @@ Lo que lo distingue de una carpeta de notas es que **el agente sabe dónde va ca
 
 ## Qué hace
 
-- **Captura y archiva.** `/new reunión con Sara el viernes sobre el Q2` crea la nota de persona, la tarea y el enlace al proyecto en el workspace que corresponde.
-- **Planifica.** `/today`, `/week`, `/quarter` y `/year` arman el plan desde lo que vence y lo que está activo, y `/wrap-session` cierra la sesión dejando los hilos abiertos anotados.
-- **Trabaja el tracker.** Los issues viven en GitHub, distribuidos por alcance: el repo del codebase, el workspace de la org, o `my-awi-user` para lo que cruza organizaciones. `/triage` los mueve por la máquina de estados y `/delegate-issue` despacha los que quedaron listos.
+- **Captura y archiva.** `/awi:new reunión con Sara el viernes sobre el Q2` crea la nota de persona, la tarea y el enlace al proyecto en el workspace que corresponde.
+- **Planifica.** `/awi:today`, `/awi:week`, `/awi:quarter` y `/awi:year` arman el plan desde lo que vence y lo que está activo, y `/awi:wrap-session` cierra la sesión dejando los hilos abiertos anotados.
+- **Trabaja el tracker.** Los issues viven en GitHub, distribuidos por alcance: el repo del codebase, el workspace de la org, o `my-awi-user` para lo que cruza organizaciones. `/awi:triage` los mueve por la máquina de estados y `/awi:delegate-issue` despacha los que quedaron listos.
 - **Sincroniza el contexto entre operadores.** Traer y publicar las agendas de org no se pregunta: está anclado como paso de las skills que abren y cierran cada momento.
 
 ---
@@ -39,10 +39,10 @@ claude
 Y adentro de la sesión:
 
 ```
-/awi-introduction
+/awi:introduction
 ```
 
-Es un solo comando: explica qué es AWI, vincula tu cuenta de GitHub, toma tus preferencias, scaffoldea el repo y te deja en `/today`. Después, `/awi-initialize` clona todo lo que tu manifiesto declare.
+Es un solo comando: explica qué es AWI, vincula tu cuenta de GitHub, toma tus preferencias, scaffoldea el repo y te deja en `/awi:today`. Después, `/awi:init` clona todo lo que tu manifiesto declare.
 
 ### El plugin de formato
 
@@ -62,7 +62,7 @@ Ver [`plugins/answerable/`](plugins/answerable/).
 30 skills. La lista completa, agrupada por momento de uso, está en
 [`tables/skills.md`](_system/_agentic-workflow-integrator/tables/skills.md).
 
-El día típico son cuatro: `/today` para abrir, `/new` durante, `/break` para cortar, `/wrap-session` para cerrar.
+El día típico son cuatro: `/awi:today` para abrir, `/awi:new` durante, `/awi:break` para cortar, `/awi:wrap-session` para cerrar.
 
 ---
 
