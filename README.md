@@ -12,7 +12,7 @@ Lo que lo distingue de una carpeta de notas es que **el agente sabe dónde va ca
 
 - **Captura y archiva.** `/awi:new reunión con Sara el viernes sobre el Q2` crea la nota de persona, la tarea y el enlace al proyecto en el workspace que corresponde.
 - **Planifica.** `/awi:today`, `/awi:week`, `/awi:quarter` y `/awi:year` arman el plan desde lo que vence y lo que está activo, y `/awi:wrap-session` cierra la sesión dejando los hilos abiertos anotados.
-- **Trabaja el tracker.** Los issues viven en GitHub, distribuidos por alcance: el repo del codebase, el workspace de la org, o `my-awi-user` para lo que cruza organizaciones. `/awi:triage` los mueve por la máquina de estados y `/awi:delegate-issue` despacha los que quedaron listos.
+- **Trabaja el tracker.** Los issues viven en GitHub, distribuidos por alcance: el repo del codebase, el workspace de la org, o `my-awi-user` para lo que cruza organizaciones. `/awi:triage-issue` los mueve por la máquina de estados y `/awi:delegate-issue` despacha los que quedaron listos.
 - **Sincroniza el contexto entre operadores.** Traer y publicar las agendas de org no se pregunta: está anclado como paso de las skills que abren y cierran cada momento.
 
 ---
@@ -44,6 +44,8 @@ Y adentro de la sesión:
 
 Es un solo comando: explica qué es AWI, vincula tu cuenta de GitHub, toma tus preferencias, scaffoldea el repo y te deja en `/awi:today`. Después, `/awi:init` clona todo lo que tu manifiesto declare.
 
+**AWI corre en Linux, macOS y WSL.** No se puede clonar en Windows nativo: los directorios de skills llevan `:` en el nombre, y NTFS no lo admite. Ver [ADR 0027](docs/adr/0027-las-skills-se-llaman-awi-por-su-directorio.md).
+
 ### El plugin de formato
 
 Las reglas de **cómo escribe el agente** salieron a un plugin aparte, porque valen en cualquier sesión y no sólo acá:
@@ -59,10 +61,10 @@ Ver [`plugins/answerable/`](plugins/answerable/).
 
 ## Comandos
 
-30 skills. La lista completa, agrupada por momento de uso, está en
+38 skills, todas bajo `/awi:`. La lista completa, agrupada por momento de uso, está en
 [`tables/skills.md`](_system/_agentic-workflow-integrator/tables/skills.md).
 
-El día típico son cuatro: `/awi:today` para abrir, `/awi:new` durante, `/awi:break` para cortar, `/awi:wrap-session` para cerrar.
+El día típico son cuatro: `/awi:today` para abrir, `/awi:new` durante, `/awi:break-start` para cortar, `/awi:wrap-session` para cerrar.
 
 ---
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-check_plan.py — Plan view TUI for /awi:today Check mode.
+check_plan.py — Plan view TUI for /awi:today-plan.
 
 Reads today_issues.py JSON from stdin. Displays plan with interactive actions.
 Outputs JSON to stdout on exit.
@@ -438,7 +438,7 @@ def main() -> None:
         sys.exit(1)
 
     if data.get("state") == "needs_checkin":
-        sys.stderr.write("check_plan: no check-in yet — run Start mode first\n")
+        sys.stderr.write("check_plan: no check-in yet — run /awi:today-start first\n")
         sys.exit(1)
 
     tty_fd    = os.open("/dev/tty", os.O_RDWR)
