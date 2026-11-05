@@ -202,10 +202,10 @@ def fetch_all_issues(
     labels            — only issues carrying every one of these labels.
     include_personal  — whether to also read the operator's personal repo.
     include_comments  — attach each issue's comments; off by default because
-                        only /delegate-issue needs them and they are bulky.
+                        only /awi:delegate-issue needs them and they are bulky.
     include_codebases — also read each org's active codebase repos. Off by
-                        default: /today plans from the org trackers, and a
-                        codebase backlog would bury them; /delegate-issue needs
+                        default: /awi:today plans from the org trackers, and a
+                        codebase backlog would bury them; /awi:delegate-issue needs
                         it, because ready-for-agent work lives in the codebases.
 
     Returns (issues, errors). One unreachable tracker degrades that tracker

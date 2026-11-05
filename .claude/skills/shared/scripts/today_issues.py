@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-today_issues.py — Data layer for /today skill.
+today_issues.py — Data layer for /awi:today skill.
 
 Reads the daily file's state, fetches GitHub Issues through fetch_issues.py,
 computes the time budget. Outputs JSON to stdout. Claude reads output and routes.

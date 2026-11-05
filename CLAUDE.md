@@ -47,7 +47,7 @@ Cada stack son ~1,7 GiB y 11 contenedores dentro de la misma VM de WSL donde cor
 
 ## Contexto compartido
 
-Traer y publicar el contexto de los repos materializados **no se pregunta**: cada momento está anclado como paso numerado de la skill que lo abre —`/today`, `/triage`, `/delegate-issue`, `/break`, `/wrap-session`— y la mecánica vive en `context_sync.py`. Alcanza a agendas y documentación, nunca a los codebases. Los estados `conflicto`, `sensible` y `otra-rama` los decide el operador: [`docs/agents/contexto-compartido.md`](docs/agents/contexto-compartido.md).
+Traer y publicar el contexto de los repos materializados **no se pregunta**: cada momento está anclado como paso numerado de la skill que lo abre —`/awi:today`, `/awi:triage`, `/awi:delegate-issue`, `/awi:break`, `/awi:wrap-session`— y la mecánica vive en `context_sync.py`. Alcanza a agendas y documentación, nunca a los codebases. Los estados `conflicto`, `sensible` y `otra-rama` los decide el operador: [`docs/agents/contexto-compartido.md`](docs/agents/contexto-compartido.md).
 
 ## Agent skills
 
@@ -83,7 +83,7 @@ Toda decisión de arquitectura o cambio de convención va como output en `<user-
 
 Cada `_data/organizations/<name>/` y cada `_data/users/<github-id>/` es **un repo de git aparte**, declarado en `user-submodules.json` y materializado por `git clone`. Nada en AWI es un submódulo — ver [ADR 0009](docs/adr/0009-manifiestos-json-en-lugar-de-submodulos.md). `_data/` está en `.gitignore` por corrección, no por higiene: sin eso un `git add -A` en la raíz se traga los hijos como repos embebidos.
 
-`/awi-org <name>` scaffoldea una organización nueva y la registra.
+`/awi:org <name>` scaffoldea una organización nueva y la registra.
 
 ## Referencia
 
@@ -100,4 +100,4 @@ Cada `_data/organizations/<name>/` y cada `_data/users/<github-id>/` es **un rep
 
 ## Cierre de sesión
 
-Corré `/wrap-session`. Cierra los hilos abiertos, guarda las observaciones sobre el operador en `<user-root>agenda/user-profile-inference/`, publica el contexto compartido y reporta.
+Corré `/awi:wrap-session`. Cierra los hilos abiertos, guarda las observaciones sobre el operador en `<user-root>agenda/user-profile-inference/`, publica el contexto compartido y reporta.

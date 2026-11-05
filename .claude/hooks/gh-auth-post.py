@@ -6,7 +6,7 @@ current-user.json, scaffolds a new AWI user if needed, and materialises whatever
 that user wants on disk.
 
 Nothing here is a submodule — see ADR 0009. The user's repo is cloned like any
-other entry, and re-materialising delegates to /awi-initialize so there is a
+other entry, and re-materialising delegates to /awi:init so there is a
 single code path for it.
 """
 
@@ -22,7 +22,7 @@ from paths import AWI_ROOT, USERS_DIR, USER_SUBMODULES_FILE
 
 INIT_SCRIPT = (
     Path(__file__).resolve().parents[1]
-    / "skills" / "awi-initialize" / "scripts" / "init_orgs.py"
+    / "skills" / "awi:init" / "scripts" / "init_orgs.py"
 )
 
 
@@ -103,7 +103,7 @@ def scaffold_user(github_id: str, login: str) -> None:
 def reinit_submodules(github_id: str) -> None:
     """Materialise whatever the new user wants on disk.
 
-    Delegates to /awi-initialize rather than reimplementing it, so the clone and
+    Delegates to /awi:init rather than reimplementing it, so the clone and
     manifest logic has exactly one home.
     """
     if not (USERS_DIR / github_id / USER_SUBMODULES_FILE).exists():

@@ -29,7 +29,7 @@ from pathlib import Path
 import sensitive_scan as ss
 
 #: Dónde viven los hooks de git de AWI. Versionados, así que llegan con el
-#: harness: una instancia que hace /awi-update recibe la prevención.
+#: harness: una instancia que hace /awi:update recibe la prevención.
 HOOKS_RELDIR = ".claude/hooks/git"
 
 #: Marca y registro viven en .git/, que nunca se versiona. Un registro de
@@ -179,7 +179,7 @@ def formatear(reporte: ss.Reporte, previos: list[str]) -> str:
 def instalar(repo: Path) -> str:
     """Apunta core.hooksPath al directorio versionado. Idempotente.
 
-    Es config local, así que un clon nuevo no la trae: la llama /awi-update, que
+    Es config local, así que un clon nuevo no la trae: la llama /awi:update, que
     ya es el camino por el que el harness llega a una instancia.
     """
     actual = subprocess.run(

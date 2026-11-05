@@ -92,7 +92,7 @@ def descubrir(awi_root: Path) -> list[Persona]:
     if not raiz.is_dir():
         raise ArbolAusente(
             f"no está materializado {raiz}. Es un repo upstream declarado en el "
-            "manifiesto: corré /awi-initialize."
+            "manifiesto: corré /awi:init."
         )
 
     personas: list[Persona] = []

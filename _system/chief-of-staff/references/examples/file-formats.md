@@ -49,7 +49,7 @@ Description of what needs to be done.
 
 **Duration format:**
 - Use `Xm` for minutes, `Xh` for hours, or `XhYm` for mixed (e.g. `15m`, `1h`, `2h30m`)
-- This is an estimate — used by `/today` to calculate whether the day is overloaded before it starts
+- This is an estimate — used by `/awi:today` to calculate whether the day is overloaded before it starts
 
 ## Project
 
@@ -205,8 +205,8 @@ grep -rn "supersedes" -A5 _data/*/*/agenda --include=*.md | grep "<slug-del-docu
 ---
 type: daily
 date: YYYY-MM-DD
-checked-in: true | false   # true = /today-start was run; false = file created through work (wrap-session, etc.)
-checked-out: true | false  # true = /today-end was run; false = day was not formally closed
+checked-in: true | false   # true = /awi:today-start was run; false = file created through work (wrap-session, etc.)
+checked-out: true | false  # true = /awi:today-end was run; false = day was not formally closed
 ---
 
 # Day, Month DD

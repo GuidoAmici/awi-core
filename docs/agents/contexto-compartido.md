@@ -12,11 +12,11 @@ Por eso cada momento está **anclado como paso de la skill que lo abre**, y acá
 
 | Momento | Qué | Anclado en |
 |---|---|---|
-| Abrir o refrescar el día | traer | `/today` |
-| Antes de leer el tracker | traer | `/triage`, `/delegate-issue` |
-| Empezar un descanso | publicar | `/break <motivo>` |
-| Volver de un descanso | traer | `/break back` |
-| Cerrar la sesión | publicar | `/wrap-session` |
+| Abrir o refrescar el día | traer | `/awi:today` |
+| Antes de leer el tracker | traer | `/awi:triage`, `/awi:delegate-issue` |
+| Empezar un descanso | publicar | `/awi:break <motivo>` |
+| Volver de un descanso | traer | `/awi:break back` |
+| Cerrar la sesión | publicar | `/awi:wrap-session` |
 
 Si estás en uno de esos momentos y la skill no corrió el paso, corrélo igual. La tabla manda sobre el archivo.
 
@@ -60,5 +60,5 @@ Decíselo y preguntá. Mergear, abrir un PR o cambiar de rama son decisiones del
 # Qué no entra en este ciclo
 
 - **Los codebases.** Su contenido no es contexto que se pasa entre operadores: es código. Avanza en su propia sesión, con el desarrollador mirando, y por eso ni se trae ni se publica automáticamente. `status` los lista igual —enterarse de que hay trabajo sin publicar es útil— pero no los toca, y `push --repo <codebase>` falla con una explicación. Si estás **en** esa sesión de desarrollo y el operador lo pide, `--con-codebases` los habilita.
-- **El harness.** Se actualiza con `/awi-update`, que es otra cosa: ahí el operador es consumidor y no coautor. En la instancia del mantenedor, donde el harness sí se edita, sus commits se publican como cualquier otro trabajo terminado — con git, no con este ciclo.
+- **El harness.** Se actualiza con `/awi:update`, que es otra cosa: ahí el operador es consumidor y no coautor. En la instancia del mantenedor, donde el harness sí se edita, sus commits se publican como cualquier otro trabajo terminado — con git, no con este ciclo.
 - **Los repos `upstream`.** Son dependencias, no contexto ([ADR 0012](../adr/0012-contextos-flotan-dependencias-pinean.md)), y su política de versionado es distinta.

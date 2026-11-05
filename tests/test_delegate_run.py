@@ -22,7 +22,7 @@ import delegate_profile as dp
 import delegate_trace as dt
 from paths import AWI_ROOT
 
-LANZADOR = AWI_ROOT / ".claude/skills/delegate-issue/scripts/delegate_run.py"
+LANZADOR = AWI_ROOT / ".claude/skills/awi:delegate-issue/scripts/delegate_run.py"
 SHARED = AWI_ROOT / ".claude/skills/shared/scripts"
 
 

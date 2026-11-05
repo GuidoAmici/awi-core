@@ -30,7 +30,7 @@ Download from [obsidian.md/download](https://obsidian.md/download). Free for per
 ```bash
 git clone https://github.com/GuidoAmici/awi.git
 cd awi
-# Nothing here is a submodule: /awi-initialize clones what the manifest declares
+# Nothing here is a submodule: /awi:init clones what the manifest declares
 ```
 
 ## Step 4: Open as Obsidian Vault
@@ -48,13 +48,13 @@ claude
 
 Then run:
 ```
-/awi-user-create <your-username>
+/awi:user-create <your-username>
 ```
 
 Follow the interactive prompts (full name, role, working style, preferences). When done:
 
 ```
-/awi-user-login <your-username>
+/awi:user-login <your-username>
 ```
 
 ## Step 6: Configure Your Context (Optional)
