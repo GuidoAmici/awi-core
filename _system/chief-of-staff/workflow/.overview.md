@@ -33,7 +33,7 @@ awi/                            ← AWI engine (this repo)
       agenda/                   ← tasks, projects, daily, outputs, people, ideas
       documentation/            ← writing-style, business-profile
       codebase/                 ← personal code repos
-    <name>/                     ← company/client instance (created by /awi-initialize)
+    <name>/                     ← company/client instance (created by /awi:init)
       agenda/                   ← company tasks, projects, outputs
       documentation/
         wiki/                   ← company wiki, its own clone
@@ -47,17 +47,17 @@ awi/                            ← AWI engine (this repo)
 
 ```
 Morning
-  └── /today-start      → check-in: energy, schedule, commitments
-  └── /today            → generates time-bounded plan from selected tasks
+  └── /awi:today-start      → check-in: energy, schedule, commitments
+  └── /awi:today            → generates time-bounded plan from selected tasks
 
 During the day
-  └── /new <capture>    → classifies input and files it in the right folder
+  └── /awi:new <capture>    → classifies input and files it in the right folder
   └── /delegate <task>  → forks an autonomous agent for background work
-  └── /break <motive>   → logs break time for accurate work tracking
+  └── /awi:break <motive>   → logs break time for accurate work tracking
 
 End of day
-  └── /today-end        → day retrospective vs plan
-  └── /wrap-session     → saves observations, sweeps unsaved info
+  └── /awi:today-end        → day retrospective vs plan
+  └── /awi:wrap-session     → saves observations, sweeps unsaved info
 ```
 
 Every write operation auto-commits with a `cos:` prefix. No manual commits needed.
@@ -68,20 +68,20 @@ Every write operation auto-commits with a `cos:` prefix. No manual commits neede
 
 ```
 Start of week (Monday)
-  └── /today-start      → mental model reminder if set
+  └── /awi:today-start      → mental model reminder if set
 
 End of week (Friday)
-  └── /week-review      → re-rank backlog, select next week's batch
+  └── /awi:week-review      → re-rank backlog, select next week's batch
 
 Anytime
-  └── /week             → view current week's plan and progress
+  └── /awi:week             → view current week's plan and progress
 ```
 
 ---
 
 ## Capture → classify → file
 
-When new information arrives (`/new` or direct message):
+When new information arrives (`/awi:new` or direct message):
 
 1. **Classify** — task | project | product | person | idea
 2. **Extract** — due dates, owners, product/app links, structured fields

@@ -2,7 +2,7 @@
 
 ## How It Works
 
-When you use `/new`, the system:
+When you use `/awi:new`, the system:
 
 1. **Decomposes** input into entities (may be multiple)
 2. **Classifies** each as task, project, person, idea, or output

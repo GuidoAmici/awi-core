@@ -14,7 +14,7 @@
     {
       "nombre": "submodulo",
       "categoria": "vocabulario-eliminado",
-      "descripcion": "Nada en AWI es un submódulo desde el ADR 0009: todo se materializa por git clone. El lookbehind de - y _ deja pasar los identificadores que se llaman así (user-submodules.json, awi-submodule-toggle): el nombre de un archivo no es vocabulario de dominio.",
+      "descripcion": "Nada en AWI es un submódulo desde el ADR 0009: todo se materializa por git clone. El lookbehind de - y _ deja pasar los identificadores que se llaman así (user-submodules.json, toggle_submodule.py): el nombre de un archivo no es vocabulario de dominio.",
       "remedio": "Decir «repo materializado», «clone» o «entrada del manifiesto».",
       "contenido": "^(?!.*_Evitar_)(?!.*_Avoid_).*(?i:(?<![-_a-z])subm[oó]dulos?\\b|(?<![-_a-z])submodules?\\b).*$",
       "excepto_rutas": [

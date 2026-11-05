@@ -150,7 +150,7 @@ Frontend file changes are **always delegated to Gemini CLI employees**:
 1. Builds the prompt with full context (absolute paths, source repo reference)
 2. Launches it with `delegate_run.py`, which spawns a detached background worker:
    ```bash
-   python3 .claude/skills/delegate-issue/scripts/delegate_run.py \
+   python3 .claude/skills/awi:delegate-issue/scripts/delegate_run.py \
      --prompt "<prompt>" --model opus --effort high [--repo <path>] [--timeout 2700]
    ```
 3. The worker runs `claude -p` with `CLAUDE_DELEGATED=1`, streaming into

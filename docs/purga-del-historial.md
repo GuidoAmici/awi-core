@@ -71,7 +71,7 @@ haber, y es el argumento para ejecutar el PRD 1 antes que los otros cuatro.
 
 Lo que la verificación no puede descartar: el repositorio es público, así que
 puede haber clones locales que GitHub no registra. Para esos, la instrucción es
-`/awi-update` sobre `main`, que hace reset duro y rescata el trabajo local antes.
+`/awi:update` sobre `main`, que hace reset duro y rescata el trabajo local antes.
 
 ## Cómo se ejecuta
 
@@ -142,7 +142,7 @@ Settings → Branches → dev, empujar, y volver a activarlo.
    `.github/workflows/ci.yml`. Mientras el historial no esté purgado, `--all`
    falla siempre por lo conocido, y un gate rojo por algo conocido deja de ser
    una señal.
-3. Correr `/awi-update` en cada instancia.
+3. Correr `/awi:update` en cada instancia.
 4. Si hay un PR abierto, va a quedar apuntando a commits que ya no existen:
    cerrarlo y reabrirlo desde la rama nueva.
 
@@ -169,7 +169,7 @@ el mismo motor y el mismo archivo de reglas** que esta auditoría. Con una lista
 cada uno, divergirían, y el hook dejaría pasar lo que la auditoría busca.
 
 Se activa por `core.hooksPath`, que es config local y no viaja con un clone: la
-activación va en `/awi-update`. Para hacerlo a mano:
+activación va en `/awi:update`. Para hacerlo a mano:
 
 ```bash
 PYTHONPATH=.claude/skills/shared/scripts \

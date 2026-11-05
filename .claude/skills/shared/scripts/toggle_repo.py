@@ -64,7 +64,7 @@ def _leer(ruta: Path) -> dict:
     try:
         return json.loads(ruta.read_text(encoding="utf-8"))
     except FileNotFoundError as e:
-        raise RepoDesconocido(f"no existe el manifiesto {ruta}: ¿corriste /awi-user?") from e
+        raise RepoDesconocido(f"no existe el manifiesto {ruta}: ¿corriste /awi:user?") from e
 
 
 def _entradas(datos: dict) -> dict:
@@ -187,7 +187,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     if entrada.activo:
-        print(f"«{entrada.clave}» quedó activo. Corré /awi-initialize para materializarlo.")
+        print(f"«{entrada.clave}» quedó activo. Corré /awi:init para materializarlo.")
     else:
         print(
             f"«{entrada.clave}» quedó inactivo. El directorio no se tocó: "

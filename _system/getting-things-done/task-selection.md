@@ -31,14 +31,14 @@ Tasks carry an `energy:` field in their frontmatter:
 | `medium` | Standard engagement — calls, reviews, research, execution | Midday |
 | `low` | Mechanical — admin, filing, replies, simple updates | Late afternoon / end of day |
 
-The daily plan (`/today`) groups tasks by energy tier so the schedule matches the natural curve of a working day.
+The daily plan (`/awi:today`) groups tasks by energy tier so the schedule matches the natural curve of a working day.
 
 ---
 
 ## How this maps to the vault
 
 - **Context** → handled implicitly by where you are (not tracked as a field — physical/digital context is assumed)
-- **Time available** → `duration:` on every task + scheduled blocks declared in morning intake. `/today` sums durations against available time and flags overload before the day starts
+- **Time available** → `duration:` on every task + scheduled blocks declared in morning intake. `/awi:today` sums durations against available time and flags overload before the day starts
 - **Energy available** → `energy: high | medium | low` on every task
 - **Priority** → `priority: critical | high | medium | low` on every task
 

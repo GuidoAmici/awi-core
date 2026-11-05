@@ -4,21 +4,21 @@
 
 | Command | Purpose | Example |
 |---------|---------|---------|
-| `/awi-user-login <username>` | Load user profile for session | `/awi-user-login guido` |
-| `/new <text>` | Quick capture — classify and file | `/new call John about project by Friday` |
-| `/today` | Generate daily plan from due tasks | `/today` |
-| `/week` | Weekly plan with task scheduling | `/week` |
-| `/quarter` | Quarterly goals and milestones | `/quarter` |
-| `/year` | Annual strategic plan | `/year` |
-| `/today-end` | End of day — planned vs actual | `/today-end` |
-| `/history` | Recent git activity | `/history` |
+| `/awi:user-login <username>` | Load user profile for session | `/awi:user-login guido` |
+| `/awi:new <text>` | Quick capture — classify and file | `/awi:new call John about project by Friday` |
+| `/awi:today` | Generate daily plan from due tasks | `/awi:today` |
+| `/awi:week` | Weekly plan with task scheduling | `/awi:week` |
+| `/awi:quarter` | Quarterly goals and milestones | `/awi:quarter` |
+| `/awi:year` | Annual strategic plan | `/awi:year` |
+| `/awi:today-end` | End of day — planned vs actual | `/awi:today-end` |
+| `/awi:history` | Recent git activity | `/awi:history` |
 | `/delegate <task>` | Fork terminal for autonomous work | `/delegate write the quarterly report` |
-| `/wrap-session` | End-of-session ritual | `/wrap-session` |
-| `/awi-initialize` | Clone every repo the manifests declare | `/awi-initialize` |
+| `/awi:wrap-session` | End-of-session ritual | `/awi:wrap-session` |
+| `/awi:init` | Clone every repo the manifests declare | `/awi:init` |
 
 ---
 
-## `/new` — Quick Capture
+## `/awi:new` — Quick Capture
 
 Parses natural language, classifies entities, creates linked files.
 
@@ -31,7 +31,7 @@ Parses natural language, classifies entities, creates linked files.
 
 ---
 
-## `/today` — Daily Planning
+## `/awi:today` — Daily Planning
 
 Generates `<user-root>agenda/daily/YYYY-MM-DD.md` with:
 
@@ -42,7 +42,7 @@ Generates `<user-root>agenda/daily/YYYY-MM-DD.md` with:
 
 ---
 
-## `/today-end` — End of Day
+## `/awi:today-end` — End of Day
 
 Compares planned vs actual:
 
@@ -53,13 +53,13 @@ Compares planned vs actual:
 
 ---
 
-## `/week` — Weekly Plan
+## `/awi:week` — Weekly Plan
 
 Generates weekly note from due tasks, active projects, and recent activity.
 
 ---
 
-## `/history` — Recent Activity
+## `/awi:history` — Recent Activity
 
 Shows last 7 days of Chief of Staff activity:
 
@@ -75,13 +75,13 @@ Forks terminal for autonomous work. See `delegation.md` for full setup.
 
 ---
 
-## `/awi-user-login` — Load User Profile
+## `/awi:user-login` — Load User Profile
 
 Loads user file from `_data/users/`. Reads linked person profile from the active workspace's `agenda/people/`. See `_system/chief-of-staff/references/classification.md` for routing rules.
 
 ---
 
-## `/wrap-session` — End of Session
+## `/awi:wrap-session` — End of Session
 
 Four-step ritual:
 1. Session summary

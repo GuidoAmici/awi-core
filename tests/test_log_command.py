@@ -119,6 +119,7 @@ def test_el_hook_reconoce_una_invocacion_de_skill():
     assert hook.skill_invocada("  /week-review  ") == "week-review"
     assert hook.skill_invocada("/code-review ultra 42") == "code-review"
     assert hook.skill_invocada("/plugin:skill algo") == "plugin:skill"
+    assert hook.skill_invocada("/awi:org-new acme") == "awi:org-new"
 
 
 def test_el_hook_no_confunde_prosa_con_una_skill():

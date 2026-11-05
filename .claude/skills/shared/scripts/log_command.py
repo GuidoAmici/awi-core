@@ -43,7 +43,7 @@ def resolve_github_id() -> str:
     """Read github-id from current-user.json."""
     if not CURRENT_USER_FILE.exists():
         raise FileNotFoundError(
-            f"current-user.json not found at {CURRENT_USER_FILE}. Run /awi-user first."
+            f"current-user.json not found at {CURRENT_USER_FILE}. Run /awi:user first."
         )
     data = json.loads(CURRENT_USER_FILE.read_text())
     github_id = data.get("github-id")
