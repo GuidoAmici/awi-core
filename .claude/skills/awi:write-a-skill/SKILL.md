@@ -25,8 +25,10 @@ description: Create new agent skills with proper structure, progressive disclosu
 
 ## Skill Structure
 
+The directory is `awi:<name>`, and the `name` field repeats it: that is what puts the skill under `/awi:` in the menu. One skill does one job; what several skills share goes to `.claude/skills/shared/references/`.
+
 ```
-skill-name/
+awi:skill-name/
 ├── SKILL.md           # Main instructions (required)
 ├── REFERENCE.md       # Detailed docs (if needed)
 ├── EXAMPLES.md        # Usage examples (if needed)

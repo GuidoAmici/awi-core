@@ -19,7 +19,7 @@ Before accessing any agenda files:
 2. Extract the `user:` field — this is `<user-root>` (e.g. `_data/users/42481462/`)
 3. `<agenda-base>` = `<user-root>agenda/`
 
-If `current-user.md` does not exist: stop and tell the operator to run `/awi:user`.
+If `current-user.md` does not exist: stop and tell the operator to run `/awi:user-login`.
 
 ---
 

@@ -13,9 +13,9 @@ Por eso cada momento está **anclado como paso de la skill que lo abre**, y acá
 | Momento | Qué | Anclado en |
 |---|---|---|
 | Abrir o refrescar el día | traer | `/awi:today` |
-| Antes de leer el tracker | traer | `/awi:triage`, `/awi:delegate-issue` |
-| Empezar un descanso | publicar | `/awi:break <motivo>` |
-| Volver de un descanso | traer | `/awi:break back` |
+| Antes de leer el tracker | traer | `/awi:triage-list`, `/awi:triage-issue`, `/awi:triage-override`, `/awi:delegate-issue` |
+| Empezar un descanso | publicar | `/awi:break-start <motivo>` |
+| Volver de un descanso | traer | `/awi:break-end` |
 | Cerrar la sesión | publicar | `/awi:wrap-session` |
 
 Si estás en uno de esos momentos y la skill no corrió el paso, corrélo igual. La tabla manda sobre el archivo.

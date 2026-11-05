@@ -23,7 +23,7 @@ SYSTEM_DIRS = [
 CLIENTS_ABSTRACT = """\
 One submodule per company or personal context.
 Each client has agenda/, documentation/, and codebase/.
-Use /awi:org <name> to add an organization.
+Use /awi:org-new <name> to add an organization.
 """
 
 CLAUDE_MD = """\
@@ -49,8 +49,8 @@ en la raíz se traga los hijos como repos embebidos.
 
 ## Skills
 
-`/awi:introduction`, `/awi:init`, `/awi:org`, `/awi:user`, `/awi:today`, `/awi:week`,
-`/awi:new`, `/awi:history`, `/awi:triage`, `/awi:delegate-issue`, `/awi:wrap-session`.
+`/awi:introduction`, `/awi:init`, `/awi:org-new`, `/awi:user-login`, `/awi:today`, `/awi:week`,
+`/awi:new`, `/awi:history`, `/awi:triage-list`, `/awi:delegate-issue`, `/awi:wrap-session`.
 """
 
 GITIGNORE = """\
@@ -99,8 +99,8 @@ def init_awi(path: Path = Path(".")):
     print("  _clients/    ← client repos go here (one submodule each)")
     print()
     print("Next steps:")
-    print("  1. /awi:org <name>")
-    print("  2. /awi:user-create <username>")
+    print("  1. /awi:org-new <name>")
+    print("  2. /awi:user-create")
 
 
 if __name__ == "__main__":

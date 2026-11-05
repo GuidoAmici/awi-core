@@ -28,7 +28,7 @@ ls _data/users/ _data/organizations/ 2>/dev/null
 If both exist and are non-empty, stop and say:
 ```
 AWI is already set up. Nothing to do.
-Run /awi:today to get started, or /awi:org <name> to add an organization.
+Run /awi:today to get started, or /awi:org-new <name> to add an organization.
 ```
 
 ---
@@ -67,7 +67,7 @@ Each organization has:
   documentation/  notes, wiki, writing style
   codebase/       app repos (each a separate clone)
 
-You interact through slash commands like /awi:today, /awi:week, /awi:org.
+You interact through slash commands like /awi:today, /awi:week, /awi:org-new.
 Claude handles the filing. You handle the thinking.
 ```
 
@@ -242,7 +242,7 @@ Do not narrate this step — it should feel instant and invisible.
 You're all set, <display_name>.
 
   /awi:today          — start your day
-  /awi:org <name>      — add your first organization
+  /awi:org-new <name>  — add your first organization
   /help           — see all commands
 ```
 

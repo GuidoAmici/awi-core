@@ -8,16 +8,20 @@ title: AWI Skills
 Cuando el operador tipea `/<comando>`, leé y ejecutá `.claude/skills/<comando>/SKILL.md`.
 Si el archivo no existe, decile que el comando no está disponible.
 
-`.claude/skills/shared/` no es una skill: es la carpeta de scripts que las demás importan.
+Toda skill vive en un directorio `awi:<nombre>`, y ese nombre es el que muestra el menú de `/`: ver [ADR 0027](../../../docs/adr/0027-las-skills-se-llaman-awi-por-su-directorio.md).
+
+`.claude/skills/shared/` no es una skill: guarda los scripts que las demás importan y, en `references/`, los procedimientos que varias comparten.
 
 ## El día
 
 | Comando | Qué hace |
 |---|---|
-| `/awi:today` | Hub diario — abrir el día, ver o refrescar el plan, cerrarlo. Se puede correr varias veces |
-| `/awi:today-start` | Atajo a `/awi:today` → «Start my day» |
-| `/awi:today-end` | Atajo a `/awi:today` → «End my day» |
-| `/awi:break <motivo>` | Registra un descanso en el daily; `/awi:break back` marca la vuelta |
+| `/awi:today` | Hub diario — mira cómo está el día y abre el ritual que corresponde. Se puede correr varias veces |
+| `/awi:today-start` | Check-in de la mañana: energía, horario, bloques, orgs y compromisos |
+| `/awi:today-plan` | Armar o refrescar el plan del día. Requiere check-in |
+| `/awi:today-end` | Retrospectiva: planeado contra real, energía y traspaso a mañana. Cierra el día |
+| `/awi:break-start <motivo>` | Registra el inicio de un descanso y publica el contexto |
+| `/awi:break-end` | Cierra el descanso, trae el contexto y muestra los totales |
 | `/awi:week` | El plan de la semana: tareas elegidas, modelo mental, avance |
 | `/awi:week-review` | Ritual del viernes — repriorizar lo pendiente y elegir el lote de la semana que viene |
 | `/awi:quarter` | Plan trimestral con objetivos, hitos de proyecto y hoja de ruta |
@@ -30,10 +34,13 @@ Si el archivo no existe, decile que el comando no está disponible.
 
 | Comando | Qué hace |
 |---|---|
-| `/awi:triage` | Triar issues por la máquina de estados de roles de triage |
+| `/awi:triage-list [rol]` | Ver qué issues piden atención, o cuáles están en un rol |
+| `/awi:triage-issue <#N>` | Triar un issue por la máquina de estados de roles |
+| `/awi:triage-override <#N> <rol>` | Forzar un rol sin evaluar el issue |
 | `/awi:to-prd` | Convertir el contexto de la conversación en un PRD y publicarlo al tracker |
 | `/awi:to-issues` | Partir un plan o PRD en issues agarrables por separado, en rebanadas verticales |
 | `/awi:grill-with-docs` | Sesión de grilling contra el modelo de dominio; actualiza `CONTEXT.md` y ADRs sobre la marcha |
+| `/awi:grill-triage` | Panel de tres fases para un issue que va a `ready-for-agent`; lo invoca `/awi:triage-issue` |
 | `/awi:delegate-issue` | Despachar issues `ready-for-agent` a agentes en background |
 
 ## Código
@@ -50,17 +57,20 @@ Si el archivo no existe, decile que el comando no está disponible.
 |---|---|
 | `/awi:introduction` | Onboarding de primera vez — GitHub, idioma, preferencias, scaffold, y termina en `/awi:today` |
 | `/awi:init` | Clonar todo lo activo en `user-submodules.json`, más los codebases activos de cada org |
-| `/awi:user` | Gestión unificada — ver, cambiar, crear usuarios; materializa `my-awi-user` |
-| `/awi:user-create <usuario>` | Crear un usuario nuevo y su perfil de persona |
-| `/awi:user-login <usuario>` | Cargar el perfil de una persona para esta sesión |
-| `/awi:org <nombre>` | Agregar una organización — desde cero o importando un repo existente |
+| `/awi:user-login` | Loguear esta máquina con la cuenta de GitHub y cargar el perfil; materializa `my-awi-user` |
+| `/awi:user-create` | Crear un usuario y completar su perfil con una entrevista |
+| `/awi:user-switch` | Cambiar a otro usuario ya materializado en la máquina |
+| `/awi:user-logout` | Sincronizar y sacar de la máquina al usuario actual |
+| `/awi:user-prefs` | Ver y editar las preferencias del usuario actual |
+| `/awi:org-new <nombre>` | Crear una organización desde cero |
+| `/awi:org-import <nombre>` | Traer una organización desde un repo de GitHub existente |
 | `/awi:repo-toggle <nombre>` | Prender o apagar cualquier repo de AWI: orgs, system repos, o un codebase suelto |
+| `/awi:repo-status` | Listar qué repos de AWI están prendidos o apagados |
 | `/awi:update` | Traer la última versión del harness publicada en `main` |
 
 ## Índices de contexto
 
 | Comando | Qué hace |
 |---|---|
-| `/awi:check-index` | Auditar qué carpetas no tienen `.abstract.md` / `.overview.md`, sin modificar nada |
-| `/awi:reindex` | Crear o actualizar esos archivos siguiendo la convención OpenViking L0/L1 |
-| `/awi:layer-index` | Auditar y arreglar L0/L1 en `_system/`, `_data/users/` y `_data/organizations/` |
+| `/awi:index-audit` | Auditar qué carpetas no tienen `.abstract.md` / `.overview.md`, sin modificar nada |
+| `/awi:index-fix` | Crear o actualizar esos archivos siguiendo la convención OpenViking L0/L1 |

@@ -64,7 +64,7 @@ def _leer(ruta: Path) -> dict:
     try:
         return json.loads(ruta.read_text(encoding="utf-8"))
     except FileNotFoundError as e:
-        raise RepoDesconocido(f"no existe el manifiesto {ruta}: ¿corriste /awi:user?") from e
+        raise RepoDesconocido(f"no existe el manifiesto {ruta}: ¿corriste /awi:user-login?") from e
 
 
 def _entradas(datos: dict) -> dict:

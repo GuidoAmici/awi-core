@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-start_checkin.py — Morning check-in wizard (Q1–Q3) for /awi:today Start mode.
+start_checkin.py — Morning check-in wizard (Q1–Q3) for /awi:today-start.
 
 Usage:
     python3 .claude/skills/awi:today/scripts/start_checkin.py \
