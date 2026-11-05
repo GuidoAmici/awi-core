@@ -7,7 +7,7 @@ Lo que `/awi:today`, `/awi:today-start`, `/awi:today-plan` y `/awi:today-end` re
 Before accessing any agenda files:
 
 1. Read `_data/users/current-user.json`
-2. Extract the `user:` field — this is `<user-root>` (e.g. `_data/users/42481462/`)
+2. Extract the `user` field — this is `<user-root>` (e.g. `_data/users/42481462/`)
 3. `<agenda-base>` = `<user-root>agenda/`
 4. Read `<user-root>user-submodules.json`. For each entry where `type: "org-workspace"` and `active: true`, build an entry in `<org-agenda-bases>`:
    - `org-name` → `_data/organizations/<org-name>/agenda/`
