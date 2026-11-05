@@ -53,7 +53,7 @@ Morning
 During the day
   └── /awi:new <capture>    → classifies input and files it in the right folder
   └── /delegate <task>  → forks an autonomous agent for background work
-  └── /awi:break <motive>   → logs break time for accurate work tracking
+  └── /awi:break-start <motive> → logs break time for accurate work tracking
 
 End of day
   └── /awi:today-end        → day retrospective vs plan

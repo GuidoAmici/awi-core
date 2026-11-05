@@ -62,7 +62,7 @@ def load_submodules(awi_root: Path) -> tuple[dict, str, str]:
 
     if not current_user_file.exists():
         raise FileNotFoundError(
-            "_data/users/current-user.json not found — run /awi:user to log in"
+            "_data/users/current-user.json not found — run /awi:user-login to log in"
         )
 
     current_user = json.loads(current_user_file.read_text())

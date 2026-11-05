@@ -312,7 +312,7 @@ def test_las_skills_retiradas_no_estan():
 def test_la_skill_que_queda_usa_el_modulo_compartido():
     from paths import AWI_ROOT
 
-    fuente = (AWI_ROOT / ".claude/skills/awi:org/scripts/init_org.py").read_text()
+    fuente = (AWI_ROOT / ".claude/skills/awi:org-new/scripts/init_org.py").read_text()
 
     assert "import scaffold" in fuente
     assert "AGENDA_FOLDERS" not in fuente, "volvió a tener la mecánica adentro"

@@ -6,7 +6,7 @@ affects: awi:user, awi:today
 
 Each AWI user has a `user-config.json` file at `_data/users/<github-id>/user-config.json`.
 
-This file is **written at user setup/config time** by the user management skill (`/awi:user`).
+This file is **written at user setup/config time** by the user management skills (`/awi:user-login`, `/awi:user-create`).
 Everything else reads it and never modifies it.
 
 ---
