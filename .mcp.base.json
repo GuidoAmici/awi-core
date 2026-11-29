@@ -24,9 +24,7 @@
     "vercel": {
       "type": "http",
       "url": "https://mcp.vercel.com",
-      "headers": {
-        "Authorization": "Bearer ${VERCEL_TOKEN_FULL}"
-      }
+      "headersHelper": "bash .claude/hooks/vercel-mcp-headers.sh"
     },
     "doppler": {
       "command": "npx",
