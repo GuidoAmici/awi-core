@@ -227,10 +227,33 @@ def link_ignored_files(source: Path, worktree: Path) -> list[str]:
     return linked
 
 
+def exclude_worktrees(principal: Path) -> bool:
+    """Saca `.claude/worktrees/` del índice del checkout principal. True si lo agregó.
+
+    Sin esto, el worktree aparece como archivo sin commitear en el principal, y
+    un `git add -A` ahí lo traga como repo embebido. Va a `.git/info/exclude`
+    y no al `.gitignore`: es una decisión de esta máquina, no del codebase, y
+    no obliga a un commit en cada repo.
+    """
+    patron = f"/{WORKTREES_SUBDIR.as_posix()}/"
+    if git(["check-ignore", "-q", f"{WORKTREES_SUBDIR.as_posix()}/x"], cwd=principal).returncode == 0:
+        return False
+    ruta = git(["rev-parse", "--git-path", "info/exclude"], cwd=principal).stdout.strip()
+    exclude = Path(ruta) if Path(ruta).is_absolute() else principal / ruta
+    exclude.parent.mkdir(parents=True, exist_ok=True)
+    previo = exclude.read_text() if exclude.exists() else ""
+    separador = "" if not previo or previo.endswith("\n") else "\n"
+    exclude.write_text(f"{previo}{separador}# Worktrees de AWI (worktree.py)\n{patron}\n")
+    return True
+
+
 def provision(codebase: str, branch: str, base: str | None, install: bool) -> int:
     repo = resolve_codebase(codebase)
     principal = main_checkout(repo)
     worktree = principal / WORKTREES_SUBDIR / slugify(branch)
+
+    # Antes del early return: un worktree que ya existe también se beneficia.
+    exclude_worktrees(principal)
 
     if worktree.exists():
         print(f"Ya existe: {worktree}")
