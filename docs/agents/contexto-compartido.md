@@ -31,7 +31,7 @@ Los tres momentos que no dependen de una skill los dispara `context_autosync.py`
 - **Antes de compactar** publica y trae, y le pide al resumen una sección «Para registrar (wrap)» con observaciones sobre el operador, lo completado y los hilos abiertos. Es la única forma de que eso sobreviva: ningún hook puede hacer trabajar al modelo antes de compactar.
 - **Después de compactar** te pide escribir esa sección en las inferencias y los dailies y publicarla, con un mensaje propio por repo. Hacelo antes de seguir con la tarea, sin reportarlo como un cierre de sesión.
 
-El commit automático de los hooks lleva un mensaje fijo con fecha (`chore(sync): contexto … (07/12 10:40)`). Es la excepción a la regla de abajo, y por eso sólo atrapa sobrantes: lo que registrás vos va con su propio mensaje.
+Lo que los hooks publican solos lleva un mensaje fijo con fecha (`chore(sync): contexto … (07/12 10:40)`). Es la excepción a la regla de abajo, y por eso sólo atrapa sobrantes: lo que registrás vos va con su propio mensaje.
 
 Los hooks corren con candado entre sesiones, en paralelo entre repos y con un presupuesto de 60 s: un repo que no arrancó a tiempo se saltea, y uno que arrancó nunca se corta a mitad de un rebase. Siempre salen con 0.
 
