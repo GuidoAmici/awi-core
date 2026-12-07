@@ -57,11 +57,29 @@ fi
 
 daemon_ok() { "$DOCKER" ps -q &>/dev/null; }
 
-# Integración prendida = hay un cliente docker que NO vive bajo /mnt/c.
+# Docker Desktop corriendo = su distro publica el socket compartido.
+SOCKET_DESKTOP="/mnt/wsl/docker-desktop/shared-sockets/guest-services/docker.proxy.sock"
+desktop_corriendo() { [[ -S "$SOCKET_DESKTOP" ]]; }
+
+# Integración prendida. Con Docker Desktop corriendo, la integración es lo que
+# crea /var/run/docker.sock en la distro: ésa es la prueba. El cliente en el
+# PATH no lo es — /usr/bin/docker es un symlink a cli-tools que sobrevive con la
+# integración apagada (pasó el 2026-12-07: el script dijo «prendida», esperó
+# 180 s al daemon y pidió atención manual sin decir cuál). Con Docker cerrado no
+# hay socket, así que se mira el cliente como antes.
 integracion_ok() {
+  if desktop_corriendo; then
+    [[ -S /var/run/docker.sock ]]
+    return
+  fi
   local encontrado
   encontrado="$(command -v docker 2>/dev/null)" || return 1
   [[ -n "$encontrado" && "$encontrado" != /mnt/c/* ]]
+}
+
+aviso_integracion_apagada() {
+  echo "Docker Desktop está corriendo, pero la integración WSL de «$DISTRO» está apagada (no hay /var/run/docker.sock)." >&2
+  echo "  Prendela en Docker Desktop: Settings → Resources → WSL integration → «$DISTRO» → Apply & restart." >&2
 }
 
 estado_integracion() {
@@ -91,6 +109,7 @@ PY
 
 if [[ "$MODO" == "status" ]]; then
   daemon_ok && echo "Docker corriendo. Integración WSL: $(estado_integracion)." && exit 0
+  if desktop_corriendo && ! integracion_ok; then aviso_integracion_apagada; exit 1; fi
   echo "Docker está caído. Integración WSL: $(estado_integracion)."
   exit 1
 fi
@@ -107,6 +126,13 @@ command -v powershell.exe &>/dev/null || {
   echo "Docker está caído y no hay powershell.exe para levantarlo desde WSL." >&2
   exit 1
 }
+
+# Desktop ya abierto y sin integración: esperar al daemon no sirve, y prenderla
+# exige reiniciar Docker con contenedores vivos. Lo decide el operador.
+if desktop_corriendo && ! integracion_ok; then
+  aviso_integracion_apagada
+  exit 1
+fi
 
 echo "Docker está caído. Levantando Docker Desktop…"
 if (( ARREGLAR_WSL )) && ! integracion_ok; then
