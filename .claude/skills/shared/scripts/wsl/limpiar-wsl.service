@@ -1,0 +1,10 @@
+[Unit]
+Description=Libera espacio dentro de Ubuntu (node_modules viejos, imagenes Docker, caches) sin apagar WSL
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/limpiar-wsl
+Nice=10
+IOSchedulingClass=idle
+StandardOutput=append:/var/log/limpiar-wsl.log
+StandardError=append:/var/log/limpiar-wsl.log

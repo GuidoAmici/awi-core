@@ -1,0 +1,127 @@
+#!/bin/bash
+# limpiar-wsl: libera espacio DENTRO de Ubuntu sin apagar WSL.
+# Lo corre limpiar-wsl.timer una vez por dia (si WSL estaba apagado, apenas arranca).
+#
+# El disco virtual de Ubuntu (ext4.vhdx en C:) NO se achica con esto, pero reutiliza
+# lo liberado: deja de crecer. Para devolverle el espacio a Windows hay que compactar
+# (C:\Users\Admin\scripts\compactar-wsl.ps1, que si apaga WSL).
+#
+#   1. node_modules de worktrees de agentes (*/.claude/worktrees/*) que no tuvieron
+#      cambios en $DIAS dias y que ningun proceso usa. Se regeneran con npm install.
+#   2. Imagenes de Docker creadas hace mas de $DIAS dias que no usa ningun contenedor
+#      (ni detenido), y build cache viejo. Los volumenes NO se tocan (pueden tener datos).
+#   3. Caches: entradas de npx sin usar, uv cache prune, versiones viejas de
+#      navegadores de Playwright (siempre queda la mas nueva de cada uno).
+#
+# Uso: limpiar-wsl           limpia
+#      limpiar-wsl --seco    muestra que borraria, sin borrar
+# Log: /var/log/limpiar-wsl.log
+#
+# Fuente versionada en my-awi-instance: .claude/skills/shared/scripts/wsl/.
+# Instalar o actualizar (desde esa carpeta, en Ubuntu):
+#   sudo install -m 755 limpiar-wsl /usr/local/sbin/limpiar-wsl
+#   sudo install -m 644 limpiar-wsl.service limpiar-wsl.timer /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now limpiar-wsl.timer
+set -u
+DIAS=${DIAS:-7}
+# Usuario de Linux de WSL: el que crea la instalacion (uid 1000), salvo USUARIO=...
+USUARIO=${USUARIO:-$(getent passwd 1000 | cut -d: -f1)}
+HOGAR=$(getent passwd "$USUARIO" | cut -d: -f6)
+[ -d "$HOGAR" ] || { echo "No encuentro el home de '$USUARIO'"; exit 1; }
+DOCKER="/mnt/c/Program Files/Docker/Docker/resources/bin/docker.exe"
+SECO=0; [ "${1:-}" = "--seco" ] && SECO=1
+
+log() { echo "$(date '+%F %T') $*"; }
+mb() { du -sm "$1" 2>/dev/null | cut -f1; }
+libre() { df -BG --output=avail / | tail -1 | tr -dc 0-9; }
+TOTAL=0
+borrar() {   # $1 = ruta, $2 = motivo
+  local s; s=$(mb "$1"); TOTAL=$((TOTAL + ${s:-0}))
+  if [ $SECO = 1 ]; then log "  (seco) borraria ${s} MB  ${1#$HOGAR/}  [$2]"
+  else rm -rf -- "$1" && log "  borrado ${s} MB  ${1#$HOGAR/}  [$2]"; fi
+}
+
+# Foto de lo que usa cada proceso: directorio de trabajo, archivos abiertos,
+# archivos mapeados en memoria y linea de comandos.
+SNAP=$(mktemp); trap 'rm -f "$SNAP"' EXIT
+foto() {
+  {
+    find /proc/[0-9]*/cwd -maxdepth 0 -printf 'cwd %l\n' 2>/dev/null
+    find /proc/[0-9]*/fd -mindepth 1 -maxdepth 1 -printf 'fd %l\n' 2>/dev/null
+    awk '$6 ~ /^\/home\// { print "map", $6 }' /proc/[0-9]*/maps 2>/dev/null
+    for c in /proc/[0-9]*/cmdline; do printf 'cmd '; tr '\0' ' ' < "$c" 2>/dev/null; echo; done
+  } > "$SNAP"
+}
+# Exito si algun proceso usa algo dentro de $1
+en_uso() {
+  awk -v p="$1" '
+    ($1 == "cwd" || $1 == "fd" || $1 == "map") && ($2 == p || index($2, p "/") == 1) { f = 1; exit }
+    $1 == "cmd" && index($0, p "/") > 0 { f = 1; exit }
+    END { exit !f }' "$SNAP"
+}
+
+log "=== inicio$([ $SECO = 1 ] && echo ' (seco)'). Libre dentro de Ubuntu: $(libre) GB"
+
+# --- 1. node_modules de worktrees inactivos -----------------------------------
+log "1. node_modules de worktrees sin cambios en $DIAS dias"
+while IFS= read -r -d '' wt; do
+  nms=$(find "$wt" -xdev -type d -name node_modules -prune -print 2>/dev/null)
+  [ -z "$nms" ] && continue
+  # Algun archivo propio (fuera de node_modules/.next) cambiado hace poco: activo
+  reciente=$(find "$wt" -xdev \( -name node_modules -o -name .next \) -prune -o -newermt "$DIAS days ago" -print -quit 2>/dev/null)
+  [ -n "$reciente" ] && continue
+  foto
+  if en_uso "$wt"; then log "  en uso, no se toca: ${wt#$HOGAR/GitHub/}"; continue; fi
+  while IFS= read -r nm; do borrar "$nm" "worktree inactivo"; done <<< "$nms"
+done < <(find "$HOGAR/GitHub" -xdev -type d -path '*/.claude/worktrees/*' -prune -print0 2>/dev/null)
+
+# --- 2. Docker -----------------------------------------------------------------
+log "2. Docker: imagenes de mas de $DIAS dias sin contenedor"
+if [ -x "$DOCKER" ] && "$DOCKER" info >/dev/null 2>&1; then
+  if [ $SECO = 1 ]; then
+    log "  (seco) correria: docker image prune -a --filter until=$((DIAS * 24))h y docker builder prune"
+    "$DOCKER" system df | tr -d '\r'
+  else
+    "$DOCKER" image prune -a -f --filter "until=$((DIAS * 24))h" | tr -d '\r' | tail -1 | sed 's/^/  imagenes: /'
+    "$DOCKER" builder prune -f --filter "until=$((DIAS * 24))h" | tr -d '\r' | tail -1 | sed 's/^/  build cache: /'
+  fi
+else
+  log "  Docker Desktop no esta corriendo: salteo"
+fi
+
+# --- 3. Caches -----------------------------------------------------------------
+log "3. Caches"
+foto
+# npx: cada entrada es un paquete bajado por npx. Se usa si node leyo alguno de sus
+# package.json hace poco (atime), o si hay un proceso corriendo desde ahi (servidores MCP).
+for e in "$HOGAR"/.npm/_npx/*/; do
+  e=${e%/}; [ -d "$e" ] || continue
+  [ -n "$(find "$e" -maxdepth 4 -name package.json -atime -"$DIAS" -print -quit 2>/dev/null)" ] && continue
+  en_uso "$e" && continue
+  borrar "$e" "npx sin usar"
+done
+
+# Playwright: por cada navegador queda la version mas nueva; las otras se borran si
+# no se leyo ningun archivo suyo en $DIAS dias y nada las esta usando.
+PW=$HOGAR/.cache/ms-playwright
+if [ -d "$PW" ]; then
+  for fam in $(ls "$PW" | sed -nE 's/^(.+)-[0-9]+$/\1/p' | sort -u); do
+    nueva=$(ls -d "$PW/$fam"-[0-9]* 2>/dev/null | sort -t- -k2 -V | tail -1)
+    for v in "$PW/$fam"-[0-9]*; do
+      [ "$v" = "$nueva" ] && continue
+      [[ "$(basename "$v")" =~ ^${fam}-[0-9]+$ ]] || continue
+      [ -n "$(find "$v" -type f -atime -"$DIAS" -print -quit 2>/dev/null)" ] && continue
+      en_uso "$v" && continue
+      borrar "$v" "Playwright viejo"
+    done
+  done
+fi
+
+# uv: cache prune solo borra entradas que no referencia nada
+if [ -x "$HOGAR/.local/bin/uv" ]; then
+  if [ $SECO = 1 ]; then log "  (seco) correria: uv cache prune"
+  else sudo -u "$USUARIO" -H timeout 600 "$HOGAR/.local/bin/uv" cache prune 2>&1 | tail -1 | sed 's/^/  uv: /'; fi
+fi
+
+if [ $SECO = 0 ]; then fstrim / >/dev/null 2>&1; fi
+log "=== fin. Archivos: $TOTAL MB$([ $SECO = 1 ] && echo ' a borrar' || echo ' borrados') (sin contar Docker ni uv). Libre dentro de Ubuntu: $(libre) GB"
