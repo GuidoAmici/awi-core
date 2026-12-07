@@ -24,8 +24,10 @@
 #   sudo systemctl daemon-reload && sudo systemctl enable --now limpiar-wsl.timer
 set -u
 DIAS=${DIAS:-7}
-USUARIO=unixadmin
-HOGAR=/home/$USUARIO
+# Usuario de Linux de WSL: el que crea la instalacion (uid 1000), salvo USUARIO=...
+USUARIO=${USUARIO:-$(getent passwd 1000 | cut -d: -f1)}
+HOGAR=$(getent passwd "$USUARIO" | cut -d: -f6)
+[ -d "$HOGAR" ] || { echo "No encuentro el home de '$USUARIO'"; exit 1; }
 DOCKER="/mnt/c/Program Files/Docker/Docker/resources/bin/docker.exe"
 SECO=0; [ "${1:-}" = "--seco" ] && SECO=1
 
