@@ -17,8 +17,23 @@ Por eso cada momento está **anclado como paso de la skill que lo abre**, y acá
 | Empezar un descanso | publicar | `/awi:break-start <motivo>` |
 | Volver de un descanso | traer | `/awi:break-end` |
 | Cerrar la sesión | publicar | `/awi:wrap-session` |
+| Abrir o retomar la sesión | traer y publicar lo pendiente | hook `SessionStart` (`startup`, `resume`) |
+| Antes de compactar | publicar y traer | hook `PreCompact` |
+| Después de compactar | registrar inferencias y dailies, y publicar | hook `SessionStart` (`compact`), que te lo pide |
 
 Si estás en uno de esos momentos y la skill no corrió el paso, corrélo igual. La tabla manda sobre el archivo.
+
+## Los hooks: la red debajo de las skills
+
+Los tres momentos que no dependen de una skill los dispara `context_autosync.py` desde `.claude/settings.json` ([ADR 0028](../adr/0028-el-ciclo-de-contexto-tambien-corre-por-hooks.md)). No reemplazan a las skills: atrapan lo que quedó pendiente cuando ninguna corrió.
+
+- **Al abrir o retomar la sesión** trae todos los repos de contexto y publica lo que otra sesión dejó sin publicar, antes del primer mensaje. Si algo necesita al operador (`conflicto`, `sensible`, `otra-rama`), te lo dice en el contexto inicial: avisale.
+- **Antes de compactar** publica y trae, y le pide al resumen una sección «Para registrar (wrap)» con observaciones sobre el operador, lo completado y los hilos abiertos. Es la única forma de que eso sobreviva: ningún hook puede hacer trabajar al modelo antes de compactar.
+- **Después de compactar** te pide escribir esa sección en las inferencias y los dailies y publicarla, con un mensaje propio por repo. Hacelo antes de seguir con la tarea, sin reportarlo como un cierre de sesión.
+
+Lo que los hooks publican solos lleva un mensaje fijo con fecha (`chore(sync): contexto … (07/12 10:40)`). Es la excepción a la regla de abajo, y por eso sólo atrapa sobrantes: lo que registrás vos va con su propio mensaje.
+
+Los hooks corren con candado entre sesiones, en paralelo entre repos y con un presupuesto de 60 s: un repo que no arrancó a tiempo se saltea, y uno que arrancó nunca se corta a mitad de un rebase. Siempre salen con 0.
 
 # Traer — sin preguntar
 

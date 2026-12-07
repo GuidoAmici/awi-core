@@ -9,7 +9,7 @@ La forma de la respuesta no vive acá: la trae el plugin [`answerable`](plugins/
 - **La fecha se pregunta, no se supone:** `bash .claude/hooks/get-datetime.sh full`.
 - **Medí el artefacto antes de citar lo que se escribió sobre él.** El `.blend`, la base, el repo son la verdad; un handoff o un output son afirmaciones sobre ella, y envejecen solas. Antes de medir, fijate si tenés el original o una copia (una exportación, un `.xlsx` bajado). Si es copia y el original no se puede leer, la fecha de la copia va en la primera línea del resultado.
 - **Los comandos que ejecutás vos llevan rutas relativas** desde la raíz del proyecto. Una ruta absoluta puede pedir un permiso que la relativa ya tiene.
-- **Commiteá en los cortes lógicos de la tarea**, en [Conventional Commits con scope](_system/_agentic-workflow-integrator/references/commit-format.md) — `docs(newhaze): …`, `chore(sync): …`. No hay hook de auto-commit: no dejes trabajo terminado sin commitear, ni commitees después de cada `Write`.
+- **Commiteá en los cortes lógicos de la tarea**, en [Conventional Commits con scope](_system/_agentic-workflow-integrator/references/commit-format.md) — `docs(newhaze): …`, `chore(sync): …`. No hay hook de auto-commit para el trabajo (sólo para los repos de contexto, ver «Contexto compartido»): no dejes trabajo terminado sin commitear, ni commitees después de cada `Write`.
 - **`<user-root>` se resuelve leyendo** `_data/users/current-user.json` → campo `user`. De ahí salen todas las rutas de agenda; `<agenda-base>` es `<user-root>agenda/`.
 - **Las rutas de directorio se declaran en un solo lugar,** `.claude/skills/shared/scripts/paths.py`. Un script las importa de ahí; un `SKILL.md` nombra la constante (`ORGANIZATIONS_RELDIR`) en vez de escribir la ruta.
 
@@ -47,7 +47,7 @@ Cada stack son ~1,7 GiB y 11 contenedores dentro de la misma VM de WSL donde cor
 
 ## Contexto compartido
 
-Traer y publicar el contexto de los repos materializados **no se pregunta**: cada momento está anclado como paso numerado de la skill que lo abre —`/awi:today`, `/awi:triage-list`, `/awi:triage-issue`, `/awi:triage-override`, `/awi:delegate-issue`, `/awi:break-start`, `/awi:break-end`, `/awi:wrap-session`— y la mecánica vive en `context_sync.py`. Alcanza a agendas y documentación, nunca a los codebases. Los estados `conflicto`, `sensible` y `otra-rama` los decide el operador: [`docs/agents/contexto-compartido.md`](docs/agents/contexto-compartido.md).
+Traer y publicar el contexto de los repos materializados **no se pregunta**: cada momento está anclado como paso numerado de la skill que lo abre —`/awi:today`, `/awi:triage-list`, `/awi:triage-issue`, `/awi:triage-override`, `/awi:delegate-issue`, `/awi:break-start`, `/awi:break-end`, `/awi:wrap-session`— y la mecánica vive en `context_sync.py`. Además, tres hooks corren el ciclo solos (`context_autosync.py`): al abrir la sesión trae y publica lo pendiente antes del primer mensaje; antes de compactar publica, trae y le pide al resumen la sección «Para registrar (wrap)»; y después de compactar te pide registrarla —inferencias y dailies, como el Step 2 de `/awi:wrap-session`— y publicarla antes de seguir. Alcanza a agendas y documentación, nunca a los codebases. Los estados `conflicto`, `sensible` y `otra-rama` los decide el operador: [`docs/agents/contexto-compartido.md`](docs/agents/contexto-compartido.md).
 
 ## Agent skills
 
