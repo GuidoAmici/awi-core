@@ -12,6 +12,11 @@
 #      (ni detenido), y build cache viejo. Los volumenes NO se tocan (pueden tener datos).
 #   3. Caches: entradas de npx sin usar, uv cache prune, versiones viejas de
 #      navegadores de Playwright (siempre queda la mas nueva de cada uno).
+#   4. Runners de GitHub Actions (~/actions-runners/*) SIN un job corriendo:
+#      versiones viejas de bin/externals (los symlinks apuntan a la actual, que no
+#      se toca), _work/_update (restos de la autoactualizacion), node_modules de los
+#      checkouts de _work (el job hace npm ci) y logs de _diag de mas de $DIAS dias.
+#      _tool y _actions se conservan: son caches que aceleran los jobs.
 #
 # Uso: limpiar-wsl           limpia
 #      limpiar-wsl --seco    muestra que borraria, sin borrar
@@ -122,6 +127,32 @@ if [ -x "$HOGAR/.local/bin/uv" ]; then
   if [ $SECO = 1 ]; then log "  (seco) correria: uv cache prune"
   else sudo -u "$USUARIO" -H timeout 600 "$HOGAR/.local/bin/uv" cache prune 2>&1 | tail -1 | sed 's/^/  uv: /'; fi
 fi
+
+# --- 4. Runners de GitHub Actions ----------------------------------------------
+log "4. Runners de GitHub Actions sin job en curso"
+for r in "$HOGAR"/actions-runners/*/; do
+  r=${r%/}; [ -f "$r/.runner" ] || continue   # solo carpetas de runners configurados
+  n=$(basename "$r")
+  # Un job en curso = un Runner.Worker de ESTE runner. Se mira de nuevo antes de cada
+  # borrado del checkout, que es lo unico que un job recien arrancado podria usar.
+  trabajando() { pgrep -f "$r/bin[^/ ]*/Runner.Worker" >/dev/null; }
+  if trabajando; then log "  $n: job en curso, no se toca"; continue; fi
+  # Versiones viejas: solo si bin y externals son symlinks (si no, no se sabe cual es la actual)
+  if [ -L "$r/bin" ] && [ -L "$r/externals" ]; then
+    bin=$(readlink -f "$r/bin"); ext=$(readlink -f "$r/externals")
+    for v in "$r"/bin.* "$r"/externals.*; do
+      [ -d "$v" ] && [ ! -L "$v" ] || continue
+      [ "$v" = "$bin" ] || [ "$v" = "$ext" ] && continue
+      borrar "$v" "runner $n: version vieja"
+    done
+  fi
+  [ -d "$r/_work/_update" ] && ! pgrep -f "$r/.*update" >/dev/null && borrar "$r/_work/_update" "runner $n: restos de update"
+  while IFS= read -r nm; do
+    trabajando && { log "  $n: arranco un job, dejo el resto"; break; }
+    borrar "$nm" "runner $n: checkout de CI"
+  done < <(find "$r/_work" -xdev -path "$r/_work/_*" -prune -o -type d -name node_modules -prune -print 2>/dev/null)
+  while IFS= read -r f; do borrar "$f" "runner $n: log viejo"; done < <(find "$r/_diag" -maxdepth 2 -type f -name '*.log' -mtime +"$DIAS" 2>/dev/null)
+done
 
 if [ $SECO = 0 ]; then fstrim / >/dev/null 2>&1; fi
 log "=== fin. Archivos: $TOTAL MB$([ $SECO = 1 ] && echo ' a borrar' || echo ' borrados') (sin contar Docker ni uv). Libre dentro de Ubuntu: $(libre) GB"
