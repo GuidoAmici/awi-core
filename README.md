@@ -11,8 +11,8 @@ Lo que lo distingue de una carpeta de notas es que **el agente sabe dónde va ca
 ## Qué hace
 
 - **Captura y archiva.** `/awi:new reunión con Sara el viernes sobre el Q2` crea la nota de persona, la tarea y el enlace al proyecto en el workspace que corresponde.
-- **Planifica.** `/awi:today`, `/awi:week`, `/awi:quarter` y `/awi:year` arman el plan desde lo que vence y lo que está activo, y `/awi:wrap-session` cierra la sesión dejando los hilos abiertos anotados.
-- **Trabaja el tracker.** Los issues viven en GitHub, distribuidos por alcance: el repo del codebase, el workspace de la org, o `my-awi-user` para lo que cruza organizaciones. `/awi:triage-issue` los mueve por la máquina de estados y `/awi:delegate-issue` despacha los que quedaron listos.
+- **Retoma.** `/awi:despertada <org>` lee el `agenda/estado.md` de la org y sigue el trabajo programado; `/awi:wrap-session` cierra la sesión dejando los hilos abiertos anotados.
+- **Trabaja el tracker.** Los issues viven en GitHub, distribuidos por alcance: el repo del codebase, el workspace de la org, o `my-awi-user` para lo que cruza organizaciones.
 - **Sincroniza el contexto entre operadores.** Traer y publicar las agendas de org no se pregunta: está anclado como paso de las skills que abren y cierran cada momento.
 
 ---
@@ -42,7 +42,7 @@ Y adentro de la sesión:
 /awi:introduction
 ```
 
-Es un solo comando: explica qué es AWI, vincula tu cuenta de GitHub, toma tus preferencias, scaffoldea el repo y te deja en `/awi:today`. Después, `/awi:init` clona todo lo que tu manifiesto declare.
+Es un solo comando: explica qué es AWI, vincula tu cuenta de GitHub, toma tus preferencias, scaffoldea el repo y te deja listo para `/awi:new`. Después, `/awi:init` clona todo lo que tu manifiesto declare.
 
 **AWI corre en Linux, macOS y WSL.** No se puede clonar en Windows nativo: los directorios de skills llevan `:` en el nombre, y NTFS no lo admite. Ver [ADR 0027](docs/adr/0027-las-skills-se-llaman-awi-por-su-directorio.md).
 
@@ -61,10 +61,10 @@ Ver [`plugins/answerable/`](plugins/answerable/).
 
 ## Comandos
 
-38 skills, todas bajo `/awi:`. La lista completa, agrupada por momento de uso, está en
+Las skills viven bajo `/awi:`. La lista completa, agrupada por momento de uso, está en
 [`tables/skills.md`](_system/_agentic-workflow-integrator/tables/skills.md).
 
-El día típico son cuatro: `/awi:today` para abrir, `/awi:new` durante, `/awi:break-start` para cortar, `/awi:wrap-session` para cerrar.
+El día típico son tres: `/awi:despertada` para retomar, `/awi:new` durante, `/awi:wrap-session` para cerrar. Los rituales de agenda (`today`, `week`, `quarter`, `year`, `break`) y la máquina de triage se archivaron: `git checkout archivo/rituales-2026-12 -- <ruta>` los recupera.
 
 ---
 

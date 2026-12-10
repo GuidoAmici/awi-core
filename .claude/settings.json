@@ -76,11 +76,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash $CLAUDE_PROJECT_DIR/.claude/hooks/check-delegates.sh",
-            "timeout": 5
-          },
-          {
-            "type": "command",
             "command": "python3 $CLAUDE_PROJECT_DIR/.claude/hooks/log-skill-use.py",
             "timeout": 5
           }

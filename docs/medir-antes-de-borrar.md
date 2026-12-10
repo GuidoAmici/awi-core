@@ -129,3 +129,7 @@ no propone un catálogo nuevo. Y hay una razón para no adelantarse: el
 [PRD 5](https://github.com/GuidoAmici/awi-core/issues/84) puede cambiar el
 sustrato, y un cambio de sustrato afectaría a las skills. Consolidar duplicados
 byte-idénticos es seguro bajo cualquier sustrato; rediseñar la superficie no lo es.
+
+## Resultado (2026-12-10)
+
+El operador aprobó archivar sin esperar los 30 días del registro nuevo: los transcripts de `~/.claude/projects/` cubren los mismos 30 días sin subconteo (88 sesiones) y dan cero usos de las 18 skills. Salieron del árbol con el tag `archivo/rituales-2026-12`, que apunta al último commit que las trae. Para recuperar una: `git checkout archivo/rituales-2026-12 -- .claude/skills/awi:<nombre>` (más sus scripts, listados en el commit de archivo).

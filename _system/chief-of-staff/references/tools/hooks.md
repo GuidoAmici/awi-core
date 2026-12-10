@@ -44,11 +44,3 @@ Plays a notification sound when a delegated task completes.
 **Script:** `.claude/hooks/stop-sound.sh`
 
 Only triggers when `CLAUDE_DELEGATED=1` environment variable is set.
-
----
-
-## Check Delegates (UserPromptSubmit)
-
-Runs on every user message to check for pending delegate outputs.
-
-**Script:** `.claude/hooks/check-delegates.sh`
