@@ -7,7 +7,9 @@ esperar a que una skill se acuerde. Lo llaman tres hooks de `.claude/settings.js
     start        SessionStart (startup, resume). Trae el contexto y publica lo que
                  quedó pendiente de otra sesión, antes del primer mensaje. Además
                  lanza en segundo plano la actualización de los plugins de
-                 terceros (`plugin_autoupdate.py`), que no espera.
+                 terceros (`plugin_autoupdate.py`) y los barridos de limpieza
+                 (`barridos.py`: stacks de Supabase y worktrees terminados), que
+                 no esperan.
     precompact   PreCompact (auto, manual). Publica y trae antes de compactar, y
                  le pide al resumen una sección con lo que `/awi:wrap-session`
                  registraría: el stdout de PreCompact son instrucciones para el
@@ -41,6 +43,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import context_sync as cs
+import barridos
 import plugin_autoupdate
 from paths import AWI_ROOT
 
@@ -199,6 +202,7 @@ def main(argv: list[str]) -> int:
     try:
         if modo == "start":
             plugin_autoupdate.lanzar()    # desacoplado: vuelve enseguida
+            barridos.lanzar()             # ídem: Supabase huérfano y worktrees viejos
             texto = correr("start")
             if texto:
                 print(texto)              # SessionStart: entra al contexto
