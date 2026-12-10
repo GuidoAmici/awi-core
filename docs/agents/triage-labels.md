@@ -16,7 +16,7 @@ Edit the right-hand column to match whatever vocabulary you actually use.
 
 ## Estados de ciclo de vida (agregado 2026-08-28)
 
-`ready-for-agent` significa «listo para despachar», no «alguien lo está haciendo». Un issue con un PR abierto que lo implementa sigue apareciendo en el scan de `/awi:delegate-issue` y se puede re-despachar, duplicando trabajo. Caso real: `newhaze-webapp#21` y `#25` estuvieron dos días con PR verde sin mergear y con el label puesto.
+`ready-for-agent` significa «listo para despachar», no «alguien lo está haciendo». Un issue con un PR abierto que lo implementa sigue apareciendo como despachable y se puede re-despachar, duplicando trabajo. Caso real: `newhaze-webapp#21` y `#25` estuvieron dos días con PR verde sin mergear y con el label puesto.
 
 Los PRs se abren contra `stg`, no contra producción, así que mergear no es publicar. El ciclo tiene tres estados, no dos:
 
@@ -26,7 +26,7 @@ Los PRs se abren contra `stg`, no contra producción, así que mergear no es pub
 | `en-stg` | Mergeado a `stg`. El issue ya está cerrado, pero el usuario final todavía no lo tiene. | Lo pone el merge; lo saca la promoción a prod. |
 | `en-prod` | Cerrado **y** promovido a producción — no sólo mergeado a stg. | Lo pone la promoción `stg → prod`. |
 
-Regla para `/awi:delegate-issue`: un issue con `en-pr` **nunca** es elegible, aunque tenga `ready-for-agent`. Al abrir un PR que implementa un issue, sacar `ready-for-agent` y poner `en-pr`.
+Regla para quien despacha: un issue con `en-pr` **nunca** es elegible, aunque tenga `ready-for-agent`. Al abrir un PR que implementa un issue, sacar `ready-for-agent` y poner `en-pr`.
 
 En `newhaze-webapp` el paso a `en-prod` se automatiza en `release-prod.yml` (PR #173). El paso a `en-stg` es el mismo gesto en `stg-ci.yml` y conviene automatizarlo junto: un label de ciclo de vida que depende de que alguien se acuerde de ponerlo no es un estado, es una intención.
 

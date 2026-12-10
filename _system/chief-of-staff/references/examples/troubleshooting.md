@@ -14,7 +14,7 @@
 
 ---
 
-## Tasks not appearing in /awi:today
+## Tasks not appearing in the daily plan
 
 1. Ensure task has `due: YYYY-MM-DD` in frontmatter
 2. Check date format matches exactly (no spaces, ISO format)

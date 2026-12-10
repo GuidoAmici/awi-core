@@ -46,36 +46,19 @@ awi/                            ← AWI engine (this repo)
 ## Daily rhythm
 
 ```
-Morning
-  └── /awi:today-start      → check-in: energy, schedule, commitments
-  └── /awi:today            → generates time-bounded plan from selected tasks
+Start
+  └── /awi:despertada <org> → retoma el trabajo programado desde agenda/estado.md
 
 During the day
   └── /awi:new <capture>    → classifies input and files it in the right folder
-  └── /delegate <task>  → forks an autonomous agent for background work
-  └── /awi:break-start <motive> → logs break time for accurate work tracking
 
-End of day
-  └── /awi:today-end        → day retrospective vs plan
+End
   └── /awi:wrap-session     → saves observations, sweeps unsaved info
 ```
 
-Every write operation auto-commits with a `cos:` prefix. No manual commits needed.
+Commit at logical task boundaries using [Conventional Commits with scope](../references/commit-format.md) (e.g. `docs(newhaze): …`). There is no auto-commit hook.
 
----
-
-## Weekly rhythm
-
-```
-Start of week (Monday)
-  └── /awi:today-start      → mental model reminder if set
-
-End of week (Friday)
-  └── /awi:week-review      → re-rank backlog, select next week's batch
-
-Anytime
-  └── /awi:week             → view current week's plan and progress
-```
+Los rituales de planificación (`today`, `week`, `quarter`, `year`, `break`) se archivaron en el tag `archivo/rituales-2026-12`.
 
 ---
 

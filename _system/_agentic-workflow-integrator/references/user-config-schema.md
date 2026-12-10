@@ -1,5 +1,5 @@
 ---
-affects: awi:user, awi:today
+affects: awi:user
 ---
 
 # user-config.json — Schema Reference
@@ -29,7 +29,7 @@ Everything else reads it and never modifies it.
 **Required:** no
 **Default:** `"00:00:00"`
 
-The time at which a new working day begins. `/awi:today` uses it to resolve the working date: the
+The time at which a new working day begins. The daily plan uses it to resolve the working date: the
 calendar date whose `day_start_hour` most recently passed. Someone who habitually works past
 midnight sets this to, say, `"06:00:00"`, so a 2am session still files under the previous day.
 

@@ -40,7 +40,7 @@ _system/agency-agents/
 supabase/
 
 # Agent scratch — delegate logs and prompts, throwaway scripts. The directory
-# exists at runtime (delegate_run.py and check-delegates.sh use
+# exists at runtime (the archived delegate pipeline used
 # .claude/tmp/delegates/inbox.md) but is never versioned: this is how 105 files
 # of scratch, including plaintext credentials, ended up in a public repo.
 # See ADR 0014.
