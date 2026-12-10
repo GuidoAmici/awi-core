@@ -14,6 +14,8 @@
 
 **El informe vuelve en diez líneas como máximo.** Las preguntas para el operador vienen sin numerar, y las numera el Chief of Staff al juntarlas.
 
+- **Una tarea mecánica va con `model: "haiku"` al despachar:** re-mergear `origin/prod` o `test` en una rama `merge/`, relanzar un job o corregir el cuerpo de un PR. Lo que escribe código o migraciones sigue en Sonnet, el modelo que trae `trabajador`.
+
 ## Personas del roster
 
 The employee personas under `_system/agency-agents/` come from a **third-party upstream** (`msitarzewski/agency-agents`). They are pulled in read-only — **never edit them locally**. Local edits create drift that the next sync discards silently: the repo is materialised by `git clone` and refreshed with a hard reset to upstream.
