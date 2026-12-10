@@ -89,7 +89,7 @@ For each confirmed issue:
 
    <agent brief content, verbatim>
 
-   When complete, save a summary to <AWI_ROOT>/info/outputs/YYYY-MM-DD-issue-<number>-<slug>.md
+   When complete, save a summary to <AWI_ROOT>/agenda/outputs/YYYY-MM-DD-issue-<number>-<slug>.md
    Then comment on the issue: gh issue comment <number> --repo <owner/repo> --body "..."
    ```
 
