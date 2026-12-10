@@ -42,6 +42,16 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 $CLAUDE_PROJECT_DIR/.claude/hooks/log-skill-use.py",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "PermissionRequest": [
@@ -151,7 +161,8 @@
       "source": {
         "source": "github",
         "repo": "mattpocock/skills"
-      }
+      },
+      "autoUpdate": true
     },
     "claude-hud": {
       "source": {

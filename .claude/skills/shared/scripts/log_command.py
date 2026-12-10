@@ -1,21 +1,29 @@
 #!/usr/bin/env python3
 """Registro de invocaciones de skills.
 
-Dos formas de escribir acá, y el corte importa:
+Dos tipos de línea en el mismo archivo, y el corte importa:
 
-**Desde código** — el hook `UserPromptSubmit` (`.claude/hooks/log-skill-use.py`)
-registra cada `/<skill>` que el operador escribe. Es mecánica, así que no depende
-de que nadie se acuerde. Esta es la fuente confiable.
+**El uso, al empezar, desde código.** El hook `.claude/hooks/log-skill-use.py`
+anota `outcome: "invoked"` en cuanto la skill entra, por cualquiera de sus dos
+puertas:
 
-**Desde una skill** — una skill puede agregar cómo terminó (`completed`,
-`skipped`, `errored`), que el hook no puede saber. Es información que mejora el
-registro si está, y que si falta no lo invalida.
+- `UserPromptSubmit`: el operador tipea `/<skill>` → `origen: "operador"`,
+  `fuente: "prompt"`. Ahí no hay llamada al tool Skill.
+- `PreToolUse` con matcher `Skill`: el modelo invoca la skill →
+  `origen: "modelo"`, `fuente: "tool"`.
 
-El movimiento de instrucción a código es del PRD 4 (issue #83, subissue #102). El
-registro subcontaba porque 23 archivos `SKILL.md` le pedían al agente que lo
-llamara, y de 40 skills sólo 11 aparecían en 272 invocaciones. Esa imprecisión es
-un problema en sí misma: la única telemetría de qué se usa era poco confiable
-justo cuando se la necesita para decidir qué borrar.
+Las dos llevan `sesion` (el `session_id` del hook). Como se anota al empezar,
+una skill que se corta o una sesión que se compacta no pierden el registro.
+Esta es la fuente confiable de **uso**.
+
+**El resultado, al terminar, desde una skill.** El `log_command.py <skill>
+<outcome>` que las `SKILL.md` llaman al final anota cómo terminó (`completed`,
+`skipped`, `errored`, con `fuente: "skill"`). No cuenta como uso —el uso ya lo
+anotó el hook—: es lo que el hook no puede saber. Si falta, el registro de uso
+sigue completo.
+
+El movimiento de instrucción a código es del PRD 4 (issue #83, subissue #102);
+el registro al empezar, de la respuesta 303 del operador.
 
 **Nunca levanta.** Es telemetría: un registro corrupto o un disco lleno no pueden
 tumbar la skill que lo llama. `registrar()` devuelve si pudo escribir.
@@ -52,11 +60,14 @@ def resolve_github_id() -> str:
     return str(github_id)
 
 
-def registrar(command: str, outcome: str, fuente: str = "skill") -> bool:
+def registrar(command: str, outcome: str, fuente: str = "skill",
+              origen: str | None = None, sesion: str | None = None) -> bool:
     """Anota una línea. Devuelve si pudo, y nunca levanta.
 
-    `fuente` distingue lo que escribió el hook de lo que escribió una skill, que
-    es lo que permite medir cuánto subcontaba el registro anterior.
+    `fuente` dice quién escribió la línea (`prompt`/`tool` = el hook, `skill` =
+    el resultado que anota la skill); `origen` quién invocó (`operador` o
+    `modelo`), y `sesion` el `session_id` de Claude Code. Los dos últimos sólo
+    los conoce el hook, y van sólo si los hay.
     """
     try:
         log_dir = USERS_DIR / resolve_github_id()
@@ -67,6 +78,10 @@ def registrar(command: str, outcome: str, fuente: str = "skill") -> bool:
             "outcome": outcome,
             "fuente": fuente,
         }
+        if origen:
+            entrada["origen"] = origen
+        if sesion:
+            entrada["sesion"] = sesion
         with (log_dir / ARCHIVO).open("a", encoding="utf-8") as f:
             f.write(json.dumps(entrada, ensure_ascii=False) + "\n")
         return True
@@ -97,10 +112,22 @@ def leer(archivo: Path) -> list[dict]:
     return entradas
 
 
+def es_uso(e: dict) -> bool:
+    """Si la línea cuenta como un uso de la skill.
+
+    Cuenta lo que anotó el hook (`invoked`) y las líneas viejas sin `fuente`, de
+    antes del hook, que eran el único rastro de esos usos. No cuenta el
+    resultado que una skill anota al terminar: ese uso ya lo contó el hook.
+    """
+    return e.get("outcome") == "invoked" or "fuente" not in e
+
+
 def conteo(archivo: Path) -> dict[str, int]:
-    """Cuántas veces se invocó cada skill, de más a menos."""
+    """Cuántas veces se usó cada skill, de más a menos."""
     total: dict[str, int] = {}
     for e in leer(archivo):
+        if not es_uso(e):
+            continue
         total[e["command"]] = total.get(e["command"], 0) + 1
     return dict(sorted(total.items(), key=lambda kv: (-kv[1], kv[0])))
 
@@ -138,6 +165,7 @@ def main():
         )
         return 1
 
+    # Desde una skill, al terminar: es el resultado, no el uso (ver docstring).
     registrar(command, outcome)
     return 0
 
