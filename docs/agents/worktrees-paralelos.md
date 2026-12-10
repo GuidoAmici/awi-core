@@ -33,7 +33,7 @@ python3 .claude/skills/shared/scripts/worktree.py sweep [--dry-run]   # borra lo
 
 ### Un worktree terminado se borra
 
-Nadie suelta el worktree que provisionó: el 2026-10-17 había 106 en cuatro codebases, ~10 GB adentro del VHDX de WSL, la mayoría de ramas ya mergeadas. Esa misma noche C: llegó a 0 bytes libres. `sweep` borra un worktree sólo si no puede perder nada:
+Nadie suelta el worktree que provisionó: el 2026-10-17 había 106 en cuatro codebases, ~10 GB adentro del VHDX de WSL, la mayoría de ramas ya mergeadas. Esa misma noche C: llegó a 0 bytes libres. `sweep` borra un worktree sólo si no puede perder nada. Corre solo: `barridos.py` lo lanza al abrir cada sesión, junto con el de Supabase.
 
 | Condición | Por qué |
 |---|---|
@@ -93,7 +93,7 @@ Cada stack son ~1,7 GiB y 11 contenedores dentro de la misma VM de WSL donde cor
 
 El riesgo de un stack por worktree es el bloat: sesiones que mueren sin bajar el suyo van comiendo RAM hasta que no se puede levantar nada, y alguien tiene que ir a mirar contenedores a mano.
 
-`.claude/hooks/supabase-sweep.py` corre en `SessionStart` y reconcilia. **Barrido al arranque, no limpieza al cierre**: una sesión que se muere no ejecuta su propio cleanup, así que la limpieza no puede depender de que el cierre sea limpio — y los cierres sucios son justamente los que dejan basura.
+`.claude/hooks/supabase-sweep.py` reconcilia. Lo lanza `context_autosync.py start` en segundo plano al abrir la sesión (vía `barridos.py`, como mucho una vez por hora; el resultado queda en `.claude/tmp/barridos.log`). **Barrido al arranque, no limpieza al cierre**: una sesión que se muere no ejecuta su propio cleanup, así que la limpieza no puede depender de que el cierre sea limpio — y los cierres sucios son justamente los que dejan basura.
 
 Dos criterios, conservadores a propósito (parar un stack en uso es peor que dejar uno de más):
 
