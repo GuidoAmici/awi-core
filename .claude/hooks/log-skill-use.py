@@ -1,46 +1,64 @@
 #!/usr/bin/env python3
-"""Registrar qué skill se invocó — desde código, no por instrucción.
+"""Registrar el uso de una skill al empezar — desde código, no por instrucción.
 
-`log_command` se invocaba **por instrucción**: 23 archivos `SKILL.md` le piden al
-agente que lo llame, y el registro depende de que el agente obedezca. El resultado
-es que subcuenta, y esa imprecisión importa justo cuando se la necesita: de 40
-skills, 11 tienen evidencia de uso en 272 invocaciones registradas. Las otras 29
-no aparecen ni una vez, y sin un registro confiable no se puede distinguir «no se
-usa» de «se usó y no se anotó».
+`log_command` se invocaba **por instrucción**, al final de cada `SKILL.md`: el
+registro dependía de que el agente obedeciera y de que la skill llegara al
+final. Si la skill se cortaba o la sesión se compactaba, el uso no quedaba.
+Registrar una invocación es mecánica, y la mecánica va en código.
 
-La razón para moverlo es la misma que la fase 1 aplicó al ciclo de contexto: **el
-juicio va en instrucciones, la mecánica en código.** Registrar una invocación es
-mecánica.
+Una skill entra por dos puertas, y este hook está registrado en las dos
+(`.claude/settings.json`):
 
-Corre como hook `UserPromptSubmit`, así que ve lo que el operador escribió antes de
-que el agente decida nada. Lo que gana en confiabilidad lo paga en alcance: ve las
-invocaciones del operador, no las que un agente hace por su cuenta. Es el
-intercambio correcto — la pregunta que hay que contestar es «qué skills usa el
-operador».
+- **`UserPromptSubmit`** — el operador tipea `/<skill> …`. No hay llamada al
+  tool Skill: la skill se expande en el prompt. Se anota con
+  `origen: "operador"`, `fuente: "prompt"`.
+- **`PreToolUse` con matcher `Skill`** — el modelo invoca la skill. Se anota con
+  `origen: "modelo"`, `fuente: "tool"`.
 
-**Nunca falla ruidosamente.** Es telemetría, y la telemetría no puede romper la
-función que instrumenta: cualquier error se traga y el prompt sigue.
+Las dos escriben `outcome: "invoked"` y el `session_id` en el mismo registro que
+`log_command.py` (`_data/users/<github-id>/command-log.jsonl`). El
+`log_command.py` que las skills llaman al final queda para el **resultado**
+(`completed`/`errored`), no para el uso.
 
-Ver PRD 4 (issue #83), subissue #102.
+**Nunca bloquea ni falla ruidosamente.** Sin red, sin salida en stdout (en
+`PreToolUse` una salida podría leerse como decisión de permiso), siempre sale
+con 0: cualquier error se traga y la sesión sigue.
+
+Ver PRD 4 (issue #83), subissue #102, y la respuesta 303 del operador.
 """
 
 import json
 import re
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1].parent
 sys.path.insert(0, str(RAIZ / ".claude/skills/shared/scripts"))
 
 #: `/awi:today`, `/awi:org-new newhaze`, `/code-review ultra 42`. El nombre puede tener
-#: guiones y dos puntos (las skills de plugin son `plugin:skill`).
-INVOCACION = re.compile(r"^\s*/([a-zA-Z][a-zA-Z0-9:_-]*)")
+#: guiones y dos puntos (las skills de plugin son `plugin:skill`). Tiene que
+#: terminar en espacio o fin de texto: `/etc/hosts está roto` no es una skill.
+INVOCACION = re.compile(r"^\s*/([a-zA-Z][a-zA-Z0-9:_-]*)(?=\s|$)")
 
 
 def skill_invocada(prompt: str) -> str | None:
     m = INVOCACION.match(prompt or "")
     return m.group(1) if m else None
+
+
+def uso(entrada: dict) -> tuple[str, str, str] | None:
+    """(skill, fuente, origen) de un evento de hook, o None si no es un uso."""
+    evento = entrada.get("hook_event_name")
+    if evento == "PreToolUse" or "tool_name" in entrada:
+        if entrada.get("tool_name") != "Skill":
+            return None
+        datos = entrada.get("tool_input")
+        nombre = datos.get("skill") if isinstance(datos, dict) else None
+        if not isinstance(nombre, str) or not nombre.strip():
+            return None
+        return nombre.strip().lstrip("/"), "tool", "modelo"
+    nombre = skill_invocada(entrada.get("prompt") or "")
+    return (nombre, "prompt", "operador") if nombre else None
 
 
 def main() -> int:
@@ -55,16 +73,19 @@ def main() -> int:
     if not isinstance(entrada, dict):
         return 0
 
-    nombre = skill_invocada(entrada.get("prompt") or "")
-    if not nombre:
-        return 0
-
     try:
+        hallado = uso(entrada)
+        if not hallado:
+            return 0
+        nombre, fuente, origen = hallado
+        sesion = entrada.get("session_id")
+
         from log_command import registrar
 
-        registrar(nombre, "invoked", fuente="prompt")
+        registrar(nombre, "invoked", fuente=fuente, origen=origen,
+                  sesion=sesion if isinstance(sesion, str) else None)
     except Exception:
-        # Telemetría: nunca puede romper el prompt que instrumenta.
+        # Telemetría: nunca puede romper lo que instrumenta.
         pass
     return 0
 

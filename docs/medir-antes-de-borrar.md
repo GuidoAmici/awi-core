@@ -37,13 +37,25 @@ Lo que gana en confiabilidad lo paga en alcance: ve las invocaciones del operado
 no las que un agente hace por su cuenta. Es el intercambio correcto, porque la
 pregunta a contestar es «qué skills usa el operador».
 
-Cada entrada lleva ahora un campo `fuente` —`prompt` para el hook, `skill` para lo
-que una skill anota— y eso es lo que va a permitir medir **cuánto** subcontaba el
-registro anterior: comparar las dos series sobre el mismo período.
+**El uso se anota al empezar, por las dos puertas.** Una skill entra de dos
+formas, y el mismo hook está registrado en las dos:
 
-Las invocaciones desde `SKILL.md` **se conservan**: agregan el resultado
-(`completed`, `skipped`, `errored`), que el hook no puede saber. Es información que
-mejora el registro si está y que si falta no lo invalida.
+| Puerta | Hook | `origen` | `fuente` |
+|---|---|---|---|
+| El operador tipea `/<skill>` | `UserPromptSubmit` | `operador` | `prompt` |
+| El modelo llama al tool Skill | `PreToolUse`, matcher `Skill` | `modelo` | `tool` |
+
+Las dos escriben `outcome: "invoked"` y la `sesion` en
+`_data/users/<github-id>/command-log.jsonl`. Como se anota al empezar, una skill
+que se corta o una sesión que se compacta no pierden el registro. La puerta del
+modelo cierra el hueco que el párrafo anterior aceptaba: ahora sí se ven las
+skills que un agente invoca por su cuenta.
+
+**El `log_command.py` del final de cada `SKILL.md` es el resultado, no el uso.**
+Anota cómo terminó (`completed`, `skipped`, `errored`, con `fuente: "skill"`),
+que el hook no puede saber. `--conteo` no lo suma como otro uso: cuenta las
+líneas `invoked` y las viejas sin `fuente`, de antes del hook, que eran el único
+rastro de esos usos.
 
 ```bash
 # qué se usó y cuántas veces
