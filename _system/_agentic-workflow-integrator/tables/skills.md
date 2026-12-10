@@ -12,6 +12,8 @@ Toda skill vive en un directorio `awi:<nombre>`, y ese nombre es el que muestra 
 
 `.claude/skills/shared/` no es una skill: guarda los scripts que las demás importan y, en `references/`, los procedimientos que varias comparten.
 
+Las `mattpocock-skills:<nombre>` no tienen copia local: vienen del plugin `mattpocock-skills@mattpocock` y se actualizan solas al abrir la sesión (`plugin_autoupdate.py`, lanzado por `context_autosync.py start`).
+
 ## El día
 
 | Comando | Qué hace |
@@ -37,9 +39,9 @@ Toda skill vive en un directorio `awi:<nombre>`, y ese nombre es el que muestra 
 | `/awi:triage-list [rol]` | Ver qué issues piden atención, o cuáles están en un rol |
 | `/awi:triage-issue <#N>` | Triar un issue por la máquina de estados de roles |
 | `/awi:triage-override <#N> <rol>` | Forzar un rol sin evaluar el issue |
-| `/awi:to-prd` | Convertir el contexto de la conversación en un PRD y publicarlo al tracker |
-| `/awi:to-issues` | Partir un plan o PRD en issues agarrables por separado, en rebanadas verticales |
-| `/awi:grill-with-docs` | Sesión de grilling contra el modelo de dominio; actualiza `CONTEXT.md` y ADRs sobre la marcha |
+| `/mattpocock-skills:to-spec` | Convertir el contexto de la conversación en una spec (PRD) y publicarla al tracker |
+| `/mattpocock-skills:to-tickets` | Partir un plan o spec en issues agarrables por separado, en rebanadas verticales |
+| `/mattpocock-skills:grill-with-docs` | Sesión de grilling contra el modelo de dominio; actualiza `CONTEXT.md` y ADRs sobre la marcha |
 | `/awi:grill-triage` | Panel de tres fases para un issue que va a `ready-for-agent`; lo invoca `/awi:triage-issue` |
 | `/awi:delegate-issue` | Despachar issues `ready-for-agent` a agentes en background |
 
@@ -47,8 +49,7 @@ Toda skill vive en un directorio `awi:<nombre>`, y ese nombre es el que muestra 
 
 | Comando | Qué hace |
 |---|---|
-| `/awi:improve-codebase-architecture` | Buscar oportunidades de profundizar módulos, guiado por `CONTEXT.md` y los ADRs |
-| `/awi:zoom-out` | Pedir contexto más amplio o una perspectiva de más alto nivel |
+| `/mattpocock-skills:improve-codebase-architecture` | Buscar oportunidades de profundizar módulos, guiado por `CONTEXT.md` y los ADRs |
 
 ## Instancia, usuarios y organizaciones
 
