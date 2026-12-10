@@ -1,14 +1,9 @@
----
-status: propuesto
-date: 2026-12-09
----
-
 # Lo que se carga siempre es lo que se usa siempre
 
 > **Estado: propuesto (2026-12-09).** Lo pidió el operador («reducir el bloat sin miedo»). Pasa a aceptado al mergear el PR.
 
 **Qué quiero:** que cada sesión de AWI arranque con menos contexto fijo, sin perder ninguna regla viva.
-**Qué querés que haga:** revisar el PR y decidir las dos preguntas abiertas de abajo.
+**Qué querés que haga:** revisar el PR y decidir lo que quedó sin tocar, abajo.
 **Qué obtiene:** ~6,3 KB menos por sesión (de ~22,5 KB a ~16,2 KB, un 28 %), y cada regla en un solo lugar.
 **Por qué vale la pena:** el contexto fijo se paga en cada sesión y en cada subagente, y los subagentes fueron un tercio del uso.
 
