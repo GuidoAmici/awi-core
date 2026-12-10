@@ -1,6 +1,6 @@
 ---
 name: awi:user-create
-description: Creates a new AWI user — sets up my-awi-user and interviews them to fill in the profile. Usage: /awi:user-create
+description: Creates a new AWI user and interviews them for the profile.
 allowed-tools: Read, Write, Bash, Glob, AskUserQuestion
 model: sonnet
 ---

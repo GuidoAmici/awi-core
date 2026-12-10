@@ -1,6 +1,7 @@
 ---
 name: awi:repo-toggle
-description: Toggle any AWI repo on or off — orgs, system repos, or a single codebase inside an org. Updates user-submodules.json and clones what you turn on. Usage: /awi:repo-toggle <name> [on|off]
+description: Turns an AWI repo or org codebase on or off, cloning what turns on.
+argument-hint: "<name|org/codebase> [on|off]"
 ---
 
 # /awi:repo-toggle — Repo Toggle

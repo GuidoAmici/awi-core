@@ -1,6 +1,6 @@
 ﻿---
 name: awi:quarter
-description: Generate quarterly plan with goals, project milestones, and task roadmap. Part of chief-of-staff vault system.
+description: Builds the quarterly plan: goals, milestones, roadmap.
 model: sonnet
 subagent_type: Product Manager
 ---

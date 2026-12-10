@@ -44,7 +44,7 @@ Nadie suelta el worktree que provisionó: el 2026-10-17 había 106 en cuatro cod
 
 Con el PR mergeado se borra también la rama local; con el PR cerrado sin mergear la rama queda, porque es lo único que queda de ese trabajo. Sin PR, el worktree no se toca.
 
-`worktree-guard.py` (PreToolUse) bloquea un `git checkout` de rama sobre un checkout principal que otra sesión tiene tomado. El lease vive en `.claude/tmp/checkout-leases.json`, vence a las 8 horas y no se versiona. La regla operativa está en CLAUDE.md, que se carga en cada sesión.
+`worktree-guard.py` (PreToolUse) bloquea un `git checkout` de rama sobre un checkout principal que otra sesión tiene tomado. El lease vive en `.claude/tmp/checkout-leases.json`, vence a las 8 horas y no se versiona. La regla operativa está en CLAUDE.md, que se carga en cada sesión; el porqué, acá.
 
 ## Lo que el worktree NO aísla
 
@@ -82,6 +82,14 @@ El límite es la RAM. Medido en esta máquina: **~1,7 GiB y 11 contenedores por 
 Para que las instancias no se acumulen, Claude Code expone hooks **`WorktreeCreate` / `WorktreeRemove`** en `.claude/settings.json`: el primero provisiona (env, deps, puertos determinísticos), el segundo limpia al cerrar el worktree. `WorktreeRemove` es fire-and-forget — no puede bloquear el cierre. Atención al [issue #37611](https://github.com/anthropics/claude-code/issues/37611): definir `WorktreeCreate` desactiva el prompt de limpieza al salir de la sesión.
 
 ### Que no se acumulen
+
+**El stack que levantás lo bajás vos**, cuando terminás de usarlo —tests, e2e, migraciones, `db:types`— y antes de dar la tarea por cerrada, aunque la sesión siga abierta:
+
+```bash
+supabase stop --workdir <codebase-o-worktree>
+```
+
+Cada stack son ~1,7 GiB y 11 contenedores dentro de la misma VM de WSL donde corren VS Code y todas las sesiones; cuatro stacks olvidados alcanzaron para congelar WSL. `supabase stop` conserva los datos en los volúmenes —nunca `--no-backup`—, así que volver a levantarlo es un `supabase start`. El barrido de abajo no toca un stack con lease vigente: no reemplaza bajarlo vos.
 
 El riesgo de un stack por worktree es el bloat: sesiones que mueren sin bajar el suyo van comiendo RAM hasta que no se puede levantar nada, y alguien tiene que ir a mirar contenedores a mano.
 

@@ -1,6 +1,6 @@
 ---
 name: awi:break-end
-description: Ends the open break — pulls the shared context, logs the duration, and shows the day's break and work-time totals. Usage: /awi:break-end
+description: Ends the open break: pulls shared context and logs its duration.
 ---
 
 # /awi:break-end — End a break

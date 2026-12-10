@@ -1,6 +1,6 @@
 ---
 name: awi:index-audit
-description: Audits which folders lack .abstract.md or .overview.md across _system/ and _data/, without modifying anything. Usage: /awi:index-audit
+description: Lists folders missing .abstract.md or .overview.md, read-only.
 allowed-tools: Read, Bash, Glob
 model: haiku
 ---

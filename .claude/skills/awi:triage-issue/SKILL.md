@@ -1,6 +1,7 @@
 ---
 name: awi:triage-issue
-description: Triages one issue through the triage roles — gathers context, recommends, reproduces bugs, grills, and applies the outcome. Use to evaluate a bug or feature request, or to prepare it for an AFK agent. Usage: /awi:triage-issue <#N>
+description: Triages one issue: context, recommendation, repro, grill, outcome.
+argument-hint: "<#N>"
 ---
 
 # /awi:triage-issue — Triage one issue

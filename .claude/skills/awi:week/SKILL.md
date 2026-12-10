@@ -1,6 +1,6 @@
 ---
 name: awi:week
-description: Display the current week's plan. Shows selected tasks, mental model, and progress.
+description: Shows the current week's plan and progress.
 ---
 
 # /awi:week - View Weekly Plan
