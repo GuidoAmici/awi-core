@@ -1,6 +1,6 @@
 # Sesión de usuario
 
-Los procedimientos que comparten `/awi:user-login`, `/awi:user-create`, `/awi:user-switch` y `/awi:user-logout`. Cada skill dice cuál corre y cuándo.
+Los procedimientos de `/awi:user` (`entrar`, `crear`, `cambiar`, `salir`). Cada subcomando dice cuál corre y cuándo.
 
 ## Authenticate and materialise
 

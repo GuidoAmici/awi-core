@@ -15,8 +15,11 @@ ARCHIVOS = sorted(SKILLS.glob("*/SKILL.md"))
 #: Nombres que un corte reemplazó por varias skills: un `/awi:org` que sobreviva en
 #: un doc manda a un comando que no existe.
 PARTIDAS = {
-    "awi:org", "awi:user", "awi:break", "awi:triage",
+    "awi:break", "awi:triage",
     "awi:check-index", "awi:reindex", "awi:layer-index", "awi:submodule-toggle",
+    # Fusionadas en `awi:user`, `awi:org`, `awi:repo` e `awi:init` (ADR 0030).
+    "awi:user-create", "awi:user-login", "awi:user-logout", "awi:user-switch", "awi:user-prefs",
+    "awi:org-new", "awi:org-import", "awi:repo-toggle", "awi:repo-status", "awi:introduction",
 }
 
 #: Narran lo que había: reescribirlos es perder el registro.

@@ -4,7 +4,7 @@ AWI directory path table — single source of truth.
 All directory locations live here. When a dir moves, update this file only.
 
 Two layers:
-  *_RELDIR  — relative string, used by init_awi.py to scaffold any target path
+  *_RELDIR  — relative string, used by the scaffold scripts to build any target path
   *_DIR     — absolute Path, used by operational scripts on the live AWI instance
 """
 

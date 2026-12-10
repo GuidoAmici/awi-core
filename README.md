@@ -39,7 +39,7 @@ claude
 Y adentro de la sesión:
 
 ```
-/awi:introduction
+/awi:init
 ```
 
 Es un solo comando: explica qué es AWI, vincula tu cuenta de GitHub, toma tus preferencias, scaffoldea el repo y te deja listo para `/awi:new`. Después, `/awi:init` clona todo lo que tu manifiesto declare.

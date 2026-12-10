@@ -55,7 +55,7 @@ They are declared in `_data/users/<github-id>/user-submodules.json` and operated
 ## Setup for a new operator
 
 1. Fork or clone `awi-core`
-2. Run `/awi:introduction` — links the GitHub account and creates the `my-awi-user` repo
+2. Run `/awi:init` — links the GitHub account and creates the `my-awi-user` repo
 3. Run `/awi:init` — clones every repo the manifest declares active
 
 No sync path to configure: there is no second repo to mirror to.

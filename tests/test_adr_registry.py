@@ -87,7 +87,7 @@ def test_todo_adr_tiene_un_titulo_h1():
     sin_titulo = [
         p.name
         for p in adrs()
-        if not p.read_text(encoding="utf-8").lstrip().startswith("# ")
+        if not re.sub(r"\A---\n.*?\n---\n", "", p.read_text(encoding="utf-8"), flags=re.S).lstrip().startswith("# ")
     ]
     assert not sin_titulo, f"ADRs sin título H1: {sin_titulo}"
 

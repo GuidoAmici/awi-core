@@ -1,19 +1,8 @@
----
-name: awi:introduction
-description: First-time AWI onboarding, from GitHub login to /awi:new.
----
+# Primera vez — Get Started with AWI
 
-# /awi:introduction — Get Started with AWI
+Lo sigue `/awi:init` cuando `_data/` está vacío.
 
 One command. No prior knowledge needed. Covers everything from "what is this?" to a working setup.
-
-## Usage
-
-```
-/awi:introduction
-```
-
----
 
 ## Steps
 
@@ -28,7 +17,7 @@ ls _data/users/ _data/organizations/ 2>/dev/null
 If both exist and are non-empty, stop and say:
 ```
 AWI is already set up. Nothing to do.
-Run /awi:new to capture your first note, or /awi:org-new <name> to add an organization.
+Run /awi:new to capture your first note, or /awi:org nueva <name> to add an organization.
 ```
 
 ---
@@ -67,7 +56,7 @@ Each organization has:
   documentation/  notes, wiki, writing style
   codebase/       app repos (each a separate clone)
 
-You interact through slash commands like /awi:new, /awi:wrap-session, /awi:org-new.
+You interact through slash commands like /awi:new, /awi:wrap-session, /awi:org.
 Claude handles the filing. You handle the thinking.
 ```
 
@@ -95,7 +84,7 @@ AWI uses GitHub to store and sync your data.
 Run this in your terminal:
   gh auth login
 
-Then run /awi:introduction again.
+Then run /awi:init again.
 ```
 Stop here.
 
@@ -227,7 +216,7 @@ cd my-awi-instance
 Then initialize `_data/` (the user's private layer — clients, users):
 
 ```bash
-python3 .claude/skills/awi:introduction/scripts/init_awi.py
+python3 .claude/skills/awi:init/scripts/init_data.py
 ```
 
 `_system/` and `.claude/` already exist — they ship with the source. Do not recreate them.
@@ -242,20 +231,10 @@ Do not narrate this step — it should feel instant and invisible.
 You're all set, <display_name>.
 
   /awi:new            — capture a task, idea or note
-  /awi:org-new <name>  — add your first organization
+  /awi:org nueva <name>  — add your first organization
   /help           — see all commands
 ```
 
 Then immediately run `/awi:new` so the user lands in a working context.
 
 ---
-
-## Logging
-
-At the end — regardless of outcome — log the invocation:
-
-```bash
-python3 .claude/skills/shared/scripts/log_command.py awi:introduction <outcome>
-```
-
-`<outcome>`: `completed` | `skipped` | `errored`
