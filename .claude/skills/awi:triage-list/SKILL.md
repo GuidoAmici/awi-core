@@ -1,6 +1,7 @@
 ---
 name: awi:triage-list
-description: Shows which issues need triage attention, or which are in a given role such as ready-for-agent. Usage: /awi:triage-list [role]
+description: Lists issues needing triage, or those in a given role.
+argument-hint: "[role]"
 ---
 
 # /awi:triage-list — What needs attention

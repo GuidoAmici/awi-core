@@ -1,6 +1,6 @@
 ---
 name: awi:update
-description: Traer la última versión del harness de AWI a esta instancia. Para instancias consumidoras — no requiere saber git. Usage: /awi:update
+description: Pulls the latest AWI harness into this instance, no git needed.
 ---
 
 # /awi:update — Actualizar el harness

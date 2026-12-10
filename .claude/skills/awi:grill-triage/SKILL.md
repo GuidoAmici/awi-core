@@ -1,6 +1,6 @@
 ---
 name: awi:grill-triage
-description: Three-phase grilling panel for an issue headed to ready-for-agent — strategy, effort, and quality spec — ending in an agent brief and an ADR. Invoked by /awi:triage-issue with the issue body and codebase context.
+description: Three-phase grill (strategy, effort, quality) ending in an agent brief and ADR. Called by /awi:triage-issue.
 ---
 
 # /awi:grill-triage — Triage panel

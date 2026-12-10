@@ -1,6 +1,6 @@
 ---
 name: awi:repo-status
-description: Lists every AWI repo — orgs, system repos, and codebases — and whether it is on or off for this operator. Usage: /awi:repo-status
+description: Lists which AWI repos and codebases are on or off.
 ---
 
 # /awi:repo-status — Repo status
