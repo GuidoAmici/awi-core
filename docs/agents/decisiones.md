@@ -11,6 +11,8 @@ The output file should cover: what changed, why, and any trade-offs considered.
 
 A session-to-session handoff is not an output: it goes to `agenda/handoffs/`, with `estado:` and `supersedes:` — see [file-formats.md § Handoff](../../_system/chief-of-staff/references/examples/file-formats.md#handoff).
 
+**Dónde vive cada ADR:** los de AWI, en `docs/adr/` de este repo; los de una org, en el `docs/adr/` del codebase al que afectan (por ejemplo, los de New Haze en el de su webapp). El output de agenda cuenta el porqué en el momento; el ADR es la decisión citable.
+
 # ADR status lifecycle
 
 Every ADR must carry a `status:` field in its YAML frontmatter:
