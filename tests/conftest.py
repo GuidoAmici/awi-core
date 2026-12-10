@@ -16,3 +16,6 @@ if SHARED.is_dir():
 # actualización real de plugins (red, ~30 s, toca ~/.claude). Los tests de
 # `plugin_autoupdate` la reactivan con monkeypatch.
 os.environ["AWI_NO_PLUGIN_UPDATE"] = "1"
+
+# Ídem para los barridos: un test no puede bajar stacks ni borrar worktrees reales.
+os.environ["AWI_NO_BARRIDOS"] = "1"
