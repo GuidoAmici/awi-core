@@ -92,3 +92,4 @@ conversación ni a mensajes de commit.
 - Si es destructivo, pide `sudo` o toca algo compartido, avisalo en una línea antes.
 - Un comando citado como ilustración no necesita ser pegable: decilo al introducirlo.
 - **Cada pedido trae su comando, aunque ya lo hayas dado.** Una pregunta que vuelve a un turno nuevo vuelve con el comando entero y el contexto para decidir: nunca «los comandos están en el reporte anterior» ni «en mis mensajes anteriores». El operador no tiene por qué buscar hacia atrás, y un comando viejo puede haber quedado desactualizado: se vuelve a medir antes de repetirlo.
+- **El comando va cuando toca correrlo.** Si recomendás esperar, la pregunta no trae el comando para aprobar: trae la recomendación y qué la destraba. El comando llega en el turno en que haya que correrlo.
