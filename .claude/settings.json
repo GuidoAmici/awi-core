@@ -40,6 +40,11 @@
             "type": "command",
             "command": "python3 $CLAUDE_PROJECT_DIR/.claude/hooks/worktree-guard.py",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3 $CLAUDE_PROJECT_DIR/.claude/hooks/guardas-org.py",
+            "timeout": 10
           }
         ]
       },
