@@ -18,18 +18,7 @@ Las `mattpocock-skills:<nombre>` no tienen copia local: vienen del plugin `mattp
 
 | Comando | Qué hace |
 |---|---|
-| `/awi:today` | Hub diario — mira cómo está el día y abre el ritual que corresponde. Se puede correr varias veces |
-| `/awi:today-start` | Check-in de la mañana: energía, horario, bloques, orgs y compromisos |
-| `/awi:today-plan` | Armar o refrescar el plan del día. Requiere check-in |
-| `/awi:today-end` | Retrospectiva: planeado contra real, energía y traspaso a mañana. Cierra el día |
-| `/awi:break-start <motivo>` | Registra el inicio de un descanso y publica el contexto |
-| `/awi:break-end` | Cierra el descanso, trae el contexto y muestra los totales |
-| `/awi:week` | El plan de la semana: tareas elegidas, modelo mental, avance |
-| `/awi:week-review` | Ritual del viernes — repriorizar lo pendiente y elegir el lote de la semana que viene |
-| `/awi:quarter` | Plan trimestral con objetivos, hitos de proyecto y hoja de ruta |
-| `/awi:year` | Plan anual con objetivos estratégicos y metas por trimestre |
 | `/awi:new <texto>` | Captura rápida — clasifica y archiva en el filetree |
-| `/awi:history` | Actividad reciente de git, legible |
 | `/awi:wrap-session` | Ritual de cierre — hilos abiertos, observaciones, publicación del contexto |
 | `/awi:despertada <org>` | Retomar el trabajo programado de una org desde su `agenda/estado.md` y reportar corto |
 
@@ -37,14 +26,9 @@ Las `mattpocock-skills:<nombre>` no tienen copia local: vienen del plugin `mattp
 
 | Comando | Qué hace |
 |---|---|
-| `/awi:triage-list [rol]` | Ver qué issues piden atención, o cuáles están en un rol |
-| `/awi:triage-issue <#N>` | Triar un issue por la máquina de estados de roles |
-| `/awi:triage-override <#N> <rol>` | Forzar un rol sin evaluar el issue |
 | `/mattpocock-skills:to-spec` | Convertir el contexto de la conversación en una spec (PRD) y publicarla al tracker |
 | `/mattpocock-skills:to-tickets` | Partir un plan o spec en issues agarrables por separado, en rebanadas verticales |
 | `/mattpocock-skills:grill-with-docs` | Sesión de grilling contra el modelo de dominio; actualiza `CONTEXT.md` y ADRs sobre la marcha |
-| `/awi:grill-triage` | Panel de tres fases para un issue que va a `ready-for-agent`; lo invoca `/awi:triage-issue` |
-| `/awi:delegate-issue` | Despachar issues `ready-for-agent` a agentes en background |
 
 ## Código
 
@@ -56,7 +40,7 @@ Las `mattpocock-skills:<nombre>` no tienen copia local: vienen del plugin `mattp
 
 | Comando | Qué hace |
 |---|---|
-| `/awi:introduction` | Onboarding de primera vez — GitHub, idioma, preferencias, scaffold, y termina en `/awi:today` |
+| `/awi:introduction` | Onboarding de primera vez — GitHub, idioma, preferencias, scaffold, y termina en `/awi:new` |
 | `/awi:init` | Clonar todo lo activo en `user-submodules.json`, más los codebases activos de cada org |
 | `/awi:user-login` | Loguear esta máquina con la cuenta de GitHub y cargar el perfil; materializa `my-awi-user` |
 | `/awi:user-create` | Crear un usuario y completar su perfil con una entrevista |
@@ -68,10 +52,3 @@ Las `mattpocock-skills:<nombre>` no tienen copia local: vienen del plugin `mattp
 | `/awi:repo-toggle <nombre>` | Prender o apagar cualquier repo de AWI: orgs, system repos, o un codebase suelto |
 | `/awi:repo-status` | Listar qué repos de AWI están prendidos o apagados |
 | `/awi:update` | Traer la última versión del harness publicada en `main` |
-
-## Índices de contexto
-
-| Comando | Qué hace |
-|---|---|
-| `/awi:index-audit` | Auditar qué carpetas no tienen `.abstract.md` / `.overview.md`, sin modificar nada |
-| `/awi:index-fix` | Crear o actualizar esos archivos siguiendo la convención OpenViking L0/L1 |

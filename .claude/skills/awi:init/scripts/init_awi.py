@@ -49,8 +49,8 @@ en la raíz se traga los hijos como repos embebidos.
 
 ## Skills
 
-`/awi:introduction`, `/awi:init`, `/awi:org-new`, `/awi:user-login`, `/awi:today`, `/awi:week`,
-`/awi:new`, `/awi:history`, `/awi:triage-list`, `/awi:delegate-issue`, `/awi:wrap-session`.
+`/awi:introduction`, `/awi:init`, `/awi:org-new`, `/awi:user-login`, `/awi:new`,
+`/awi:despertada`, `/awi:wrap-session`.
 """
 
 GITIGNORE = """\
