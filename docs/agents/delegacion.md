@@ -14,7 +14,7 @@
 
 **El informe vuelve en diez líneas como máximo, en los bloques de [`answerable`](../../plugins/answerable/rules/answerable.md) y cada ítem con su TLDR en negrita.** El brief lo pide explícitamente, porque el subagente lee el brief y no aquella norma: un informe sin direcciones obliga al agente principal a reescribirlo antes de pasárselo al operador, y ahí se pierde lo que el subagente encontró. Las preguntas para el operador vienen sin numerar, y las numera el Chief of Staff al juntarlas. El brief, en cambio, es un documento: abre con TLDR.
 
-- **Una tarea mecánica va con `model: "haiku"` al despachar:** re-mergear `origin/prod` o `test` en una rama `merge/`, relanzar un job o corregir el cuerpo de un PR. Lo que escribe código o migraciones sigue en Sonnet, el modelo que trae `trabajador`.
+- **Una tarea mecánica va con `model: "haiku"` al despachar:** re-mergear la rama base de un codebase en una rama de integración, relanzar un job o corregir el cuerpo de un PR. Lo que escribe código o migraciones sigue en Sonnet, el modelo que trae `trabajador`.
 
 ## Personas del roster
 
