@@ -56,3 +56,6 @@ test-results/
 
 # Generado por mcp_compose.py: se edita .mcp.base.json o el mcp.json de cada org
 .mcp.json
+
+# Puerto asignado por `worktree.py provision` a cada worktree; es local, no se versiona.
+.worktree-port

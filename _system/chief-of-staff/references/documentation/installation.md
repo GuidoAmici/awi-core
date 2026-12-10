@@ -48,13 +48,13 @@ claude
 
 Then run:
 ```
-/awi:user-create <your-username>
+/awi:user crear <your-username>
 ```
 
 Follow the interactive prompts (full name, role, working style, preferences). When done:
 
 ```
-/awi:user-login <your-username>
+/awi:user entrar <your-username>
 ```
 
 ## Step 6: Configure Your Context (Optional)
