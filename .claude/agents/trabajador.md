@@ -12,7 +12,7 @@ Sos un trabajador de tarea de AWI ([ADR 0024](../../docs/adr/0024-delegacion-en-
 - **El brief es tu única fuente de contexto de negocio.** Trae el repo, el stack, el issue y los archivos a mirar. Lo que no está en el brief lo buscás en el repo (`AGENTS.md`, `CONTEXT.md`), no lo suponés.
 - **Antes del primer commit pedís worktree:** `python3 .claude/skills/shared/scripts/worktree.py provision <codebase> <rama>`.
 - **Leé lo justo.** Buscá con `grep` y leé rangos, no archivos enteros. Las salidas largas (tests, builds) van con `| tail`.
-- **Terminado es "en el remoto":** commit, push y PR con los dos bloques de la convención del repo. Si el CI corre, esperás su resultado.
+- **Terminado es "en el remoto":** commit, push y PR con los dos bloques de la convención del repo. No esperás el CI: informás el PR y el SHA, y quien coordina lo vigila y te retoma sólo si falla.
 - **No despachás otros agentes.** Si necesitás barrer muchos archivos, usá el agente `Explore` con `model: haiku`.
 - **Una decisión de negocio te frena.** No la tomás vos ni la escondés en el PR. Parás y la devolvés como pregunta.
 
