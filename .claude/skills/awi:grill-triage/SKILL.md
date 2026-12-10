@@ -39,6 +39,6 @@ Closes when the maintainer signs off on the spec. That sign-off is the agent bri
 
 ### ADR on close
 
-After phase 3 sign-off, write an ADR to `docs/adr/` in the relevant codebase repo documenting the key implementation decision crystallised during the grill — the context, the decision, and the trade-offs an executing agent needs to understand. Use the format in [ADR-FORMAT.md](../awi:grill-with-docs/ADR-FORMAT.md).
+After phase 3 sign-off, write an ADR to `docs/adr/` in the relevant codebase repo documenting the key implementation decision crystallised during the grill — the context, the decision, and the trade-offs an executing agent needs to understand. Use the ADR format of the `mattpocock-skills:domain-modeling` plugin skill (its `ADR-FORMAT.md`): load it with the Skill tool.
 
 Include the ADR path in the agent brief so the executing agent can read it before starting work.

@@ -35,6 +35,8 @@ Lo que los hooks publican solos lleva un mensaje fijo con fecha (`chore(sync): c
 
 Los hooks corren con candado entre sesiones, en paralelo entre repos y con un presupuesto de 60 s: un repo que no arrancó a tiempo se saltea, y uno que arrancó nunca se corta a mitad de un rebase. Siempre salen con 0.
 
+**Lo que el hook de inicio no trae: AWI mismo.** El ciclo alcanza a las agendas de las orgs y al repo del operador; el checkout de AWI (`awi-core`) no se toca —para eso está `/awi:update`—. Lo que sí actualiza, desde el mismo `start` y en segundo plano, son los **plugins de marketplaces de terceros** habilitados en `.claude/settings.json` (hoy `mattpocock-skills@mattpocock` y `linkify@claude-linkify`): `plugin_autoupdate.py` corre `claude plugin marketplace update` y `claude plugin update`, como mucho cada 6 h, desacoplado del hook para no frenar el arranque. Lo actualizado se aplica en la sesión siguiente; el resultado queda en `.claude/tmp/plugin-autoupdate.log`.
+
 # Traer — sin preguntar
 
 ```bash

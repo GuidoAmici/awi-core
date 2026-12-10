@@ -151,7 +151,8 @@
       "source": {
         "source": "github",
         "repo": "mattpocock/skills"
-      }
+      },
+      "autoUpdate": true
     },
     "claude-hud": {
       "source": {
