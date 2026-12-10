@@ -47,6 +47,7 @@ Cada `_data/organizations/<name>/` y cada `_data/users/<github-id>/` es **un rep
 | Hacer un artifact (Design System de la org, fuente en el repo) | [artifacts.md](docs/agents/artifacts.md) |
 | Un PR trae migraciones | [migraciones-en-pr.md](docs/agents/migraciones-en-pr.md) |
 | Pentesting con Strix | [strix-pentesting.md](docs/agents/strix-pentesting.md) |
+| C: se queda sin espacio (discos de WSL) | [discos-wsl.md](docs/agents/discos-wsl.md) |
 | Definir un término del dominio | [definitions.md](_system/_agentic-workflow-integrator/definitions.md) y [CONTEXT.md](CONTEXT.md) |
 | Escribir un archivo de agenda | [file-formats.md](_system/chief-of-staff/references/examples/file-formats.md) |
 | Decidir si algo va a `people/` o a `user-profile-inference/` | [routing-rules.md](_system/_agentic-workflow-integrator/routing-rules.md) |
