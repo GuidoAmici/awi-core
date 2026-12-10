@@ -155,3 +155,110 @@ def test_el_hook_no_rompe_el_prompt_ante_una_entrada_invalida():
             [sys.executable, str(HOOK)], input=entrada, capture_output=True, text=True
         )
         assert r.returncode == 0, f"falló con {entrada!r}: {r.stderr}"
+
+
+# ── El uso se registra al empezar, por las dos puertas ────────────────────────
+
+def correr_hook(hook, registro, entrada: dict):
+    """Corre `main()` del hook con `entrada` en stdin, contra el registro aislado."""
+    import io
+    import sys
+
+    viejo = sys.stdin
+    sys.stdin = io.StringIO(json.dumps(entrada))
+    try:
+        assert hook.main() == 0
+    finally:
+        sys.stdin = viejo
+    return lc.leer(registro)
+
+
+def test_el_operador_tipea_una_skill_y_queda_registrada_al_empezar(registro):
+    """UserPromptSubmit: no hay llamada al tool Skill, así que es la única puerta."""
+    hook = cargar_hook()
+
+    [e] = correr_hook(hook, registro, {
+        "hook_event_name": "UserPromptSubmit",
+        "session_id": "s-123",
+        "prompt": "/awi:today",
+    })
+
+    assert e["command"] == "awi:today"
+    assert e["outcome"] == "invoked"
+    assert e["origen"] == "operador"
+    assert e["fuente"] == "prompt"
+    assert e["sesion"] == "s-123"
+    assert e["ts"]
+
+
+def test_el_modelo_invoca_una_skill_y_queda_registrada_al_empezar(registro):
+    """PreToolUse con matcher Skill: la puerta que el hook de prompt no ve."""
+    hook = cargar_hook()
+
+    [e] = correr_hook(hook, registro, {
+        "hook_event_name": "PreToolUse",
+        "session_id": "s-456",
+        "tool_name": "Skill",
+        "tool_input": {"skill": "mattpocock-skills:tdd", "args": "algo"},
+    })
+
+    assert e["command"] == "mattpocock-skills:tdd"
+    assert e["outcome"] == "invoked"
+    assert e["origen"] == "modelo"
+    assert e["fuente"] == "tool"
+    assert e["sesion"] == "s-456"
+
+
+def test_pretooluse_de_otro_tool_no_registra_nada(registro):
+    hook = cargar_hook()
+
+    assert correr_hook(hook, registro, {
+        "hook_event_name": "PreToolUse", "tool_name": "Bash",
+        "tool_input": {"command": "/awi:today"},
+    }) == []
+    assert correr_hook(hook, registro, {
+        "hook_event_name": "PreToolUse", "tool_name": "Skill", "tool_input": "raro",
+    }) == []
+
+
+def test_el_hook_de_pretooluse_no_decide_permisos():
+    """En PreToolUse, una salida en stdout podría leerse como decisión: no debe haber."""
+    import subprocess
+    import sys
+
+    entrada = json.dumps({"hook_event_name": "PreToolUse", "tool_name": "Skill",
+                          "tool_input": {"skill": "awi:today"}, "session_id": "x"})
+    r = subprocess.run([sys.executable, str(HOOK)], input=entrada,
+                       capture_output=True, text=True)
+    assert r.returncode == 0
+    assert r.stdout == ""
+
+
+def test_el_hook_esta_registrado_en_pretooluse_con_matcher_skill():
+    settings = json.loads((AWI_ROOT / ".claude/settings.json").read_text())
+    comandos = [
+        h.get("command", "")
+        for entrada in settings["hooks"].get("PreToolUse", [])
+        if entrada.get("matcher") == "Skill"
+        for h in entrada.get("hooks", [])
+    ]
+    assert any("log-skill-use" in c for c in comandos), comandos
+
+
+def test_una_ruta_no_es_una_skill():
+    hook = cargar_hook()
+
+    assert hook.skill_invocada("/etc/hosts está roto") is None
+    assert hook.skill_invocada("/awi:today") == "awi:today"
+
+
+def test_el_resultado_de_la_skill_no_cuenta_como_otro_uso(registro):
+    """El uso lo anota el hook al empezar; el `completed` del final es el resultado."""
+    lc.registrar("awi:today", "invoked", fuente="prompt", origen="operador")
+    lc.registrar("awi:today", "completed", fuente="skill")
+    # Una línea vieja, de antes del hook (sin `fuente`): era el único rastro del uso.
+    with registro.open("a") as f:
+        f.write(json.dumps({"ts": "2026-01-01T00:00", "command": "awi:week",
+                            "outcome": "completed"}) + "\n")
+
+    assert lc.conteo(registro) == {"awi:today": 1, "awi:week": 1}
