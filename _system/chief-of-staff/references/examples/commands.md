@@ -4,7 +4,7 @@
 
 | Command | Purpose | Example |
 |---------|---------|---------|
-| `/awi:user-login <username>` | Load user profile for session | `/awi:user-login guido` |
+| `/awi:user entrar <username>` | Load user profile for session | `/awi:user entrar guido` |
 | `/awi:new <text>` | Quick capture — classify and file | `/awi:new call John about project by Friday` |
 | `/awi:despertada <org>` | Resume an org's scheduled work from its `agenda/estado.md` | `/awi:despertada newhaze` |
 | `/awi:wrap-session` | End-of-session ritual | `/awi:wrap-session` |

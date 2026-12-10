@@ -5,6 +5,8 @@ description: Clones every active repo and codebase in user-submodules.json.
 
 # /awi:init — Materialise Repos
 
+**Primera vez:** si `_data/users/` y `_data/organizations/` no existen o están vacíos, no hay nada que materializar: seguí [primera-vez.md](primera-vez.md) (onboarding de GitHub a una instancia andando) y volvé acá al terminar.
+
 Reads the current user's `user-submodules.json` and each org's `codebases.json`, then clones
 whatever is missing. Nothing here is a submodule — see
 [ADR 0009](../../../docs/adr/0009-manifiestos-json-en-lugar-de-submodulos.md).
@@ -65,7 +67,7 @@ Which would you like to toggle on? (list names, or n to skip)
 
 - **If names given** → for each name:
   ```bash
-  python3 .claude/skills/awi:repo-toggle/scripts/toggle_submodule.py on <name>
+  python3 .claude/skills/shared/scripts/toggle_repo.py enable <name>
   ```
   Then re-run `init_orgs.py` from Step 1.
 
@@ -105,7 +107,7 @@ No orgs registered. Would you like to:
   2. Import an existing one from GitHub
 ```
 
-- **1 or 2** → hand off to `/awi:org-new` (create) or `/awi:org-import` (import).
+- **1 or 2** → hand off to `/awi:org nueva` (create) or `/awi:org importar` (import).
 - **Neither** → log as `skipped`, done.
 
 ---
