@@ -146,6 +146,37 @@ Settings → Branches → dev, empujar, y volver a activarlo.
 4. Si hay un PR abierto, va a quedar apuntando a commits que ya no existen:
    cerrarlo y reabrirlo desde la rama nueva.
 
+## Purga de `info/` — 2026-12-10
+
+`info/outputs/` guardaba análisis de issues de una org privada. El PR #137 los
+sacó del árbol; seguían en el historial público. Aprobada por el operador.
+
+| Qué | Dato |
+|---|---|
+| Rutas | las 24 que alguna vez estuvieron bajo `info/` (todas `info/outputs/*.md`), sacadas con `git log --all --name-only -- info/` |
+| Método | `git-filter-repo --invert-paths` con una `--path` por ruta, sobre un clon espejo nuevo. No se usó `history_purge.py`: su plan sale de `sensitive.json` y no señala `info/` |
+| `main` | `f72a039` → `cc78984` (el árbol es idéntico, sólo cambian los SHA) |
+| Commits | 296 reescritos, 11 descartados por quedar vacíos |
+| Verificación | `git log --all -- info/` y `rev-list --all --objects` sin resultados en el espejo, y árbol de `main` igual byte a byte |
+| Publicación | `--force-with-lease` sobre el SHA leído de cada ref, sin `--mirror` (las `refs/pull/*` no se tocan) |
+| Ramas reescritas | las 4 de PRs abiertos que contenían los archivos, más la de release-please |
+| Tags reescritos | `v0.2.0` a `v0.8.0` y `archivo/rituales-2026-12` |
+| Respaldo | bundle de todas las refs previas a la purga, en el scratchpad de la sesión que la ejecutó (no es durable: copiarlo si se quiere conservar) |
+
+`main` tiene protección contra force-push. Se habilitó `allow_force_pushes` sólo
+durante el push y se volvió a deshabilitar de inmediato; el resto de la
+protección (`enforce_admins`) quedó como estaba.
+
+### Límites
+
+- Los SHA viejos pueden seguir accesibles por URL directa o por API hasta que
+  GitHub los recolecte. Las `refs/pull/*` del servidor siguen apuntando a commits
+  viejos y no se pueden borrar desde el cliente.
+- No hay forma documentada de pedirle a GitHub que los olvide sin pasar por
+  soporte. Se deja como trámite pendiente del operador.
+- Los clones previos quedan obsoletos: `/awi:update` o reset duro a `origin/main`.
+  Las ramas locales de PRs viejos conservan el historial anterior hasta borrarlas.
+
 ## Lo que la purga NO garantiza
 
 **Reescribir el historial no borra nada en GitHub.** Los objetos quedan sin
