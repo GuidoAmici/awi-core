@@ -1,6 +1,7 @@
 ---
 name: awi:org-new
-description: Creates a new organization from scratch — scaffolds agenda/, documentation/ and codebase/, creates its GitHub repo, and registers it in the manifest. Usage: /awi:org-new <name>
+description: Creates a new org: scaffold, GitHub repo and manifest entry.
+argument-hint: "<name>"
 ---
 
 # /awi:org-new — New organization

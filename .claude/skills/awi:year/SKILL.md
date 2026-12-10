@@ -1,6 +1,6 @@
 ﻿---
 name: awi:year
-description: Generate yearly plan with strategic goals, quarterly targets, and project roadmap. Part of chief-of-staff vault system.
+description: Builds the yearly plan: goals, quarterly targets, roadmap.
 model: sonnet
 subagent_type: Studio Producer
 ---

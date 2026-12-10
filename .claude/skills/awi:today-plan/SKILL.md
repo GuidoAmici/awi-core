@@ -1,8 +1,9 @@
 ---
 name: awi:today-plan
-description: Builds or refreshes today's task list from issues, energy, and available time. Requires a morning check-in; re-runnable throughout the day. Usage: /awi:today-plan [YYYY-MM-DD]
+description: Builds or refreshes today's task list; needs the morning check-in.
 allowed-tools: Read, Write, Edit, Bash, Glob
 model: sonnet
+argument-hint: "[YYYY-MM-DD]"
 ---
 
 # /awi:today-plan — Today's plan

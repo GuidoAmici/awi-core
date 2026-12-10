@@ -1,6 +1,6 @@
 ﻿---
 name: awi:new
-description: Quick capture - classify and file natural language input into the vault. Part of chief-of-staff system. Use for capturing tasks, ideas, project notes, or people notes.
+description: Quick capture: files a task, idea, project or person note into the vault.
 argument-hint: <whatever's on your mind (projects, ideas, or tasks)>
 allowed-tools: Read, Glob, Write, Edit, AskUserQuestion
 model: haiku

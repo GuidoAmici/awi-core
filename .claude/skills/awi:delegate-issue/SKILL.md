@@ -1,6 +1,6 @@
 ---
 name: awi:delegate-issue
-description: Scan for ready-for-agent issues and dispatch them to background agents. Only issues that completed a grill session (reflected by ready-for-agent label + Assigned agent in brief) are eligible.
+description: Dispatches ready-for-agent issues that passed a grill session to background agents.
 ---
 
 # Delegate Issue

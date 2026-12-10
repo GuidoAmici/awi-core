@@ -1,6 +1,7 @@
 ---
 name: awi:break-start
-description: Starts a break — logs the time and motive in today's daily file and publishes the shared context. Usage: /awi:break-start <motive>
+description: Starts a break: logs time and motive, publishes shared context.
+argument-hint: "<motive>"
 ---
 
 # /awi:break-start — Start a break

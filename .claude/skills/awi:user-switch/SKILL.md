@@ -1,6 +1,6 @@
 ---
 name: awi:user-switch
-description: Switches to another user already materialised on this machine — syncs and deactivates the current one, then activates the new one. Usage: /awi:user-switch
+description: Switches to another user already on this machine.
 allowed-tools: Read, Write, Bash, Glob, AskUserQuestion
 model: sonnet
 ---

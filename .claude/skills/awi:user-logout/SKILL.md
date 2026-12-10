@@ -1,6 +1,6 @@
 ---
 name: awi:user-logout
-description: Logs out the current user — syncs their data, regenerates the derived config, and removes the local clone. The GitHub repo stays. Usage: /awi:user-logout
+description: Logs out the current user, syncing first; the GitHub repo stays.
 allowed-tools: Read, Write, Bash, Glob, AskUserQuestion
 model: sonnet
 ---

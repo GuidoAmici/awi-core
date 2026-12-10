@@ -1,6 +1,7 @@
 ---
 name: awi:triage-override
-description: Moves an issue to a triage role directly, on the maintainer's word, without evaluating it. Usage: /awi:triage-override <#N> <role>
+description: Moves an issue to a triage role on the maintainer's word, without evaluating.
+argument-hint: "<#N> <role>"
 ---
 
 # /awi:triage-override — Force a role

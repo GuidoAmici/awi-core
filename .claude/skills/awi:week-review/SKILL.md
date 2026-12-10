@@ -1,6 +1,6 @@
 ---
 name: awi:week-review
-description: Friday ritual. Review all pending tasks, re-rank by priority, and select next week's work batch.
+description: Friday ritual: re-rank pending tasks and pick next week's batch.
 ---
 
 # /awi:week-review - Weekly Priority Review
