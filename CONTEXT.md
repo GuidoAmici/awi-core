@@ -243,7 +243,7 @@ _Evitar_: scanner, linter de seguridad.
 - **`.gitmodules` efímero.** Existió un generador que lo escribía desde `user-submodules.json`. No existe más, y el archivo está en `.gitignore` como guardia: uno que aparezca es un bug a notar, no configuración a commitear.
 - **`active-orgs.json`** significaba lo que hoy es `user-submodules.json` — resuelto: renombrado y ampliado para cubrir System Repos junto con orgs. Está eliminado.
 - **`workspace_repo`** chocaba con el `url` que espera el código — resuelto: unificado a `url`. `workspace_repo` se deriva en tiempo de ejecución, nunca se guarda.
-- **«toggle»** se usaba para orgs y para System Repos — resuelto: un solo `/awi:repo-toggle` que trata todos los tipos igual.
+- **«toggle»** se usaba para orgs y para System Repos — resuelto: un solo `/awi:repo` que trata todos los tipos igual.
 - **«issues cross-org»** (issues en el repo del usuario con etiquetas `org:`) — resuelto: concepto eliminado. El repo del usuario tiene issues personales; los de una org viven en el tracker de esa org. El org de un issue es el tracker del que vino, nunca una etiqueta.
 - **`employees.json`** era el registro de personas-agente — resuelto: eliminado, las personas-agente se descubren desde `_system/agency-agents/`, como decidió el [ADR 0008](docs/adr/0008-agent-discovery-desde-agency-agents.md).
 - **`/awi-sync`** era el comando de sincronización — resuelto: reemplazado por el Ciclo de contexto (`context_sync.py`), porque dejaba repos a mitad de un rebase fallido.

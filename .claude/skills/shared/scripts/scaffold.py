@@ -194,7 +194,7 @@ def registrar(
     try:
         datos = json.loads(manifiesto.read_text(encoding="utf-8"))
     except FileNotFoundError as e:
-        raise ScaffoldFallido(f"no existe el manifiesto {manifiesto}: ¿corriste /awi:user-login?") from e
+        raise ScaffoldFallido(f"no existe el manifiesto {manifiesto}: ¿corriste /awi:user entrar?") from e
     except json.JSONDecodeError as e:
         raise ScaffoldFallido(f"{manifiesto} no es JSON válido: {e}") from e
 

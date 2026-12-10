@@ -40,15 +40,8 @@ Las `mattpocock-skills:<nombre>` no tienen copia local: vienen del plugin `mattp
 
 | Comando | Qué hace |
 |---|---|
-| `/awi:introduction` | Onboarding de primera vez — GitHub, idioma, preferencias, scaffold, y termina en `/awi:new` |
-| `/awi:init` | Clonar todo lo activo en `user-submodules.json`, más los codebases activos de cada org |
-| `/awi:user-login` | Loguear esta máquina con la cuenta de GitHub y cargar el perfil; materializa `my-awi-user` |
-| `/awi:user-create` | Crear un usuario y completar su perfil con una entrevista |
-| `/awi:user-switch` | Cambiar a otro usuario ya materializado en la máquina |
-| `/awi:user-logout` | Sincronizar y sacar de la máquina al usuario actual |
-| `/awi:user-prefs` | Ver y editar las preferencias del usuario actual |
-| `/awi:org-new <nombre>` | Crear una organización desde cero |
-| `/awi:org-import <nombre>` | Traer una organización desde un repo de GitHub existente |
-| `/awi:repo-toggle <nombre>` | Prender o apagar cualquier repo de AWI: orgs, system repos, o un codebase suelto |
-| `/awi:repo-status` | Listar qué repos de AWI están prendidos o apagados |
+| `/awi:init` | Clonar todo lo activo en `user-submodules.json`; con `_data/` vacío, onboarding de primera vez (GitHub, idioma, preferencias, scaffold) |
+| `/awi:user <crear\|entrar\|salir\|cambiar\|prefs>` | Usuarios de esta máquina: login con la cuenta de GitHub, perfil, cambio de usuario y preferencias |
+| `/awi:org <nueva\|importar> <nombre>` | Crear una organización desde cero o traerla desde su repo de GitHub |
+| `/awi:repo [nombre] [on\|off]` | Sin argumentos lista qué repos de AWI están prendidos; con nombre prende o apaga una org, un repo de sistema o un codebase |
 | `/awi:update` | Traer la última versión del harness publicada en `main` |

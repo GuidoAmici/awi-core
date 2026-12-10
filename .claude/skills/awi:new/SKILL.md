@@ -86,7 +86,7 @@ Then file under `<agenda-base>`:
 - People → `<agenda-base>people/<slug>.md`
 - Ideas → `<agenda-base>ideas/<slug>.md`
 
-If `current-user.json` does not exist, stop and tell the operator to run `/awi:user-login`.
+If `current-user.json` does not exist, stop and tell the operator to run `/awi:user entrar`.
 
 ## Product/App/Feature References
 

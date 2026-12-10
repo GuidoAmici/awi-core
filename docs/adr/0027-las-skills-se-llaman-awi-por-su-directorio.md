@@ -1,6 +1,14 @@
+---
+status: Superseded
+superseded-by: 0030-una-skill-por-tema-con-subcomandos.md
+---
+
 # Las skills se llaman `awi:` por su directorio, y cada una hace una sola cosa
 
-> **Estado: aceptado (2026-11-05).** Lo pidió el operador, que eligió el mecanismo con el costo a la vista.
+> **Estado: supersedido por el [ADR 0030](0030-una-skill-por-tema-con-subcomandos.md) (2026-12-10),
+> en lo de «una skill, un trabajo».** Sigue vigente que el prefijo `awi:` sale del nombre del
+> directorio; ya no lo está la regla de partir cada tema en una skill por operación.
+> Aceptado el 2026-11-05: lo pidió el operador, que eligió el mecanismo con el costo a la vista.
 
 ## El problema
 
