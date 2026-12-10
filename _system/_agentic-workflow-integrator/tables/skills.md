@@ -48,7 +48,6 @@ Toda skill vive en un directorio `awi:<nombre>`, y ese nombre es el que muestra 
 | Comando | Qué hace |
 |---|---|
 | `/awi:improve-codebase-architecture` | Buscar oportunidades de profundizar módulos, guiado por `CONTEXT.md` y los ADRs |
-| `/awi:write-a-skill` | Crear una skill nueva con estructura y divulgación progresiva |
 | `/awi:zoom-out` | Pedir contexto más amplio o una perspectiva de más alto nivel |
 
 ## Instancia, usuarios y organizaciones
