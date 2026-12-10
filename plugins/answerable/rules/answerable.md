@@ -55,7 +55,7 @@ Leer sólo las negritas tiene que alcanzar para tener la respuesta entera.
 - Cada pregunta recibe el próximo número libre de la sesión y lo conserva. Un número no se reusa ni se corre: si quedan la 21 y la 23, se escriben 21 y 23.
 - El número va dentro de la negrita: `- **52. ¿La página enlaza al tema 5?**`. Una línea que empieza con `52.` la renumera Markdown.
 - Se agrupan por módulo, con un `###` por grupo.
-- Las no contestadas vuelven enteras en cada turno: número, pregunta, contexto, opciones y recomendación. Una que dejó de importar se retira diciéndolo.
+- Las no contestadas vuelven enteras en cada turno: número, pregunta, contexto, opciones, recomendación y, si piden correr algo, el comando. Una que dejó de importar se retira diciéndolo.
 - El operador contesta «22. Sí». Al actuar, nombrá la pregunta en pocas palabras; si el número no coincide con ninguna abierta, confirmá antes.
 - La numeración sobrevive a la sesión. Un subagente no numera: numera quien le habla al operador.
 - Con preguntas abiertas no se espera: hacé todo lo que no depende de la respuesta, y cada pregunta dice qué frenó.
@@ -91,3 +91,4 @@ conversación ni a mensajes de commit.
 - Los valores van resueltos y literales. Un placeholder es el último recurso: en `MAYÚSCULAS` y explicado arriba del bloque. Un secreto viaja sólo como nombre de variable.
 - Si es destructivo, pide `sudo` o toca algo compartido, avisalo en una línea antes.
 - Un comando citado como ilustración no necesita ser pegable: decilo al introducirlo.
+- **Cada pedido trae su comando, aunque ya lo hayas dado.** Una pregunta que vuelve a un turno nuevo vuelve con el comando entero y el contexto para decidir: nunca «los comandos están en el reporte anterior» ni «en mis mensajes anteriores». El operador no tiene por qué buscar hacia atrás, y un comando viejo puede haber quedado desactualizado: se vuelve a medir antes de repetirlo.
