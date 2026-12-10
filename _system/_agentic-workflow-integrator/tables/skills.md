@@ -31,6 +31,7 @@ Las `mattpocock-skills:<nombre>` no tienen copia local: vienen del plugin `mattp
 | `/awi:new <texto>` | Captura rápida — clasifica y archiva en el filetree |
 | `/awi:history` | Actividad reciente de git, legible |
 | `/awi:wrap-session` | Ritual de cierre — hilos abiertos, observaciones, publicación del contexto |
+| `/awi:despertada <org>` | Retomar el trabajo programado de una org desde su `agenda/estado.md` y reportar corto |
 
 ## Issues y planificación
 
