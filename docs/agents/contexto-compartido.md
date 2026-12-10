@@ -12,10 +12,7 @@ Por eso cada momento está **anclado como paso de la skill que lo abre**, y acá
 
 | Momento | Qué | Anclado en |
 |---|---|---|
-| Abrir o refrescar el día | traer | `/awi:today` |
-| Antes de leer el tracker | traer | `/awi:triage-list`, `/awi:triage-issue`, `/awi:triage-override`, `/awi:delegate-issue` |
-| Empezar un descanso | publicar | `/awi:break-start <motivo>` |
-| Volver de un descanso | traer | `/awi:break-end` |
+| Retomar el trabajo de una org | traer | `/awi:despertada <org>` |
 | Cerrar la sesión | publicar | `/awi:wrap-session` |
 | Abrir o retomar la sesión | traer y publicar lo pendiente | hook `SessionStart` (`startup`, `resume`) |
 | Antes de compactar | publicar y traer | hook `PreCompact` |

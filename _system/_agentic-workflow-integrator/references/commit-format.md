@@ -34,7 +34,7 @@ El scope es **opcional pero recomendado**. Suele ser:
 
 ## Filtro de actividad
 
-Los reportes (`/awi:today`, `/awi:history`, `/awi:quarter`) filtran por prefijo de
+Los reportes por actividad filtran por prefijo de
 Conventional Commit. Durante la transición el filtro también matchea el viejo
 `cos:` para no perder historial:
 

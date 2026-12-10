@@ -35,7 +35,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1].parent
 sys.path.insert(0, str(RAIZ / ".claude/skills/shared/scripts"))
 
-#: `/awi:today`, `/awi:org-new newhaze`, `/code-review ultra 42`. El nombre puede tener
+#: `/awi:despertada newhaze`, `/awi:org-new newhaze`, `/code-review ultra 42`. El nombre puede tener
 #: guiones y dos puntos (las skills de plugin son `plugin:skill`). Tiene que
 #: terminar en espacio o fin de texto: `/etc/hosts está roto` no es una skill.
 INVOCACION = re.compile(r"^\s*/([a-zA-Z][a-zA-Z0-9:_-]*)(?=\s|$)")
