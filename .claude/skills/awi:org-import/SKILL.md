@@ -1,6 +1,7 @@
 ---
 name: awi:org-import
-description: Imports an organization from an existing GitHub repo — clones it, registers it in the manifest, and scaffolds only the AWI structure it lacks. Usage: /awi:org-import <name>
+description: Imports an org from its existing GitHub repo.
+argument-hint: "<name>"
 ---
 
 # /awi:org-import — Import an organization

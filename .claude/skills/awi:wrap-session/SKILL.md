@@ -1,6 +1,6 @@
 ---
 name: awi:wrap-session
-description: End-of-session ritual. Closes open threads first, then saves observations, publishes the shared context, and reports.
+description: End-of-session ritual: closes threads, saves observations, publishes context, reports.
 allowed-tools: Read, Write, Edit, Bash, Glob, AskUserQuestion
 model: sonnet
 subagent_type: general-purpose

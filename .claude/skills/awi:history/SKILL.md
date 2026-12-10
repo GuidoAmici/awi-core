@@ -1,6 +1,6 @@
 ---
 name: awi:history
-description: Show recent git activity in readable format. Part of chief-of-staff system.
+description: Shows recent git activity, readable.
 allowed-tools: Bash
 model: haiku
 subagent_type: general-purpose

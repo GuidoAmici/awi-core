@@ -1,6 +1,6 @@
 ---
 name: awi:today
-description: Daily hub — detects the state of the day and opens the right ritual: check-in, plan, or close-out. Re-runnable throughout the day.
+description: Daily hub: opens check-in, plan or close-out depending on the day's state.
 allowed-tools: Read, Write, Edit, Bash, Glob
 model: sonnet
 ---

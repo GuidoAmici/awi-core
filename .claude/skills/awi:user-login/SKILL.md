@@ -1,6 +1,6 @@
 ---
 name: awi:user-login
-description: Logs this machine in with the GitHub account — materialises my-awi-user and loads the profile for the session. Usage: /awi:user-login
+description: Logs this machine in with a GitHub account and loads the profile.
 allowed-tools: Read, Write, Bash, Glob, AskUserQuestion
 model: sonnet
 ---

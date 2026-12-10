@@ -1,8 +1,9 @@
 ---
 name: awi:today-start
-description: Morning check-in — energy, working hours, blocks, orgs, and today's commitments. Use to start the day, before building the plan. Usage: /awi:today-start [YYYY-MM-DD]
+description: Morning check-in: energy, hours, blocks and commitments.
 allowed-tools: Read, Write, Edit, Bash, Glob
 model: sonnet
+argument-hint: "[YYYY-MM-DD]"
 ---
 
 # /awi:today-start — Morning check-in

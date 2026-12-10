@@ -1,6 +1,6 @@
 ---
 name: awi:user-prefs
-description: Shows who is logged in and their preferences and long-term patterns, and edits them on request. Usage: /awi:user-prefs
+description: Shows and edits the logged-in user's preferences.
 allowed-tools: Read, Write, Bash, Glob, AskUserQuestion
 model: sonnet
 ---

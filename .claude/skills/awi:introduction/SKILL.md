@@ -1,6 +1,6 @@
 ---
 name: awi:introduction
-description: First-time AWI onboarding. Explains what AWI is, links GitHub account, sets preferences, scaffolds the repo, and lands the user in /awi:today. Single command — no follow-up required. Usage: /awi:introduction
+description: First-time AWI onboarding, from GitHub login to /awi:today.
 ---
 
 # /awi:introduction — Get Started with AWI

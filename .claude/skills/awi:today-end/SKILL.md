@@ -1,8 +1,9 @@
 ---
 name: awi:today-end
-description: Day retrospective — planned vs actual, energy, week pulse, and tomorrow's handoff; closes the day. Use at the end of the day. Usage: /awi:today-end [YYYY-MM-DD]
+description: End-of-day retrospective and tomorrow's handoff.
 allowed-tools: Read, Write, Edit, Bash, Glob
 model: sonnet
+argument-hint: "[YYYY-MM-DD]"
 ---
 
 # /awi:today-end — Close the day

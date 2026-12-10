@@ -1,6 +1,6 @@
 ---
 name: awi:index-fix
-description: Creates or updates .abstract.md and .overview.md across _system/ and _data/. Use after moving or restructuring folders, materialising an org, or when context files look stale. Usage: /awi:index-fix
+description: Creates or updates .abstract.md and .overview.md after moving folders or adding an org.
 allowed-tools: Read, Write, Bash, Glob
 model: sonnet
 ---

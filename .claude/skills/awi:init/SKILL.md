@@ -1,6 +1,6 @@
 ---
 name: awi:init
-description: Clone every repo active in the user's user-submodules.json, plus each org's active codebases. Usage: /awi:init
+description: Clones every active repo and codebase in user-submodules.json.
 ---
 
 # /awi:init — Materialise Repos
