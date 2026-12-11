@@ -111,3 +111,13 @@ def correr_hook(payload):
 def test_el_hook_sale_0_ante_basura_y_ante_un_comando_inocuo():
     assert subprocess.run([sys.executable, str(HOOK)], input="no json", capture_output=True, text=True).returncode == 0
     assert correr_hook({"tool_input": {"command": "ls"}, "cwd": "/tmp"}).returncode == 0
+
+
+def test_salvo_rama_admite_comodines(orgs, monkeypatch):
+    reglas = json.loads(json.dumps(REGLAS))
+    reglas["reglas"][2]["salvo_rama"].append("merge/*-en-test")
+    (orgs / "acme" / ".awi" / "guardas.json").write_text(json.dumps(reglas))
+    monkeypatch.setattr(g, "rama_de", lambda d: "merge/38-pedido-en-test")
+    assert evaluar(orgs, 'git merge --no-ff feat/38-pedido -m "llevar a test"') is None
+    monkeypatch.setattr(g, "rama_de", lambda d: "feat/38-pedido")
+    assert "sin-merge-de-test" in evaluar(orgs, "git merge origin/test")

@@ -15,7 +15,7 @@ lo suyo en su propio repo, `<org>/.awi/guardas.json`:
         {"id": "sin-force",
          "patron": "git\\s+(?:-C\\s+\\S+\\s+)?push\\b.*(?:--force|\\s-f\\b)",
          "motivo": "Nunca --force.",
-         "salvo_rama": ["scratch"]}           # opcional: ramas donde sí se permite
+         "salvo_rama": ["scratch", "merge/*"]} # opcional: ramas donde sí se permite (admite * y ?)
       ]
     }
 
@@ -34,6 +34,7 @@ esquiva. Un `guardas.json` roto o ausente no frena nada.
 """
 
 import json
+import fnmatch
 import re
 import shlex
 import subprocess
@@ -167,7 +168,7 @@ def evaluar(comando: str, cwd: Path, orgs_dir: Path) -> str | None:
                 except (KeyError, TypeError, re.error):
                     continue
                 salvo = regla.get("salvo_rama") or []
-                if salvo and rama_de(actual) in salvo:
+                if salvo and any(fnmatch.fnmatchcase(rama_de(actual), p) for p in salvo):
                     continue
                 return (f"Guarda de {org} «{regla.get('id', '?')}»: "
                         f"{regla.get('motivo', 'comando prohibido contra prod')}")
