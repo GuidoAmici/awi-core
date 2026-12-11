@@ -13,7 +13,7 @@ Los procedimientos compartidos (**Authenticate and materialise**, **Sync**, **De
 ## entrar [login]
 
 1. Con `login`: buscá entre los usuarios ya materializados el que coincida por `login` o `github-id` en el frontmatter de `_data/users/*/awi-user-profile.md`. Si está, es un `cambiar`: seguí ese procedimiento. Si no está, o no se dio `login`, seguí en el paso 2.
-2. Corré **Authenticate and materialise**.
+2. Si hay otro usuario activo, corré **Sync** para él; su clon queda en disco: entrar con otra cuenta es un cambio, no una salida. Después corré **Authenticate and materialise**.
 3. Mostrá el primer vistazo de la sesión desde `_data/users/<id>/awi-user-profile.md` (rol, preferencias activas, patrones de largo plazo) y la última entrada de `agenda/user-profile-inference/`, en 3 a 5 viñetas.
 
 ## crear
@@ -31,7 +31,7 @@ Los procedimientos compartidos (**Authenticate and materialise**, **Sync**, **De
 ## cambiar [login]
 
 1. Listá los directorios de `_data/users/` que tengan un repo clonado (`.git`) y no sean el usuario actual; con `login`, elegí ése. Si no hay ninguno: «No hay otros usuarios; usá `/awi:user entrar`.»
-2. Si hay usuario actual, corré **Sync** y **Deactivate** para él.
+2. Si hay usuario actual, corré **Sync** para él. **No** corras **Deactivate**: su clon queda en `_data/users/<id>/`, así volver es inmediato y no se pierde nada sin subir. Sólo `salir` borra un clon.
 3. Activá al elegido, clonando su repo si falta: `git clone https://github.com/<login>/my-awi-user.git _data/users/<id>`.
 4. Actualizá `current-user.json`, mostrá el primer vistazo del perfil (como en `entrar`) y corré **Regenerate config**.
 

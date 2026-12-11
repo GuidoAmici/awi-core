@@ -65,9 +65,14 @@ git push origin only
 cd -
 ```
 
-If push fails: warn operator and ask whether to proceed anyway. Never proceed silently on push failure.
+If push fails, never proceed silently:
+
+- **`cambiar` or `entrar` with another account** — warn the operator (name the unpushed commits and files) and continue: the clone stays on disk, so nothing is lost.
+- **`salir`** — warn and ask whether to proceed. **Deactivate** deletes the clone, so proceeding destroys whatever did not reach GitHub.
 
 ## Deactivate
+
+**Only `salir` runs this.** `cambiar` and `entrar` with another account never do: the previous user's clone stays on disk.
 
 Makes the user's local data inaccessible without deleting the GitHub repo. Remove the local clone; the GitHub repo is untouched, so logging back in re-materialises it:
 
