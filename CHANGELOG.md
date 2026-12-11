@@ -2,6 +2,97 @@
 
 Las versiones `0.3.0` en adelante se reconstruyeron retroactivamente el 2026-07-29 a partir del historial, un hito por decisión de arquitectura registrada. Ver [ADR 0014](docs/adr/0014-el-problema-era-la-distribucion-no-la-composicion.md).
 
+## [0.9.0](https://github.com/GuidoAmici/awi-core/compare/v0.8.0...v0.9.0) (2026-12-11)
+
+
+### Características
+
+* **awi:** compactar-wsl.ps1 corre de un tiron, sin preguntas ([49d088d](https://github.com/GuidoAmici/awi-core/commit/49d088d374c6654b494e6b8c33d1ae245e4ee8eb))
+* **awi:** limpiar-wsl limpia los runners de GitHub Actions sin job en curso ([0c55e6d](https://github.com/GuidoAmici/awi-core/commit/0c55e6dd06b7da88087a501f580fbceb57845b9c))
+* **awi:** limpiar-wsl limpia los runners de GitHub Actions sin job en curso ([9b77048](https://github.com/GuidoAmici/awi-core/commit/9b7704841c015cb8ce7d465b8c26e1d2e74f3166))
+* **awi:** limpiar-wsl, limpieza diaria dentro de Ubuntu sin apagar WSL ([62d566e](https://github.com/GuidoAmici/awi-core/commit/62d566eee5fff094351659f225453a2334a76069))
+* **awi:** limpieza diaria de WSL y compactar-wsl.ps1 sin preguntas ([5c1925e](https://github.com/GuidoAmici/awi-core/commit/5c1925e0ff5811d2db4e0e661b4f6f1245601bc5))
+* **awi:** linkify enlaza los issues de las respuestas; answerable deja de hacerlo y vuelve a actualizarse ([#122](https://github.com/GuidoAmici/awi-core/issues/122)) ([63f1508](https://github.com/GuidoAmici/awi-core/commit/63f150863963ee48030306c678e4cb0719578a60))
+* **despertada:** /awi:despertada &lt;org&gt; retoma el trabajo desde agenda/estado.md ([abe2620](https://github.com/GuidoAmici/awi-core/commit/abe2620f6cced5e91f811feaa284eb0cdf7fdf2f))
+* **despertada:** /awi:despertada &lt;org&gt; retoma el trabajo desde agenda/estado.md ([c9678a9](https://github.com/GuidoAmici/awi-core/commit/c9678a92b5ec569a9b62d34dbf312645d02385ed))
+* **guardas:** un hook por org frena los comandos prohibidos en prod ([59a2b18](https://github.com/GuidoAmici/awi-core/commit/59a2b182262e8c5f3a4ff6f8ab53d9822871f366))
+* **guardas:** un hook por org frena los comandos que su repo declara prohibidos en prod ([e389c0c](https://github.com/GuidoAmici/awi-core/commit/e389c0cab44b56164cd8dfea8177df76e838fea3))
+* **log:** el uso de una skill se registra al empezar, por sus dos puertas ([743540a](https://github.com/GuidoAmici/awi-core/commit/743540a82c45f61debf58ab8d27e098000e80551))
+* **sweep:** los barridos de Supabase y de worktrees corren al abrir la sesión ([ec8c4c9](https://github.com/GuidoAmici/awi-core/commit/ec8c4c90275b88850010348b4ac3e09082a6d7c8))
+* **sweep:** los barridos de Supabase y de worktrees corren al abrir la sesión ([4e54693](https://github.com/GuidoAmici/awi-core/commit/4e5469315a9a14e9b88aa7a1e841c733ff070036))
+* **sync:** el ciclo de contexto corre por hooks al abrir la sesión y al compactar ([83dc82d](https://github.com/GuidoAmici/awi-core/commit/83dc82dd6fb87a4aac888c406365931f66df0032))
+* **sync:** el ciclo de contexto corre por hooks al abrir la sesión y al compactar ([40a057d](https://github.com/GuidoAmici/awi-core/commit/40a057d81fc3effd72fabe2df4822174caf0dea8))
+* **tableros:** medir trabajo activo y pausas de cada ítem por sus commits ([d3184c1](https://github.com/GuidoAmici/awi-core/commit/d3184c14aadb02e134b260896b5b3ff6e0ebd229))
+* **tableros:** medir trabajo activo y pausas de cada ítem por sus commits ([c3e8a7a](https://github.com/GuidoAmici/awi-core/commit/c3e8a7a95d2658244e210a935829c1f5697a4f3d))
+
+
+### Correcciones
+
+* **awi-user:** cambiar de usuario no borra el clon del anterior ([4ef3891](https://github.com/GuidoAmici/awi-core/commit/4ef38913f9cbb39d953cdbce538706eca0174ab0))
+* **awi:** limpiar-wsl detecta el usuario de WSL en vez de tenerlo fijo ([80b6621](https://github.com/GuidoAmici/awi-core/commit/80b6621d460ecd47e796356e7a8e9e7b33b8ccaa))
+* **docker-up:** detectar la integración WSL apagada con Docker Desktop abierto ([a72737e](https://github.com/GuidoAmici/awi-core/commit/a72737e4db550cc343a8ee2a4a9249d7b7141279))
+* **docker-up:** detectar la integración WSL apagada con Docker Desktop abierto ([cc26457](https://github.com/GuidoAmici/awi-core/commit/cc2645703a1ffcf4aad7dc7e02ddbd27ab69f650))
+* **guardas:** salvo_rama admite comodines ([e418ca7](https://github.com/GuidoAmici/awi-core/commit/e418ca7559a4bf54678929726ca200dd21e96b1c))
+* **guardas:** salvo_rama admite comodines ([8a6bb4c](https://github.com/GuidoAmici/awi-core/commit/8a6bb4c2ea310e1dac2991d7feef91b4820f9bb1))
+* **hooks:** gh-auth-pre sólo pushea repos con commits sin subir ([#117](https://github.com/GuidoAmici/awi-core/issues/117)) ([6aae70a](https://github.com/GuidoAmici/awi-core/commit/6aae70a9eb7364734da342c5c0338c5cf0488d85))
+* **mcp:** el MCP de vercel lee el token de Windows en cada conexión ([b1ad23b](https://github.com/GuidoAmici/awi-core/commit/b1ad23b9aa2573307b86d264d902ae2654644e00))
+* **mcp:** el puente de Supabase toma el nombre de la variable como argumento ([318f578](https://github.com/GuidoAmici/awi-core/commit/318f578bcf656ca15e23a3d7fd3d923d486256ea))
+* **mcp:** el puente de Supabase toma el nombre de la variable como argumento ([9e01376](https://github.com/GuidoAmici/awi-core/commit/9e0137639f564d027e1d0236f26d6229f69056ff))
+* **mcp:** supabase-newhaze lee el token de Windows al arrancar ([be855ba](https://github.com/GuidoAmici/awi-core/commit/be855badb30164e86a19c375c0ad69491f313aa5))
+* **skills:** las skills leen current-user.json, no current-user.md ([d2ed102](https://github.com/GuidoAmici/awi-core/commit/d2ed1022fae6da0575c82a3610c417207ad0565e))
+* **worktree:** el fetch de provision nunca pide credenciales ([960bcc6](https://github.com/GuidoAmici/awi-core/commit/960bcc60480ab7720bcaedf18d7b37e2d1f28faa))
+* **worktree:** las ramas nuevas salen de origin/prod y se hace fetch antes ([a82719f](https://github.com/GuidoAmici/awi-core/commit/a82719f1e6c35f029417227024d27c0f1755c548))
+
+
+### Refactorizaciones
+
+* **awi:** borrar awi:write-a-skill, muerta ([1df8d26](https://github.com/GuidoAmici/awi-core/commit/1df8d264303bec4c0cf20ffed94ccefbdf02eec1))
+* **awi:** CLAUDE.md trae sólo lo que se usa en cada sesión ([384b1c8](https://github.com/GuidoAmici/awi-core/commit/384b1c8c880d6a1bff1fb2ea9eb7636fc0cea590))
+* **awi:** descripciones de skills de una línea, con el disparador ([4c78648](https://github.com/GuidoAmici/awi-core/commit/4c786481bf24adc3488533d2387befc234058e45))
+* **awi:** menos contexto fijo por sesión y cada regla en un solo lugar ([5da5cf5](https://github.com/GuidoAmici/awi-core/commit/5da5cf54052334b62821436a263254c0b9059a5b))
+* **skills:** cada skill hace una sola cosa ([a1a6b3b](https://github.com/GuidoAmici/awi-core/commit/a1a6b3b0f712a1353471cea7d297c3a5c1797ca6))
+* **skills:** fusionar user, org, repo e init con subcomandos (ADR 0030) ([da3c8d7](https://github.com/GuidoAmici/awi-core/commit/da3c8d7b55083322803feaa815cf86644c4c4609))
+* **skills:** fusionar user, org, repo e init con subcomandos (ADR 0030) ([fb0944e](https://github.com/GuidoAmici/awi-core/commit/fb0944ea5196a09faa807bb217643a22f36e9c54))
+* **skills:** las skills de AWI pasan a llamarse awi:&lt;nombre&gt; ([73e8e0b](https://github.com/GuidoAmici/awi-core/commit/73e8e0b8a57217ced5ac8094620fedca8ee8fe65))
+* **skills:** las skills de mattpocock vienen del plugin, que se actualiza solo ([ea7076c](https://github.com/GuidoAmici/awi-core/commit/ea7076cfc39b549e795069db879deb46664e6188))
+* **skills:** mattpocock desde el plugin auto-actualizado, y el uso de skills se registra al empezar ([7e3ca1b](https://github.com/GuidoAmici/awi-core/commit/7e3ca1b7f15cd67cbc2416a54d61746a113640b6))
+
+
+### Rendimiento
+
+* **answerable:** inyectar sólo la norma y dejar el porqué en un detalle ([5443678](https://github.com/GuidoAmici/awi-core/commit/544367803f9fa04dd1687c71a725fbc065b2db88))
+
+
+### Mantenimiento
+
+* **info:** sacar info/ del árbol del repo público ([eaec73a](https://github.com/GuidoAmici/awi-core/commit/eaec73aa5e364d96cbc71a9eeb1d261ac58bf727))
+* **info:** sacar info/ del árbol del repo público ([16cf690](https://github.com/GuidoAmici/awi-core/commit/16cf690decb592a0f9f0e11ac1f5288f1e5ca4ce))
+* **mcp:** sketchup sale y blender/photoshop pasan a New Haze ([0f6d7cb](https://github.com/GuidoAmici/awi-core/commit/0f6d7cb73e97e2f8ea6e4000cef437d7da61d6e3))
+* **plugins:** apagar el plugin vercel en la raíz de AWI ([a3e23fc](https://github.com/GuidoAmici/awi-core/commit/a3e23fcdb763273afb1420b06c577601beefcce1))
+* **skills:** archivar 18 skills de rituales y la tubería vieja de delegación ([f5c81ae](https://github.com/GuidoAmici/awi-core/commit/f5c81ae7e61549d0dda9a6dce47e89f2840f4675))
+* **skills:** archivar 18 skills de rituales y la tubería vieja de delegación ([b5d086d](https://github.com/GuidoAmici/awi-core/commit/b5d086d4e05acacb8d351259bf2bb427b31f10e0))
+
+
+### Documentación
+
+* **answerable:** cada pedido trae su comando ([ed1a07d](https://github.com/GuidoAmici/awi-core/commit/ed1a07d6c51c8cebf264a7bcb9bc0bd87798d87e))
+* **answerable:** cada pedido trae su comando, aunque ya se haya dado ([f647a50](https://github.com/GuidoAmici/awi-core/commit/f647a509e07950e8638bdbacb8f8b5da6aaac953))
+* **answerable:** el comando va cuando toca correrlo ([69956fb](https://github.com/GuidoAmici/awi-core/commit/69956fba7f2ae18d019ef71920a1eb03906aad12))
+* **answerable:** el comando va cuando toca correrlo ([e3c8a20](https://github.com/GuidoAmici/awi-core/commit/e3c8a20bc4501f8e19a310a0955c9c6b20b74308))
+* **awi:** ADR 0029, lo que se carga siempre es lo que se usa siempre ([353fe24](https://github.com/GuidoAmici/awi-core/commit/353fe2477f4e4da41bb01aa89afc2bd240929054))
+* **awi:** el ADR 0029 lleva el estado en la línea de Estado, como los demás ([e97d977](https://github.com/GuidoAmici/awi-core/commit/e97d9770c0565adc38d2ae7d8c4c066bc82856dd))
+* **awi:** el stack local de Supabase lo baja quien lo levantó ([e9f169f](https://github.com/GuidoAmici/awi-core/commit/e9f169f78ab63d8a442658cf9010261568573b34))
+* **awi:** el trabajador no espera el CI y lo mecánico va en haiku ([18f75ab](https://github.com/GuidoAmici/awi-core/commit/18f75abcd0b1964161878d6ac1b48aabb0f880da))
+* **awi:** la regla de Haiku no nombra ramas de un codebase en particular ([299bebd](https://github.com/GuidoAmici/awi-core/commit/299bebd230b4ee5dc7d3c1bf60a193e75ec87523))
+* **awi:** una regla en un solo lugar en delegacion.md, y los discos de WSL aparte ([8c982f3](https://github.com/GuidoAmici/awi-core/commit/8c982f3929372f23c7ae92404ef0f4e9c99c70cb))
+* **claude:** no pasarle al operador lo que el agente puede hacer solo ([cc78984](https://github.com/GuidoAmici/awi-core/commit/cc78984b1d0e9ed4f79b3e7e3228ef37368faca9))
+* **claude:** no pasarle al operador lo que el agente puede hacer solo ([c8aaa02](https://github.com/GuidoAmici/awi-core/commit/c8aaa0271f0e1172dc6856cedf68ea91208b02d1))
+* **decisiones:** dónde vive el ADR de una org ([eef108f](https://github.com/GuidoAmici/awi-core/commit/eef108fc3200c481796dfedd72d0a5593372af38))
+* **decisiones:** dónde vive el ADR de una org ([e684cd5](https://github.com/GuidoAmici/awi-core/commit/e684cd56fcef9ee5687b90fbb9c52ce3b5784544))
+* **purga:** registrar la purga de info/ ([aa9409d](https://github.com/GuidoAmici/awi-core/commit/aa9409dae7f83bf7a7bd085c11803f12ab22b115))
+* **purga:** registrar la purga de info/ del 2026-12-10 ([d34b873](https://github.com/GuidoAmici/awi-core/commit/d34b8737495f0386a78c126558f0dec3c403dca2))
+* **sync:** el doc de contexto no usa el vocabulario del hook viejo ([9be07d3](https://github.com/GuidoAmici/awi-core/commit/9be07d3a592568f8bd429e7f5034f46ceb420ca2))
+
 ## [0.8.0](https://github.com/GuidoAmici/awi-core/compare/v0.7.0...v0.8.0) (2026-11-03)
 
 
