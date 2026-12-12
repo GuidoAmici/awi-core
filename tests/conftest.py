@@ -19,3 +19,9 @@ os.environ["AWI_NO_PLUGIN_UPDATE"] = "1"
 
 # Ídem para los barridos: un test no puede bajar stacks ni borrar worktrees reales.
 os.environ["AWI_NO_BARRIDOS"] = "1"
+
+# Una sesión de Claude Code que corre los tests trae su CLAUDE_CODE_SESSION_ID, y
+# con él el perfil AWI asociado de la instancia real. Los tests arrancan sin
+# sesión ni perfil pedido; los que los necesitan los ponen con monkeypatch.
+os.environ.pop("CLAUDE_CODE_SESSION_ID", None)
+os.environ.pop("AWI_PERFIL", None)

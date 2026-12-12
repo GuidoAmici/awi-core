@@ -19,6 +19,7 @@ USERS_RELDIR                  = "_data/users"
 USER_PROFILE_INFERENCE_SUBDIR = "agenda/user-profile-inference"  # relative to user root (_data/users/<github-id>/), not AWI root
 USER_SUBMODULES_FILE   = "user-submodules.json"
 ORGANIZATIONS_RELDIR   = "_data/organizations"
+SESIONES_RELDIR        = "_data/sesiones"   # perfil AWI asociado a cada sesión de Claude Code
 
 SYSTEM_AWI_RELDIR      = "_system/agentic-workflow-integrator"
 SYSTEM_COS_REFS_RELDIR = "_system/chief-of-staff/references"
@@ -27,6 +28,7 @@ SYSTEM_GTD_RELDIR      = "_system/getting-things-done"
 # ── Absolute paths (for operational scripts) ─────────────────────────────────
 USERS_DIR        = AWI_ROOT / USERS_RELDIR
 CURRENT_USER     = USERS_DIR / "current-user.json"
+SESIONES_DIR     = AWI_ROOT / SESIONES_RELDIR
 
 ORGANIZATIONS_DIR = AWI_ROOT / ORGANIZATIONS_RELDIR
 

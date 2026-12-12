@@ -81,7 +81,7 @@ bash .claude/hooks/get-datetime.sh full
 gh api user --jq '{id: .id, login: .login, name: .name}'
 ```
 
-Leé `_data/users/current-user.json` para obtener `<user-root>`.
+`<user-root>` es el del perfil de esta sesión: `python3 .claude/skills/shared/scripts/sesion_perfil.py raiz`. Si `current-user.json` dice otro perfil, el push del Step 3 lo va a preguntar.
 
 ### 2b — Inferir qué orgs se tocaron
 

@@ -43,6 +43,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import context_sync as cs
+import sesion_perfil as sp
 import barridos
 import plugin_autoupdate
 from paths import AWI_ROOT
@@ -134,7 +135,7 @@ def pendiente(r) -> bool:
     return bool(cs.dirty_count(r.path) or cs.ahead_count(r.path, r.branch))
 
 
-def sincronizar(r, mensaje: str, deadline: float):
+def sincronizar(r, mensaje: str, deadline: float, publicar: bool = True):
     """Publicar lo pendiente y traer un repo. Nunca lo deja a medias.
 
     Publica antes de traer: un `push` que choca con el remoto queda en
@@ -143,6 +144,14 @@ def sincronizar(r, mensaje: str, deadline: float):
     """
     if time.monotonic() > deadline:
         return cs.Result(r.name, "salteado", "sin tiempo en este hook")
+    if not publicar:
+        # Un hook no puede preguntar con qué perfil publicar: trae y no publica.
+        res = cs.pull_one(r)
+        if res.state in NEEDS_HUMAN or not pendiente(r):
+            return res
+        return cs.Result(r.name, "sin-publicar",
+                         "current-user.json no es el perfil de esta sesión; publicalo "
+                         "con context_sync.py push, que pregunta antes")
     if pendiente(r):
         res = cs.push_one(r, mensaje)
         if res.state in ("sensible", "otra-rama", "error"):
@@ -155,7 +164,8 @@ def sincronizar(r, mensaje: str, deadline: float):
     return res
 
 
-def ciclo(modo: str, repos, budget_s: float = BUDGET_S) -> list:
+def ciclo(modo: str, repos, budget_s: float = BUDGET_S,
+          no_publicar: frozenset = frozenset()) -> list:
     """Sincroniza los repos en paralelo: son independientes, y la espera es de red.
 
     En serie, cinco repos sin novedades tardaban 14 s antes del primer mensaje.
@@ -166,7 +176,8 @@ def ciclo(modo: str, repos, budget_s: float = BUDGET_S) -> list:
     mensaje = f"{MENSAJES[modo]} ({datetime.now():%d/%m %H:%M})"
     deadline = time.monotonic() + budget_s
     with ThreadPoolExecutor(max_workers=MAX_PARALELO) as pool:
-        return list(pool.map(lambda r: sincronizar(r, mensaje, deadline), repos))
+        return list(pool.map(
+            lambda r: sincronizar(r, mensaje, deadline, r.name not in no_publicar), repos))
 
 
 def resumen(resultados: list) -> str:
@@ -181,6 +192,9 @@ def resumen(resultados: list) -> str:
     for x in atencion:
         partes.append(f"⚠ {x.repo}: {x.state} — {x.detail} (lo decide el operador; "
                       f"ver docs/agents/contexto-compartido.md).")
+    for x in resultados:
+        if x.state == "sin-publicar":
+            partes.append(f"⚠ {x.repo}: sin publicar — {x.detail}.")
     if salteados:
         partes.append("Sin tiempo para: " + ", ".join(salteados)
                       + ". Corré context_sync.py pull.")
@@ -194,16 +208,37 @@ def correr(modo: str) -> str:
         if not tengo:
             return "Contexto compartido: otra sesión lo está sincronizando; no se tocó."
         repos = cs.context_repos()
-        return resumen(ciclo(modo, repos)) if repos else ""
+        otro = sp.desacople()
+        no_publicar = frozenset({str(otro[0]["github-id"])}) if otro else frozenset()
+        return resumen(ciclo(modo, repos, no_publicar=no_publicar)) if repos else ""
+
+
+def sesion_del_hook() -> str | None:
+    """El session_id del hook: del entorno, o del JSON que Claude Code manda por stdin."""
+    sesion = sp.sesion_actual()
+    if sesion or sys.stdin is None or sys.stdin.isatty():
+        return sesion
+    try:
+        import json
+        sesion = json.loads(sys.stdin.read() or "{}").get("session_id")
+    except (ValueError, OSError, AttributeError):
+        return None
+    if sesion:
+        os.environ[sp.SESION_ENV] = sesion   # para manifest y context_sync
+    return sesion
 
 
 def main(argv: list[str]) -> int:
     modo = argv[1] if len(argv) > 1 else ""
     try:
+        sesion = sesion_del_hook()
         if modo == "start":
+            # Antes que nada: el ciclo de abajo publica con el perfil de la sesión.
+            if sesion:
+                sp.asociar(sesion)
             plugin_autoupdate.lanzar()    # desacoplado: vuelve enseguida
             barridos.lanzar()             # ídem: Supabase huérfano y worktrees viejos
-            texto = correr("start")
+            texto = "\n".join(t for t in (sp.texto_de_contexto(), correr("start")) if t)
             if texto:
                 print(texto)              # SessionStart: entra al contexto
         elif modo == "precompact":
@@ -212,7 +247,12 @@ def main(argv: list[str]) -> int:
                 print(texto, file=sys.stderr)
             print(INSTRUCCIONES_RESUMEN)  # PreCompact: instrucciones para el resumen
         elif modo == "postcompact":
+            if sesion:
+                sp.asociar(sesion)        # sesión de antes de la asociación: la toma acá
             print(INSTRUCCION_POST)       # SessionStart (compact): entra al contexto
+            perfil = sp.texto_de_contexto()
+            if perfil:
+                print(perfil)
         else:
             print(f"uso: {Path(argv[0]).name} start|precompact|postcompact", file=sys.stderr)
     except Exception as e:  # un hook nunca frena la sesión

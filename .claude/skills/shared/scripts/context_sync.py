@@ -22,7 +22,11 @@ contexto, y su política es otra (ADR 0012).
 Uso:
     python3 context_sync.py pull
     python3 context_sync.py status
-    python3 context_sync.py push --repo <nombre> --message "<mensaje>"
+    python3 context_sync.py push --repo <nombre> --message "<mensaje>" [--perfil <github-id>]
+
+El repo del operador y sus orgs salen del perfil AWI de la sesión
+(`sesion_perfil.py`), no de `current-user.json`: otra sesión puede haber cambiado
+de usuario. `--perfil` publica con otro perfil, cuando el operador lo pidió.
 
 Códigos de salida:
     0  todo bien
@@ -31,6 +35,7 @@ Códigos de salida:
 """
 
 import argparse
+import os
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -40,6 +45,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sensitive_scan as ss
 from manifest import Repo, plan
 from paths import AWI_ROOT
+from sesion_perfil import PERFIL_ENV
 
 NEEDS_ATTENTION = 3
 
@@ -288,11 +294,15 @@ def main() -> None:
         s.add_argument("--con-codebases", action="store_true",
                        help="incluir los codebases: sólo para una sesión de desarrollo supervisada")
     p = sub.add_parser("push", help="Commitear y publicar un repo")
+    p.add_argument("--perfil", metavar="GITHUB_ID",
+                   help="publicar con este perfil AWI y no con el de la sesión")
     p.add_argument("--repo", required=True, help="Nombre del repo, como aparece en pull/status")
     p.add_argument("--message", required=True, help="Mensaje de commit (Conventional Commits)")
     p.add_argument("--con-codebases", action="store_true",
                    help="permitir publicar un codebase: sólo para una sesión de desarrollo supervisada")
     args = ap.parse_args()
+    if getattr(args, "perfil", None):
+        os.environ[PERFIL_ENV] = args.perfil   # lo lee manifest.load_submodules
 
     repos = context_repos(con_codebases=args.con_codebases)
     if not repos:

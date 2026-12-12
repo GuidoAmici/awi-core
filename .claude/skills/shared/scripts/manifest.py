@@ -21,8 +21,12 @@ swallows another repo's code. See ADR 0009.
 
 import json
 import subprocess
+import sys
 from dataclasses import dataclass
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from sesion_perfil import perfil_efectivo
 
 CODEBASES_FILE = "codebases.json"
 CODEBASE_SUBDIR = "codebase"
@@ -56,16 +60,20 @@ class Repo:
 # ── user-submodules.json ──────────────────────────────────────────────────────
 
 def load_submodules(awi_root: Path) -> tuple[dict, str, str]:
-    """Return (entries, github_id, user_repo) for the logged-in operator."""
-    users_dir = awi_root / "_data" / "users"
-    current_user_file = users_dir / "current-user.json"
+    """Return (entries, github_id, user_repo) for this session's operator.
 
-    if not current_user_file.exists():
+    The operator is the AWI profile associated with the running Claude Code
+    session (`sesion_perfil.py`), and `current-user.json` only when the session
+    has none — a script run by hand, or a session from before the association.
+    """
+    users_dir = awi_root / "_data" / "users"
+    current_user = perfil_efectivo(awi_root)
+
+    if not current_user:
         raise FileNotFoundError(
             "_data/users/current-user.json not found — run /awi:user entrar to log in"
         )
 
-    current_user = json.loads(current_user_file.read_text())
     github_id = str(current_user["github-id"])
     login = current_user["login"]
     user_repo = current_user.get("user_repo", f"{login}/my-awi-user")
@@ -271,7 +279,8 @@ def plan(awi_root: Path) -> tuple[list[Repo], list[str]]:
             )
         )
 
-    # The operator's own repo is resolved from current-user.json, never from
+    # The operator's own repo is resolved from the session's profile (or
+    # current-user.json), never from
     # user-submodules.json — it is the one entry they cannot toggle off.
     top.append(
         Repo(

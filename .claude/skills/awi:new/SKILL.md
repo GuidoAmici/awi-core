@@ -76,9 +76,8 @@ Check if person/project already exists before creating (use Glob on `<agenda-bas
 
 Resolve the agenda base path before writing any file:
 
-1. Read `_data/users/current-user.json`
-2. Extract the `user` field (e.g. `_data/users/42481462/`)
-3. Append `agenda/` — this is `<agenda-base>`
+1. Run `python3 .claude/skills/shared/scripts/sesion_perfil.py raiz` — this session's `<user-root>` (e.g. `_data/users/42481462/`), which may differ from `current-user.json` if another session switched users
+2. Append `agenda/` — this is `<agenda-base>`
 
 Then file under `<agenda-base>`:
 - Tasks → `<agenda-base>tasks/<slug>.md`
@@ -86,7 +85,7 @@ Then file under `<agenda-base>`:
 - People → `<agenda-base>people/<slug>.md`
 - Ideas → `<agenda-base>ideas/<slug>.md`
 
-If `current-user.json` does not exist, stop and tell the operator to run `/awi:user entrar`.
+If that command fails (no profile), stop and tell the operator to run `/awi:user entrar`.
 
 ## Product/App/Feature References
 
