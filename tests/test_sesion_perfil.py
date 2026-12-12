@@ -19,12 +19,12 @@ import manifest
 import sesion_perfil as sp
 
 HOOK = Path(__file__).resolve().parents[1] / ".claude" / "hooks" / "perfil-push.py"
-GUIDO, ROCIO = ("42481462", "GuidoAmici"), ("276094942", "nazarenacolqui-ux")
+ANA, BETO = ("1001", "ana"), ("2002", "beto")
 
 
-def instancia(tmp_path: Path, actual=GUIDO) -> Path:
+def instancia(tmp_path: Path, actual=ANA) -> Path:
     users = tmp_path / "_data" / "users"
-    for gid, login in (GUIDO, ROCIO):
+    for gid, login in (ANA, BETO):
         (users / gid).mkdir(parents=True)
         (users / gid / "awi-user-profile.md").write_text(
             f"---\ngithub-id: {gid}\nlogin: {login}\n---\n\n# {login}\n")
@@ -50,37 +50,37 @@ def cargar_hook():
 def test_sesion_nueva_toma_el_current_user(tmp_path):
     raiz = instancia(tmp_path)
     reg = sp.asociar("s1", raiz)
-    assert (reg["github-id"], reg["login"], reg["user"]) == ("42481462", "GuidoAmici",
-                                                              "_data/users/42481462/")
+    assert (reg["github-id"], reg["login"], reg["user"]) == ("1001", "ana",
+                                                              "_data/users/1001/")
 
 
 def test_el_cambio_de_current_user_no_mueve_la_sesion(tmp_path):
     raiz = instancia(tmp_path)
     sp.asociar("s1", raiz)
-    cambiar_current(raiz, ROCIO)
-    assert sp.asociar("s1", raiz)["login"] == "GuidoAmici"      # resume o compactación
-    assert sp.perfil_efectivo(raiz, "s1")["login"] == "GuidoAmici"
-    assert sp.asociar("s2", raiz)["login"] == "nazarenacolqui-ux"  # una sesión nueva sí
+    cambiar_current(raiz, BETO)
+    assert sp.asociar("s1", raiz)["login"] == "ana"      # resume o compactación
+    assert sp.perfil_efectivo(raiz, "s1")["login"] == "ana"
+    assert sp.asociar("s2", raiz)["login"] == "beto"  # una sesión nueva sí
 
 
 def test_reasociar_a_proposito(tmp_path):
     raiz = instancia(tmp_path)
     sp.asociar("s1", raiz)
-    assert sp.asociar("s1", raiz, github_id="276094942")["login"] == "nazarenacolqui-ux"
+    assert sp.asociar("s1", raiz, github_id="2002")["login"] == "beto"
     with pytest.raises(ValueError):
         sp.asociar("s1", raiz, github_id="999")
 
 
 def test_sin_sesion_manda_el_current_user(tmp_path):
-    raiz = instancia(tmp_path, ROCIO)
-    assert sp.perfil_efectivo(raiz, None)["login"] == "nazarenacolqui-ux"
+    raiz = instancia(tmp_path, BETO)
+    assert sp.perfil_efectivo(raiz, None)["login"] == "beto"
 
 
 def test_el_perfil_pedido_gana(tmp_path, monkeypatch):
     raiz = instancia(tmp_path)
     sp.asociar("s1", raiz)
-    monkeypatch.setenv(sp.PERFIL_ENV, "276094942")
-    assert sp.perfil_efectivo(raiz, "s1")["login"] == "nazarenacolqui-ux"
+    monkeypatch.setenv(sp.PERFIL_ENV, "2002")
+    assert sp.perfil_efectivo(raiz, "s1")["login"] == "beto"
 
 
 def test_el_id_de_sesion_no_arma_rutas_afuera(tmp_path):
@@ -93,19 +93,19 @@ def test_el_id_de_sesion_no_arma_rutas_afuera(tmp_path):
 def test_manifiesto_resuelve_con_el_perfil_de_la_sesion(tmp_path, monkeypatch):
     raiz = instancia(tmp_path)
     sp.asociar("s1", raiz)
-    cambiar_current(raiz, ROCIO)
+    cambiar_current(raiz, BETO)
     monkeypatch.setenv(sp.SESION_ENV, "s1")
     _, github_id, user_repo = manifest.load_submodules(raiz)
-    assert (github_id, user_repo) == ("42481462", "GuidoAmici/my-awi-user")
+    assert (github_id, user_repo) == ("1001", "ana/my-awi-user")
 
 
 def test_contexto_avisa_el_desacople(tmp_path):
     raiz = instancia(tmp_path)
     sp.asociar("s1", raiz)
-    assert "@GuidoAmici" in sp.texto_de_contexto(raiz, "s1")
+    assert "@ana" in sp.texto_de_contexto(raiz, "s1")
     assert "⚠" not in sp.texto_de_contexto(raiz, "s1")
-    cambiar_current(raiz, ROCIO)
-    assert "@nazarenacolqui-ux" in sp.texto_de_contexto(raiz, "s1")
+    cambiar_current(raiz, BETO)
+    assert "@beto" in sp.texto_de_contexto(raiz, "s1")
 
 
 # ── hook perfil-push ──────────────────────────────────────────────────────────
@@ -126,25 +126,25 @@ def test_hook_calla_si_coinciden(tmp_path):
 def test_hook_pregunta_si_current_user_cambio(tmp_path):
     raiz = instancia(tmp_path)
     sp.asociar("s1", raiz)
-    cambiar_current(raiz, ROCIO)
+    cambiar_current(raiz, BETO)
     out = cargar_hook().decidir(pedido(PUSH), raiz)["hookSpecificOutput"]
     assert out["permissionDecision"] == "ask"
-    assert "@GuidoAmici" in out["permissionDecisionReason"]
-    assert "@nazarenacolqui-ux" in out["permissionDecisionReason"]
+    assert "@ana" in out["permissionDecisionReason"]
+    assert "@beto" in out["permissionDecisionReason"]
 
 
 def test_hook_nombra_el_perfil_pedido(tmp_path):
     raiz = instancia(tmp_path)
     sp.asociar("s1", raiz)
-    cambiar_current(raiz, ROCIO)
-    out = cargar_hook().decidir(pedido(PUSH + " --perfil 276094942"), raiz)
-    assert "276094942" in out["hookSpecificOutput"]["permissionDecisionReason"]
+    cambiar_current(raiz, BETO)
+    out = cargar_hook().decidir(pedido(PUSH + " --perfil 2002"), raiz)
+    assert "2002" in out["hookSpecificOutput"]["permissionDecisionReason"]
 
 
 def test_hook_ignora_lo_que_no_es_push(tmp_path):
     raiz = instancia(tmp_path)
     sp.asociar("s1", raiz)
-    cambiar_current(raiz, ROCIO)
+    cambiar_current(raiz, BETO)
     hook = cargar_hook()
     assert hook.decidir(pedido("python3 .claude/skills/shared/scripts/context_sync.py status"), raiz) is None
     assert hook.decidir(pedido("git push origin main"), raiz) is None
@@ -166,9 +166,9 @@ def test_el_hook_trae_pero_no_publica_el_repo_de_la_sesion(tmp_path):
     (local / "a.md").write_text("a\n"); git(local, "add", "-A"); git(local, "commit", "-qm", "a")
     git(local, "push", "-q", "origin", "only")
     (local / "b.md").write_text("b\n")
-    repo = manifest.Repo(name="42481462", url=str(remoto), branch="only", path=local, parent="AWI")
+    repo = manifest.Repo(name="1001", url=str(remoto), branch="only", path=local, parent="AWI")
 
-    [res] = ca.ciclo("precompact", [repo], no_publicar=frozenset({"42481462"}))
+    [res] = ca.ciclo("precompact", [repo], no_publicar=frozenset({"1001"}))
 
     assert res.state == "sin-publicar"
     assert (local / "b.md").exists()

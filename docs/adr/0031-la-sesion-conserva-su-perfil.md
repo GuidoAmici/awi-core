@@ -9,7 +9,7 @@ status: Accepted
 **Qué quiero:** que cada sesión de Claude Code trabaje con un solo perfil AWI de principio a fin.
 **Qué querés que haga:** nada; si un push pregunta con qué perfil publicar, contestalo.
 **Qué obtiene:** una sesión no escribe ni publica en el repo de otra persona porque otra sesión cambió de usuario.
-**Por qué vale la pena:** el 12/12 una sesión de Rocío cambió `current-user.json` y la sesión de Guido, que seguía abierta, pasó a resolver su agenda y su repo con el perfil de ella.
+**Por qué vale la pena:** el 12/12 una sesión de otro operador cambió `current-user.json` y una sesión que seguía abierta pasó a resolver su agenda y su repo con el perfil ajeno.
 
 ## El problema
 

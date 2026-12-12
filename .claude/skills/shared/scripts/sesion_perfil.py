@@ -3,9 +3,9 @@
 
 `current-user.json` dice qué perfil tiene activo la instancia **ahora**, y es uno
 solo para todas las sesiones abiertas. Cuando una cambia de usuario
-(`gh auth switch`, `/awi:user cambiar`), el archivo cambia para todas: la sesión
-de Guido empezaba a escribir y publicar en el repo de Rocío sin que nadie se lo
-pidiera (12/12).
+(`gh auth switch`, `/awi:user cambiar`), el archivo cambia para todas: una sesión
+abierta empezaba a escribir y publicar en el repo de otro operador sin que nadie
+se lo pidiera.
 
 Por eso cada sesión queda **asociada** al perfil que estaba activo cuando
 arrancó, y lo conserva aunque `current-user.json` cambie después. La asociación
