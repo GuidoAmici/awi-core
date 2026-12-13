@@ -76,9 +76,9 @@ conversación ni a mensajes de commit.
 
 ## Ningún identificador viaja desnudo
 
-- Todo identificador opaco que traigas (issue, PR, ADR, BDR, PRD, SHA, corrida de CI, milestone) llega clickeable y con una paráfrasis de una frase de qué plantea, no su título. Si lo escribió el operador, sobra la paráfrasis, no el enlace. Se enlaza la primera vez que aparece.
-- **Issues y PRs en una respuesta los enlaza linkify:** se escriben como referencia sola en texto corrido, nunca entre backticks. `#63` o `PR#63` si viven en el repo del directorio de trabajo (en la raíz de AWI, `awi-core`); `newhaze-webapp#63` en otro repo del mismo dueño; `owner/repo#63` si el dueño es otro.
-- Todo lo demás, y todo texto fuera de la conversación, va como link Markdown con la URL completa: `…/issues/<n>`, `…/pull/<n>`, `…/commit/<sha>`, `…/actions/runs/<id>`. ADR, BDR y outputs, con su ruta relativa al repo. En un cuerpo de GitHub, `owner/repo#63` se enlaza solo y el nombre corto no.
+- Todo identificador que traigas (issue, PR, rama, workflow, corrida de CI, milestone, ADR, BDR, PRD, SHA) se escribe como link Markdown `[nombre](url)`: se lee sólo el nombre, clickeable y sin paréntesis. El nombre es el título del issue o del PR, el nombre de la rama o del workflow, la ruta del ADR; un SHA o una corrida, que no tienen nombre, llevan una paráfrasis de una frase. Se enlaza la primera vez que aparece, también si lo escribió el operador.
+- La URL va completa: `…/issues/<n>`, `…/pull/<n>`, `…/tree/<rama>`, `…/actions/workflows/<archivo>`, `…/actions/runs/<id>`, `…/commit/<sha>`. ADR, BDR y outputs, con su ruta relativa al repo. Nunca `#63` suelto ni entre backticks: linkify deja intacto un link Markdown ya escrito y sólo enlaza lo que quedó desnudo.
+- Rige igual fuera de la conversación: cuerpos de issues y PRs, outputs, handoffs.
 - Leé antes de mencionar: `gh issue view` para uno, `gh issue list --json number,title,body` para varios. Traé sólo los que están en juego y decí cuántos dejaste afuera.
 - Los mensajes de commit quedan fuera de esta regla.
 

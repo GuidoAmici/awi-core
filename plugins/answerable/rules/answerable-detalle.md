@@ -227,39 +227,33 @@ La bajada a copy de cara al consumidor —headline, CTA, promesa, prueba— est�
 
 Un `#63`, un `ADR 0021` o un `d0f96fd` no dicen nada por sí mismos: son direcciones, no información. El operador no memoriza el backlog, y un agente que escribe "esto lo cubre #47" está pidiendo que alguien vaya a buscar qué plantea #47 para poder seguir la frase.
 
-**Todo identificador que traiga el agente a la conversación llega clickeable y acompañado de qué plantea.** El enlace le ahorra al operador ir a buscarlo; la paráfrasis le ahorra abrirlo para saber de qué se habla. Si el identificador lo escribió el operador, ya sabe de qué habla — la paráfrasis sobra, el enlace no.
+**Todo identificador que traiga el agente llega como `[nombre](url)`.** El nombre le dice al operador de qué se habla sin abrirlo; el enlace le ahorra ir a buscarlo. Se lee sólo el nombre, clickeable y sin paréntesis (Guido, 13/12: «nombre de issue (link)», con el link escondido detrás del nombre).
 
 ### Qué cubre
 
 Cualquier identificador opaco: issues, PRs, ADR, BDR, PRD, SHAs de commit, corridas de CI, milestones. No es una lista cerrada; el criterio es si el identificador, leído solo, dice de qué se trata.
 
-### Issues y PRs en una respuesta: los enlaza linkify
+### El nombre y el destino
 
-En una respuesta al operador o en el informe de un subagente, un issue o un PR **no se escribe como link Markdown**. Se escribe la referencia sola y la vuelve clickeable el mod [linkify](https://github.com/babarot/claude-linkify), que AWI instala. Armar la URL a mano en cada respuesta fallaba seguido, y linkify lo hace siempre igual.
+| Identificador | Nombre | Destino |
+|---|---|---|
+| Issue | su título | `https://github.com/<owner>/<repo>/issues/<n>` |
+| PR | su título | `https://github.com/<owner>/<repo>/pull/<n>` |
+| Rama | el nombre de la rama | `https://github.com/<owner>/<repo>/tree/<rama>` |
+| Workflow | su `name:` | `https://github.com/<owner>/<repo>/actions/workflows/<archivo>` |
+| Corrida de CI | qué corrió, en una frase | `https://github.com/<owner>/<repo>/actions/runs/<id>` |
+| Commit | qué cambió, en una frase | `https://github.com/<owner>/<repo>/commit/<sha>` |
+| ADR, BDR, output | su ruta | la ruta del archivo, relativa al repo |
 
-Linkify resuelve la referencia contra el `origin` del directorio de trabajo —en la raíz de AWI, `awi-core`—, así que la forma depende de dónde vive el issue:
+Un título largo se puede acortar, sin cambiarle el sentido. El número no hace falta: está en la URL.
 
-| El issue vive en | Se escribe |
-|---|---|
-| El repo del directorio de trabajo | `#63`, o `PR#63` si es un PR |
-| Otro repo del mismo dueño | `newhaze-webapp#63` |
-| Un repo de otro dueño | `owner/repo#63` |
+### Por qué no `#63` suelto
 
-Un `#63` suelto en la raíz de AWI apunta a awi-core: para un issue de una org, el nombre del repo va siempre. La referencia va en texto corrido, nunca en código inline — linkify no toca lo que está entre backticks.
+Antes la regla era escribir `#63` y dejar que el mod [linkify](https://github.com/babarot/claude-linkify) lo enlazara. Funcionaba, pero se leía el número y no de qué se trataba, y la paráfrasis que lo acompañaba repetía el trabajo del título. Linkify no toca un link Markdown ya escrito (lo protege, igual que el código inline), así que `[nombre](url)` se dibuja como el operador lo pidió sin cambiar el mod. Linkify sigue enlazando lo que quede desnudo.
 
-### El resto de los identificadores, y los textos fuera de la conversación
+### Fuera de la conversación
 
-Linkify sólo actúa sobre las respuestas que se dibujan en Claude Code. Para todo lo demás va un link Markdown cuyo texto es el identificador y cuyo destino es la URL completa; el agente la arma, no la pide:
-
-| Identificador | Destino |
-|---|---|
-| Issue, en un archivo versionado | `https://github.com/<owner>/<repo>/issues/<n>` |
-| PR, en un archivo versionado | `https://github.com/<owner>/<repo>/pull/<n>` |
-| Commit | `https://github.com/<owner>/<repo>/commit/<sha>` |
-| Corrida de CI | `https://github.com/<owner>/<repo>/actions/runs/<id>` |
-| ADR, BDR, output | La ruta del archivo, relativa al repo |
-
-En el cuerpo de un issue, un PR o un comentario en GitHub, un issue no necesita link: GitHub enlaza solo `owner/repo#63` y el `#63` del mismo repo. El nombre corto `newhaze-webapp#63` ahí **no** se enlaza; lleva el dueño.
+Rige igual en cuerpos de issues y PRs, comentarios, outputs y handoffs.
 
 Un identificador que se repite en la misma respuesta se enlaza la primera vez.
 
