@@ -11,7 +11,7 @@ La forma de la respuesta no vive acá: la trae el plugin [`answerable`](plugins/
 - **Los comandos que ejecutás vos llevan rutas relativas** desde la raíz del proyecto. Una ruta absoluta puede pedir un permiso que la relativa ya tiene.
 - **Commiteá en los cortes lógicos de la tarea**, en [Conventional Commits con scope](_system/_agentic-workflow-integrator/references/commit-format.md) — `docs(newhaze): …`, `chore(sync): …`. No hay hook de auto-commit para el trabajo: no dejes trabajo terminado sin commitear, ni commitees después de cada `Write`.
 - **Antes de pasarle una acción al operador, fijate si la podés hacer vos.** Si no la frena una gate (un hash, un OK pedido, una guarda), la hacés: variables de entorno, redeploys, permisos, cargas. Si lo que te frena es el acceso, pedí el acceso como primera opción y ofrecé, como alternativa, que la haga él con tu guía paso a paso.
-- **`<user-root>` se resuelve leyendo** `_data/users/current-user.json` → campo `user`. De ahí salen todas las rutas de agenda; `<agenda-base>` es `<user-root>agenda/`.
+- **`<user-root>` es el del perfil AWI de esta sesión,** no el de `current-user.json`: la sesión queda asociada al perfil activo cuando arrancó, aunque otra sesión cambie de usuario después ([ADR 0031](docs/adr/0031-la-sesion-conserva-su-perfil.md)). Lo da `python3 .claude/skills/shared/scripts/sesion_perfil.py raiz`. De ahí salen todas las rutas de agenda; `<agenda-base>` es `<user-root>agenda/`.
 - **Las rutas de directorio se declaran en un solo lugar,** `.claude/skills/shared/scripts/paths.py`. Un script las importa de ahí; un `SKILL.md` nombra la constante (`ORGANIZATIONS_RELDIR`) en vez de escribir la ruta.
 
 ## Tocar código es pedir un worktree

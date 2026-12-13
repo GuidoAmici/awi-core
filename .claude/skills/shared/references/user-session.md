@@ -101,4 +101,10 @@ This materialises what the new user's `user-submodules.json` declares, without p
 }
 ```
 
-The `user` field is the `<user-root>` used by all other skills to resolve `<agenda-base>`. Read the date with `bash .claude/hooks/get-datetime.sh full`.
+`current-user.json` is the profile a **new** session starts with. Read the date with `bash .claude/hooks/get-datetime.sh full`.
+
+## Perfil de la sesión
+
+Cada sesión de Claude Code queda asociada al perfil que era el current-user cuando arrancó, y lo conserva aunque `current-user.json` cambie (otra sesión, un `gh auth switch`). Ése es su `<user-root>`: `python3 .claude/skills/shared/scripts/sesion_perfil.py raiz`. La asociación la escribe el SessionStart en `_data/sesiones/<session_id>.json`; `entrar` y `cambiar` la mueven en la sesión donde corren (`sesion_perfil.py asociar --github-id <id>`), y las demás sesiones no se enteran.
+
+`context_sync.py push` publica con el perfil de la sesión. Si `current-user.json` dice otro, el hook `perfil-push.py` pregunta antes; si el operador quiere el otro, `--perfil <github-id>`. El ciclo automático, que no puede preguntar, trae el repo de la sesión pero no lo publica. Ver [ADR 0031](../../../../docs/adr/0031-la-sesion-conserva-su-perfil.md).

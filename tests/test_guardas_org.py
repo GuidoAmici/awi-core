@@ -121,3 +121,42 @@ def test_salvo_rama_admite_comodines(orgs, monkeypatch):
     assert evaluar(orgs, 'git merge --no-ff feat/38-pedido -m "llevar a test"') is None
     monkeypatch.setattr(g, "rama_de", lambda d: "feat/38-pedido")
     assert "sin-merge-de-test" in evaluar(orgs, "git merge origin/test")
+
+
+def con_regla_de_hash(orgs):
+    reglas = json.loads(json.dumps(REGLAS))
+    reglas["reglas"].insert(0, {"id": "hash-con-el-operador",
+                                "patron": r"gh\s+variable\s+set\s+MIGRACIONES_APROBADAS\b",
+                                "motivo": "Con la cuenta del operador activa.",
+                                "salvo_gh_activo": ["ana"]})
+    reglas["reglas"][1]["patron"] = r"gh\s+variable\s+set\b(?!\s+MIGRACIONES_APROBADAS\b)"
+    (orgs / "acme" / ".awi" / "guardas.json").write_text(json.dumps(reglas))
+
+
+HASH = 'gh variable set MIGRACIONES_APROBADAS -R Acme/api --body "$ACTUAL,1:abc"'
+
+
+def test_salvo_gh_activo_deja_aprobar_con_la_cuenta_activa(orgs, monkeypatch):
+    con_regla_de_hash(orgs)
+    monkeypatch.setattr(g, "gh_activo", lambda: "ana")
+    assert evaluar(orgs, HASH) is None
+    assert evaluar(orgs, f'export GH_TOKEN="$(gh auth token --user ana)" && {HASH}') is None
+    # La excepción es sólo para el hash: otra variable sigue frenada.
+    assert "sin-variables" in evaluar(orgs, "gh variable set OTRA --body 1")
+
+
+def test_salvo_gh_activo_frena_con_otra_cuenta_activa(orgs, monkeypatch):
+    con_regla_de_hash(orgs)
+    monkeypatch.setattr(g, "gh_activo", lambda: "beto")
+    assert "hash-con-el-operador" in evaluar(orgs, HASH)
+    monkeypatch.setattr(g, "gh_activo", lambda: "")
+    assert "hash-con-el-operador" in evaluar(orgs, HASH)
+
+
+def test_salvo_gh_activo_no_permite_switchear_ni_suplantar(orgs, monkeypatch):
+    con_regla_de_hash(orgs)
+    monkeypatch.setattr(g, "gh_activo", lambda: "ana")
+    assert "hash-con-el-operador" in evaluar(orgs, f"gh auth switch --user ana && {HASH}")
+    assert "hash-con-el-operador" in evaluar(orgs, f'GH_TOKEN="$(gh auth token --user beto)" {HASH}')
+    assert "hash-con-el-operador" in evaluar(orgs, f"GH_TOKEN=ghp_xxx {HASH}")
+    assert "hash-con-el-operador" in evaluar(orgs, f"export GITHUB_TOKEN=abc && {HASH}")

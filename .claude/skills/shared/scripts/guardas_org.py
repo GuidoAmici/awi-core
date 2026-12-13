@@ -15,9 +15,19 @@ lo suyo en su propio repo, `<org>/.awi/guardas.json`:
         {"id": "sin-force",
          "patron": "git\\s+(?:-C\\s+\\S+\\s+)?push\\b.*(?:--force|\\s-f\\b)",
          "motivo": "Nunca --force.",
-         "salvo_rama": ["scratch", "merge/*"]} # opcional: ramas donde sí se permite (admite * y ?)
+         "salvo_rama": ["scratch", "merge/*"]}, # opcional: ramas donde sí se permite (admite * y ?)
+        {"id": "hash-con-el-operador",
+         "patron": "gh\\s+variable\\s+set\\s+MIGRACIONES_APROBADAS\\b",
+         "motivo": "Los hashes se aprueban con la cuenta del operador activa.",
+         "salvo_gh_activo": ["Operador"]}      # opcional: cuentas de GitHub con las que sí se permite
       ]
     }
+
+`salvo_gh_activo` exige que la cuenta **activa** de `gh` (la de `gh auth status`,
+sin `GH_TOKEN` del entorno) sea una de las listadas, y que el comando no cambie de
+cuenta: un `gh auth switch`/`login`, un `gh auth token --user` de otra cuenta o un
+`GH_TOKEN=` armado a mano anulan la excepción. Permitir con la cuenta del operador
+no es permitir switchear a ella.
 
 Cuándo aplica una guarda a un comando:
 - el directorio donde corre queda dentro de `_data/organizations/<org>/`
@@ -35,6 +45,7 @@ esquiva. Un `guardas.json` roto o ausente no frena nada.
 
 import json
 import fnmatch
+import os
 import re
 import shlex
 import subprocess
@@ -77,7 +88,7 @@ def partir(comando: str) -> list[str]:
 def sin_prefijo(orden: str) -> str:
     """La orden sin los `VAR=valor` ni `sudo` del frente."""
     while True:
-        nueva = re.sub(r"^(?:\w+=\S*\s+|sudo\s+)", "", orden)
+        nueva = re.sub(r"^(?:\w+=(?:\"[^\"]*\"|'[^']*'|\S*)\s+|sudo\s+)", "", orden)
         if nueva == orden:
             return orden
         orden = nueva
@@ -135,6 +146,32 @@ def rama_de(directorio: Path) -> str:
         return ""
 
 
+def gh_activo() -> str:
+    """El login de la cuenta activa de gh, sin el GH_TOKEN/GITHUB_TOKEN del entorno; "" si no se sabe."""
+    env = {k: v for k, v in os.environ.items() if k not in ("GH_TOKEN", "GITHUB_TOKEN")}
+    try:
+        r = subprocess.run(["gh", "api", "user", "--jq", ".login"], capture_output=True,
+                           text=True, timeout=10, env=env)
+        return r.stdout.strip() if r.returncode == 0 else ""
+    except Exception:
+        return ""
+
+
+CAMBIO_DE_CUENTA_RE = re.compile(r"\bgh\s+auth\s+(?:switch|login)\b")
+TOKEN_DE_RE = re.compile(r"\bgh\s+auth\s+token\b[^;&|\n]*?--user[=\s]+['\"]?([\w-]+)")
+TOKEN_A_MANO_RE = re.compile(r"\b(?:GH_TOKEN|GITHUB_TOKEN)=(?!['\"]?\$\(\s*gh\s+auth\s+token\b)")
+
+
+def con_cuenta_permitida(comando: str, permitidas: list[str]) -> bool:
+    """La cuenta activa está entre las permitidas y el comando no la cambia ni la suplanta."""
+    permitidas_l = {p.lower() for p in permitidas}
+    if CAMBIO_DE_CUENTA_RE.search(comando) or TOKEN_A_MANO_RE.search(comando):
+        return False
+    if any(m.group(1).lower() not in permitidas_l for m in TOKEN_DE_RE.finditer(comando)):
+        return False
+    return gh_activo().lower() in permitidas_l
+
+
 def evaluar(comando: str, cwd: Path, orgs_dir: Path) -> str | None:
     """El motivo del bloqueo si alguna guarda de alguna org frena el comando; si no, None."""
     if not orgs_dir.is_dir():
@@ -169,6 +206,9 @@ def evaluar(comando: str, cwd: Path, orgs_dir: Path) -> str | None:
                     continue
                 salvo = regla.get("salvo_rama") or []
                 if salvo and any(fnmatch.fnmatchcase(rama_de(actual), p) for p in salvo):
+                    continue
+                cuentas = regla.get("salvo_gh_activo") or []
+                if cuentas and con_cuenta_permitida(comando, cuentas):
                     continue
                 return (f"Guarda de {org} «{regla.get('id', '?')}»: "
                         f"{regla.get('motivo', 'comando prohibido contra prod')}")

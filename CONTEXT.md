@@ -21,8 +21,12 @@ Una persona que opera una instancia de AWI, identificada por su ID numérico de 
 _Evitar_: cuenta, login.
 
 **Current User**:
-El AWI User cuya área de trabajo está activa en esta instancia, registrado en `_data/users/current-user.json`.
+El AWI User cuya área de trabajo está activa en esta instancia, registrado en `_data/users/current-user.json`. Es la cuenta activa de `gh` en la máquina: el SessionStart lo alinea con ella al abrir cada sesión. Es el perfil con el que **arranca** una sesión nueva; una sesión ya abierta trabaja con su Perfil de Sesión.
 _Evitar_: usuario logueado, cuenta activa.
+
+**Perfil de Sesión**:
+El AWI User al que quedó asociada una sesión de Claude Code: el Current User de cuando arrancó. Lo conserva aunque el Current User cambie, y con él resuelve `<user-root>`, el repo del operador y sus orgs. Vive en `_data/sesiones/<session_id>.json` (`sesion_perfil.py`, [ADR 0031](docs/adr/0031-la-sesion-conserva-su-perfil.md)).
+_Evitar_: usuario de la sesión, login de la sesión.
 
 **GitHub Auth State**:
 La cuenta autenticada en la CLI de GitHub (`gh auth status`). AWI la trata como la fuente de verdad de la identidad.
@@ -73,7 +77,7 @@ Cambiar en `user-submodules.json` si un repo se materializa o no. Desactivar no 
 _Evitar_: deinit, unlink, remover.
 
 **User Switch**:
-Cambiar el Current User, disparado por `gh auth switch`. Actualiza `current-user.json` y vuelve a materializar según los manifiestos del nuevo operador.
+Cambiar el Current User, disparado por `gh auth switch` (lo hace `/awi:user cambiar`, sólo a pedido del operador). Actualiza `current-user.json` y vuelve a materializar según los manifiestos del nuevo operador. No cambia el Perfil de Sesión de las sesiones abiertas; `/awi:user cambiar` sí reasocia la sesión donde corre.
 _Evitar_: cambio de login, swap de cuenta.
 
 **Ciclo de contexto**:
@@ -213,6 +217,7 @@ _Evitar_: scanner, linter de seguridad.
 ## Relaciones
 
 - Un **Current User** se resuelve del **GitHub Auth State** vía `current-user.json`.
+- Una sesión toma su **Perfil de Sesión** del **Current User** al arrancar, y un **User Switch** posterior no lo cambia.
 - **user-submodules.json** declara qué se **materializa**; **codebases.json** declara de qué está hecha una org. `manifest.plan()` los combina.
 - Un **Org Workspace** y un **System Repo** son ambos entradas de **user-submodules.json**, y se diferencian por su `type` y su `path`.
 - Un **Codebase** se declara en el **codebases.json** de su org y se activa por operador en su **user-submodules.json**: hacen falta los dos.

@@ -40,6 +40,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from paths import CURRENT_USER, USERS_DIR
+from sesion_perfil import perfil_de_sesion
 
 CURRENT_USER_FILE = CURRENT_USER
 VALID_OUTCOMES = {"completed", "skipped", "errored", "invoked"}
@@ -48,7 +49,10 @@ ARCHIVO = "command-log.jsonl"
 
 
 def resolve_github_id() -> str:
-    """Read github-id from current-user.json."""
+    """El github-id del perfil de esta sesión, o el de current-user.json."""
+    propio = perfil_de_sesion()
+    if propio and propio.get("github-id"):
+        return str(propio["github-id"])
     if not CURRENT_USER_FILE.exists():
         raise FileNotFoundError(
             f"current-user.json not found at {CURRENT_USER_FILE}. Run /awi:user entrar first."

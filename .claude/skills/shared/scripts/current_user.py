@@ -12,10 +12,18 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from paths import USERS_DIR
+from sesion_perfil import perfil_de_sesion
 
 
 def resolve_github_id() -> str:
-    """Return github-id string, auto-creating current-user.json if missing."""
+    """Return github-id string, auto-creating current-user.json if missing.
+
+    A session associated to an AWI profile (`sesion_perfil.py`) keeps it even if
+    current-user.json changed under it.
+    """
+    propio = perfil_de_sesion()
+    if propio and propio.get("github-id"):
+        return str(propio["github-id"])
     current_user_file = USERS_DIR / "current-user.json"
 
     if current_user_file.exists():
