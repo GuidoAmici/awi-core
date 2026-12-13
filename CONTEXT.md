@@ -21,7 +21,7 @@ Una persona que opera una instancia de AWI, identificada por su ID numérico de 
 _Evitar_: cuenta, login.
 
 **Current User**:
-El AWI User cuya área de trabajo está activa en esta instancia, registrado en `_data/users/current-user.json`. Es el perfil con el que **arranca** una sesión nueva; una sesión ya abierta trabaja con su Perfil de Sesión.
+El AWI User cuya área de trabajo está activa en esta instancia, registrado en `_data/users/current-user.json`. Es la cuenta activa de `gh` en la máquina: el SessionStart lo alinea con ella al abrir cada sesión. Es el perfil con el que **arranca** una sesión nueva; una sesión ya abierta trabaja con su Perfil de Sesión.
 _Evitar_: usuario logueado, cuenta activa.
 
 **Perfil de Sesión**:
@@ -77,7 +77,7 @@ Cambiar en `user-submodules.json` si un repo se materializa o no. Desactivar no 
 _Evitar_: deinit, unlink, remover.
 
 **User Switch**:
-Cambiar el Current User, disparado por `gh auth switch`. Actualiza `current-user.json` y vuelve a materializar según los manifiestos del nuevo operador. No cambia el Perfil de Sesión de las sesiones abiertas; `/awi:user cambiar` sí reasocia la sesión donde corre.
+Cambiar el Current User, disparado por `gh auth switch` (lo hace `/awi:user cambiar`, sólo a pedido del operador). Actualiza `current-user.json` y vuelve a materializar según los manifiestos del nuevo operador. No cambia el Perfil de Sesión de las sesiones abiertas; `/awi:user cambiar` sí reasocia la sesión donde corre.
 _Evitar_: cambio de login, swap de cuenta.
 
 **Ciclo de contexto**:

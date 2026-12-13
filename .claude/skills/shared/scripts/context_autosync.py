@@ -44,6 +44,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import context_sync as cs
 import sesion_perfil as sp
+import usuario_gh
 import barridos
 import plugin_autoupdate
 from paths import AWI_ROOT
@@ -233,12 +234,14 @@ def main(argv: list[str]) -> int:
     try:
         sesion = sesion_del_hook()
         if modo == "start":
-            # Antes que nada: el ciclo de abajo publica con el perfil de la sesión.
+            # Antes que nada: el usuario de AWI es la cuenta activa de gh, y la sesión
+            # nueva toma ese perfil. Una sesión que retoma conserva el suyo (ADR 0031).
+            alineado = usuario_gh.alinear()
             if sesion:
                 sp.asociar(sesion)
             plugin_autoupdate.lanzar()    # desacoplado: vuelve enseguida
             barridos.lanzar()             # ídem: Supabase huérfano y worktrees viejos
-            texto = "\n".join(t for t in (sp.texto_de_contexto(), correr("start")) if t)
+            texto = "\n".join(t for t in (alineado, sp.texto_de_contexto(), correr("start")) if t)
             if texto:
                 print(texto)              # SessionStart: entra al contexto
         elif modo == "precompact":
