@@ -26,4 +26,4 @@ Those personas are written against **a stack that is not ours**. `engineering-se
 
 Treat the persona as *role, seniority and judgement*; treat the stack as *something only the brief knows*.
 
-See [awi-core#77](https://github.com/GuidoAmici/awi-core/issues/77) for the open discussion on making the roster stack-agnostic.
+See [awi-core#163](https://github.com/GuidoAmici/awi-core/issues/163) for the open discussion on making the roster stack-agnostic.
