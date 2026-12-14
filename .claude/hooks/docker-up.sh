@@ -1,8 +1,9 @@
 #!/bin/bash
-# Levanta Docker Desktop desde WSL2 y deja la integración WSL prendida.
+# Levanta Docker en WSL2: el Docker Engine nativo de la distro si está instalado
+# (servicio docker de systemd), y si no, Docker Desktop con la integración WSL.
 # Usage: bash .claude/hooks/docker-up.sh [status] [--timeout N] [--no-wsl-fix]
 #
-# En esta máquina Docker Desktop corre en Windows y WSL2 le habla de dos formas
+# Con Docker Desktop, que corre en Windows, WSL2 le habla de dos formas
 # muy distintas, que conviene no confundir:
 #
 #   integración WSL   un cliente docker LINUX dentro de la distro, hablándole al
@@ -36,6 +37,40 @@ while [[ $# -gt 0 ]]; do
     *) shift ;;
   esac
 done
+
+# Docker Engine nativo en la distro (paquetes docker.io o docker-ce): el daemon
+# es un servicio de systemd que arranca con WSL, sin Docker Desktop. Va antes que
+# todo lo de Desktop: si el engine está caído, abrir Docker Desktop y prenderle
+# la integración desharía la instalación nativa.
+if systemctl cat docker.service &>/dev/null; then
+  activo() { [[ "$(systemctl is-active docker 2>/dev/null)" == "active" ]]; }
+  responde() { docker ps -q &>/dev/null; }
+  sin_permiso() {
+    echo "Docker Engine está prendido pero $(id -un) no puede usar /var/run/docker.sock." >&2
+    echo "  Falta el grupo docker: «sudo usermod -aG docker $(id -un)» y abrir una terminal nueva." >&2
+  }
+  if responde; then echo "Docker Engine (nativo) corriendo."; exit 0; fi
+  if activo; then sin_permiso; exit 1; fi
+  if [[ "$MODO" == "status" ]]; then
+    echo "Docker Engine (nativo) está caído ($(systemctl is-active docker 2>/dev/null))."
+    exit 1
+  fi
+  echo "Docker Engine (nativo) está caído. Levantándolo…"
+  if ! sudo -n systemctl start docker 2>/dev/null; then
+    echo "Levantarlo pide sudo con contraseña: que el operador corra «sudo systemctl start docker»." >&2
+    exit 1
+  fi
+  INICIO=$SECONDS
+  while (( SECONDS - INICIO < TIMEOUT )); do
+    if responde; then echo "Docker Engine respondiendo tras $(( SECONDS - INICIO )) s."; exit 0; fi
+    activo && ! responde && { sin_permiso; exit 1; }
+    sleep 2
+  done
+  echo "Docker Engine no respondió en ${TIMEOUT} s: «journalctl -u docker -n 50» dice por qué." >&2
+  exit 1
+fi
+
+# --- Docker Desktop -----------------------------------------------------------
 
 SHIM="/mnt/c/Program Files/Docker/Docker/resources/bin/docker.exe"
 DESKTOP_EXE="C:\\Program Files\\Docker\\Docker\\Docker Desktop.exe"
