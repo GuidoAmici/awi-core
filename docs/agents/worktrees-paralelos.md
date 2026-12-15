@@ -29,7 +29,7 @@ python3 .claude/skills/shared/scripts/worktree.py release <codebase>
 python3 .claude/skills/shared/scripts/worktree.py sweep [--dry-run]   # borra los de PRs cerrados
 ```
 
-`provision` crea el worktree, symlinkea los archivos ignorados que la app necesita (`.env.local` y hermanos), le asigna un puerto libre en `.worktree-port` y avisa si el repo trae stack de base de datos.
+`provision` crea el worktree, symlinkea los archivos ignorados que la app necesita (`.env.local` y hermanos), le asigna un puerto libre en `.worktree-port` y avisa si el repo trae stack de base de datos. También agrega `/.claude/worktrees/` al `.git/info/exclude` del checkout principal, salvo que el repo ya lo ignore. Sin eso, el worktree aparece como archivo sin commitear en el principal y un `git add -A` lo agrega como repo embebido. Va a `info/exclude` y no al `.gitignore` porque es una decisión de esta máquina y no le pide un commit a cada codebase.
 
 ### Un worktree terminado se borra
 
