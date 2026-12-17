@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import subprocess
 import sys
@@ -18,7 +17,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 
-from paths import ORGANIZATIONS_DIR, REPORTES_SUBDIR
+from paths import AWI_ROOT, ORGANIZATIONS_RELDIR, REPORTES_SUBDIR
 
 TZ = ZoneInfo("America/Argentina/Buenos_Aires")
 
@@ -75,25 +74,44 @@ _PR_RE = (re.compile(r"Merge pull request #(\d+)"), re.compile(r"\(#(\d+)\)$"))
 _MIG_RE = re.compile(r"^A\tsupabase/migrations/([^/\t]+\.sql)$")
 
 
+_PREFIJO_MERGE = re.compile(r"^Merge pull request #\d+ from \S+\s*")
+_RELEASE_PLEASE = re.compile(r"release-please--branches--")
+
+
+def _titulo(asunto: str, cuerpo: str) -> str:
+    """Título del PR sin exponer el login: primera línea del cuerpo, o el asunto sin prefijo."""
+    for l in cuerpo.splitlines():
+        if l.strip():
+            return l.strip()
+    return _PREFIJO_MERGE.sub("", asunto).strip() or asunto
+
+
 def parsear_log(repo: str, owner: str, salida: str) -> list[Cambio]:
     cambios = []
     for bloque in salida.split("\x1e"):
         if not bloque.strip():
             continue
-        lineas = bloque.split("\n")
-        partes = lineas[0].split("\x1f")
+        if "\x1d" in bloque:
+            cabecera, resto = bloque.split("\x1d", 1)
+        else:
+            cabecera, _, resto = bloque.partition("\n")
+        partes = cabecera.split("\x1f")
         if len(partes) < 3:
             continue
         sha, iso, asunto = partes[0], partes[1], partes[2]
+        cuerpo = partes[3] if len(partes) > 3 else ""
+        if _RELEASE_PLEASE.search(asunto):
+            continue
         pr = None
         for rx in _PR_RE:
             m = rx.search(asunto)
             if m:
                 pr = int(m.group(1))
                 break
-        migs = [m.group(1) for l in lineas[1:] if (m := _MIG_RE.match(l))]
+        migs = [m.group(1) for l in resto.split("\n") if (m := _MIG_RE.match(l))]
         url = f"https://github.com/{owner}/{repo}/pull/{pr}" if pr else None
-        cambios.append(Cambio(repo, sha, datetime.fromisoformat(iso), asunto, pr, url, [], migs))
+        cambios.append(Cambio(repo, sha, datetime.fromisoformat(iso),
+                              _titulo(asunto, cuerpo), pr, url, [], migs))
     return cambios
 
 
@@ -117,7 +135,7 @@ def cambios_en_rama(repo_dir: Path, repo: str, owner: str, rama: str,
     until = datetime.combine(hasta + timedelta(days=1), time(23, 59, 59), TZ).isoformat()
     r = run(["git", "-C", str(repo_dir), "log", "--first-parent", f"origin/{rama}",
              f"--since={since}", f"--until={until}",
-             "--format=%x1e%H%x1f%cI%x1f%s", "--name-status", "--", "."],
+             "--format=%x1e%H%x1f%cI%x1f%s%x1f%b%x1d", "--name-status", "--", "."],
             capture_output=True, text=True)
     if r.returncode != 0:
         return []
@@ -170,7 +188,6 @@ def vacio(d: Datos) -> bool:
 SECCIONES = ["Qué llegó a prod", "Qué llegó a test", "Migraciones aplicadas en prod",
              "Cambios de flags", "Incidentes", "Decisiones del período",
              "Plan del período siguiente"]
-PLAN = "## Plan del período siguiente"
 
 
 def _item(c: Cambio) -> list[str]:
@@ -217,18 +234,38 @@ def render(p: Periodo, d: Datos, autor: str, generado: datetime) -> str:
     return "\n".join(lineas) + "\n"
 
 
-def _cuerpo_plan(texto: str) -> str | None:
-    if PLAN not in texto:
-        return None
-    return texto.split(PLAN, 1)[1]
+def _seccion_de(texto: str, titulo: str) -> str | None:
+    """Cuerpo de `## titulo` hasta el siguiente `## ` (o el final)."""
+    m = re.search(rf"^## {re.escape(titulo)}\n(.*?)(?=^## |\Z)", texto, re.S | re.M)
+    return m.group(1) if m else None
 
 
-def escribir(ruta: Path, contenido: str) -> bool:
+def _reemplazar_seccion(texto: str, titulo: str, cuerpo: str) -> str:
+    return re.sub(rf"(^## {re.escape(titulo)}\n)(.*?)(?=^## |\Z)",
+                  lambda m: m.group(1) + cuerpo, texto, count=1, flags=re.S | re.M)
+
+
+def _sin_generado(texto: str) -> str:
+    return re.sub(r"^generado: .*\n", "", texto, flags=re.M)
+
+
+_CONSERVADAS_SIN_EXTRA = ("Cambios de flags", "Incidentes")
+
+
+def escribir(ruta: Path, contenido: str, conservar_extra: bool = False) -> bool:
+    """Escribe el reporte. Conserva siempre el Plan escrito a mano; con
+    `conservar_extra`, también flags e incidentes (y su contador) del archivo previo."""
     if ruta.exists():
-        previo = _cuerpo_plan(ruta.read_text())
-        if previo is not None and PLAN in contenido:
-            contenido = contenido.split(PLAN, 1)[0] + PLAN + previo
-        if ruta.read_text() == contenido:
+        previo = ruta.read_text()
+        for t in ("Plan del período siguiente",) + (_CONSERVADAS_SIN_EXTRA if conservar_extra else ()):
+            cuerpo = _seccion_de(previo, t)
+            if cuerpo is not None and _seccion_de(contenido, t) is not None:
+                contenido = _reemplazar_seccion(contenido, t, cuerpo)
+        if conservar_extra:
+            m = re.search(r"^flags: .*$", previo, re.M)
+            if m:
+                contenido = re.sub(r"^flags: .*$", m.group(0), contenido, count=1, flags=re.M)
+        if _sin_generado(previo) == _sin_generado(contenido):
             return False
     ruta.parent.mkdir(parents=True, exist_ok=True)
     ruta.write_text(contenido)
@@ -343,20 +380,21 @@ def _autor(run=subprocess.run) -> str:
     return r.stdout.strip() if r.returncode == 0 and r.stdout.strip() else "desconocido"
 
 
-def _emitir(org_dir: Path, raiz: Path, p: Periodo, contenido: str | None) -> None:
+def _emitir(org_dir: Path, raiz: Path, p: Periodo, contenido: str | None,
+            conservar_extra: bool = False) -> None:
     if contenido is None:
         return
     ruta = raiz / p.ruta_rel
-    if escribir(ruta, contenido):
+    if escribir(ruta, contenido, conservar_extra):
         print(f"escrito {ruta.relative_to(org_dir)}")
 
 
-def _generar_dia(org_dir, raiz, dia, extra, autor):
+def _generar_dia(org_dir, raiz, dia, extra, autor, conservar_extra=False):
     d = datos_del_dia(org_dir, dia, extra)
     if vacio(d):
         return
     p = periodo_de(dia, "dia")
-    _emitir(org_dir, raiz, p, render(p, d, autor, datetime.now(TZ)))
+    _emitir(org_dir, raiz, p, render(p, d, autor, datetime.now(TZ)), conservar_extra)
 
 
 def main(argv: list[str]) -> int:
@@ -371,15 +409,36 @@ def main(argv: list[str]) -> int:
     r = sub.add_parser("retroactivo")
     r.add_argument("--org", required=True); r.add_argument("--desde", required=True)
     r.add_argument("--hasta", required=True)
+    for sp in (g, a, r):
+        sp.add_argument("--raiz", help="raíz de AWI (por defecto, la de esta instalación)")
     args = ap.parse_args(argv)
 
-    org_dir = ORGANIZATIONS_DIR / args.org
+    raiz_awi = Path(args.raiz) if args.raiz else AWI_ROOT
+    if not (raiz_awi / ORGANIZATIONS_RELDIR).is_dir():
+        print(f"error: --raiz {raiz_awi} no tiene {ORGANIZATIONS_RELDIR}", file=sys.stderr)
+        return 2
+    org_dir = raiz_awi / ORGANIZATIONS_RELDIR / args.org
+    if not org_dir.is_dir():
+        print(f"error: la org {args.org} no existe en {raiz_awi / ORGANIZATIONS_RELDIR}", file=sys.stderr)
+        return 2
     raiz = org_dir / REPORTES_SUBDIR
     autor = _autor()
 
     if args.cmd == "generar":
-        extra = json.loads(Path(args.extra).read_text()) if args.extra else {}
-        _generar_dia(org_dir, raiz, date.fromisoformat(args.fecha), extra, autor)
+        extra = {}
+        if args.extra:
+            try:
+                extra = json.loads(Path(args.extra).read_text())
+            except OSError as e:
+                print(f"error: no se pudo leer --extra {args.extra}: {e.strerror}", file=sys.stderr)
+                return 2
+            except ValueError as e:
+                print(f"error: --extra {args.extra} no es JSON válido: {e}", file=sys.stderr)
+                return 2
+            if not isinstance(extra, dict):
+                print(f"error: --extra {args.extra} debe ser un objeto JSON", file=sys.stderr)
+                return 2
+        _generar_dia(org_dir, raiz, date.fromisoformat(args.fecha), extra, autor, not args.extra)
     elif args.cmd == "agregar":
         p = periodo_de(date.fromisoformat(args.fecha), args.periodo)
         _emitir(org_dir, raiz, p, agregar(raiz, p, autor))
@@ -387,7 +446,7 @@ def main(argv: list[str]) -> int:
         desde, hasta = date.fromisoformat(args.desde), date.fromisoformat(args.hasta)
         dia = desde
         while dia <= hasta:
-            _generar_dia(org_dir, raiz, dia, {}, autor)
+            _generar_dia(org_dir, raiz, dia, {}, autor, True)
             dia += timedelta(days=1)
         # Agregados que el rango completa (o toca): cada período cuyo fin cae en el rango.
         for tipo in ("sprint", "trimestre", "anio"):

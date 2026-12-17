@@ -33,15 +33,15 @@ def test_dias_de_un_sprint():
     assert len(reportes.dias_de(reportes.periodo_de(date(2026, 12, 17), "sprint"))) == 7
 
 
-LOG = ("\x1eaaa111\x1f2026-12-17T02:30:00+00:00\x1fMerge pull request #1033 from o/fix/85\n"
-       "A\tsupabase/migrations/20261217190000_avatars.sql\nM\tsrc/x.ts\n"
-       "\x1ebbb222\x1f2026-12-17T15:00:00-03:00\x1ffeat(x): algo sin PR\n")
+LOG = ("\x1eaaa111\x1f2026-12-17T02:30:00+00:00\x1fMerge pull request #1 from u/fix/x\x1ffix: el título\n\x1d\n"
+       "A\tsupabase/migrations/20260101000000_x.sql\nM\tsrc/x.ts\n"
+       "\x1ebbb222\x1f2026-12-17T15:00:00-03:00\x1ffeat(x): algo sin PR\x1f\x1d\n")
 
 
 def test_parsear_log_saca_pr_url_y_migraciones():
     cs = reportes.parsear_log("r", "o", LOG)
-    assert cs[0].pr == 1033 and cs[0].url == "https://github.com/o/r/pull/1033"
-    assert cs[0].migraciones == ["20261217190000_avatars.sql"]
+    assert cs[0].pr == 1 and cs[0].url == "https://github.com/o/r/pull/1"
+    assert cs[0].migraciones == ["20260101000000_x.sql"]
     assert cs[1].pr is None and cs[1].asunto == "feat(x): algo sin PR"
 
 
@@ -69,11 +69,11 @@ def test_rama_prod_prefiere_prod_luego_main():
     assert reportes.rama_prod(Path("."), run=fake(set())) is None
 
 
-ESTADO = "## Decisiones de Guido\n- **17/12 — 569:** diseño aprobado.\n- **16/12 — 551:** la segunda.\n## Otra\n- **17/12 — no:** fuera de sección\n"
+ESTADO = "## Decisiones de Guido\n- **17/12 — 1:** x\n- **16/12 — 2:** y\n## Otra\n- **17/12 — no:** fuera de sección\n"
 
 
 def test_decisiones_del_dia():
-    assert reportes.decisiones_en(ESTADO, date(2026, 12, 17), date(2026, 12, 17)) == ["**17/12 — 569:** diseño aprobado."]
+    assert reportes.decisiones_en(ESTADO, date(2026, 12, 17), date(2026, 12, 17)) == ["**17/12 — 1:** x"]
 
 
 def test_decisiones_de_un_rango():
@@ -88,7 +88,7 @@ def test_decisiones_en_rango_que_cruza_el_anio():
 def test_render_tiene_las_siete_secciones_en_orden():
     p = reportes.periodo_de(date(2026, 12, 17), "dia")
     c = reportes.Cambio("r", "s", datetime(2026, 12, 17, 12, tzinfo=reportes.TZ), "feat: x", 5, "https://github.com/o/r/pull/5", [(7, "https://github.com/o/r/issues/7")], ["m.sql"])
-    txt = reportes.render(p, reportes.Datos([c], [], [], [], []), "GuidoAmici", datetime(2026, 12, 18, 6, tzinfo=reportes.TZ))
+    txt = reportes.render(p, reportes.Datos([c], [], [], [], []), "u", datetime(2026, 12, 18, 6, tzinfo=reportes.TZ))
     heads = [l for l in txt.splitlines() if l.startswith("## ")]
     assert heads == ["## Qué llegó a prod", "## Qué llegó a test", "## Migraciones aplicadas en prod", "## Cambios de flags", "## Incidentes", "## Decisiones del período", "## Plan del período siguiente"]
     assert "- [r#5](https://github.com/o/r/pull/5) feat: x" in txt and "  - Cierra [r#7](https://github.com/o/r/issues/7)" in txt
@@ -138,25 +138,23 @@ def test_repo_sin_prod_ni_main_se_saltea(tmp_path, capsys):
 
 
 def test_dia_sin_fuentes_no_escribe(tmp_path, monkeypatch):
-    org = tmp_path / "org"
-    org.mkdir()
+    org = tmp_path / "_data/organizations/org"
+    org.mkdir(parents=True)
     (org / "codebases.json").write_text("{}")
     (org / "agenda").mkdir()
     (org / "agenda/estado.md").write_text("")
-    monkeypatch.setattr(reportes, "ORGANIZATIONS_DIR", tmp_path)
     monkeypatch.setattr(reportes, "_autor", lambda *a, **k: "x")
-    assert reportes.main(["generar", "--org", "org", "--fecha", "2026-12-17"]) == 0
+    assert reportes.main(["generar", "--org", "org", "--fecha", "2026-12-17", "--raiz", str(tmp_path)]) == 0
     assert not (org / "agenda/reportes/diarios/2026/2026-12-17.md").exists()
 
 
 def test_dia_con_decision_escribe_y_retroactivo_agrega(tmp_path, monkeypatch, capsys):
-    org = tmp_path / "org"
+    org = tmp_path / "_data/organizations/org"
     (org / "agenda").mkdir(parents=True)
     (org / "codebases.json").write_text("{}")
-    (org / "agenda/estado.md").write_text("## Decisiones de Guido\n- **15/12 — 1:** algo\n")
-    monkeypatch.setattr(reportes, "ORGANIZATIONS_DIR", tmp_path)
+    (org / "agenda/estado.md").write_text("## Decisiones de Guido\n- **15/12 — 1:** x\n")
     monkeypatch.setattr(reportes, "_autor", lambda *a, **k: "x")
-    assert reportes.main(["retroactivo", "--org", "org", "--desde", "2026-12-14", "--hasta", "2026-12-20"]) == 0
+    assert reportes.main(["retroactivo", "--org", "org", "--desde", "2026-12-14", "--hasta", "2026-12-20", "--raiz", str(tmp_path)]) == 0
     out = capsys.readouterr().out
     assert "escrito agenda/reportes/diarios/2026/2026-12-15.md" in out or "escrito diarios/2026/2026-12-15.md" in out
     assert (org / "agenda/reportes/sprints/2026-W51.md").exists()
@@ -169,3 +167,70 @@ def test_issues_cerrados_falla_devuelve_vacio():
 def test_issues_cerrados_parsea():
     out = '{"closingIssuesReferences":[{"number":7,"url":"https://github.com/o/r/issues/7"}]}'
     assert reportes.issues_cerrados("o", "r", 1, run=lambda *a, **k: subprocess.CompletedProcess(a, 0, out, "")) == [(7, "https://github.com/o/r/issues/7")]
+
+
+def test_parsear_log_titulo_sale_del_cuerpo_y_no_expone_login():
+    cs = reportes.parsear_log("r", "o", LOG)
+    assert cs[0].asunto == "fix: el título" and "u/fix" not in cs[0].asunto
+
+
+def test_parsear_log_sin_cuerpo_usa_el_asunto_sin_prefijo():
+    log = "\x1eddd\x1f2026-12-17T10:00:00-03:00\x1fMerge pull request #3 from u/rama x\x1f\x1d\n"
+    cs = reportes.parsear_log("r", "o", log)
+    assert cs[0].pr == 3 and "u/rama" not in cs[0].asunto and "from" not in cs[0].asunto
+
+
+def test_parsear_log_excluye_release_please():
+    log = ("\x1eeee\x1f2026-12-17T10:00:00-03:00\x1fMerge pull request #4 from u/release-please--branches--prod\x1fchore: release 1.0\x1d\n"
+           "\x1efff\x1f2026-12-17T11:00:00-03:00\x1fMerge pull request #5 from u/x\x1ffix: y\x1d\n")
+    assert [c.pr for c in reportes.parsear_log("r", "o", log)] == [5]
+
+
+def _reporte(generado, flags="1", cuerpo_flags="- f: a → b (x)", plan="Nada."):
+    return (f"---\ngenerado: {generado}\nflags: {flags}\n---\n## Qué llegó a prod\nNada.\n"
+            f"## Cambios de flags\n{cuerpo_flags}\n## Incidentes\nNada.\n## Plan del período siguiente\n{plan}\n")
+
+
+def test_escribir_conserva_flags_si_no_hay_extra(tmp_path):
+    ruta = tmp_path / "d.md"
+    ruta.write_text(_reporte("t0"))
+    assert reportes.escribir(ruta, _reporte("t1", "0", "Nada."), conservar_extra=True) is False
+    assert "- f: a → b (x)" in ruta.read_text() and "flags: 1" in ruta.read_text()
+
+
+def test_escribir_sin_conservar_extra_pisa_flags(tmp_path):
+    ruta = tmp_path / "d.md"
+    ruta.write_text(_reporte("t0"))
+    assert reportes.escribir(ruta, _reporte("t1", "0", "Nada."), conservar_extra=False) is True
+    assert "flags: 0" in ruta.read_text()
+
+
+def test_escribir_no_reescribe_si_solo_cambia_generado(tmp_path):
+    ruta = tmp_path / "d.md"
+    ruta.write_text(_reporte("t0"))
+    assert reportes.escribir(ruta, _reporte("t1")) is False
+    assert "generado: t0" in ruta.read_text()
+
+
+def _org(tmp_path):
+    org = tmp_path / "_data/organizations/org"
+    (org / "agenda").mkdir(parents=True)
+    (org / "codebases.json").write_text("{}")
+    (org / "agenda/estado.md").write_text("## Decisiones de Guido\n- **17/12 — 1:** x\n")
+    return org
+
+
+def test_raiz_invalida_corta_con_error(tmp_path, capsys):
+    assert reportes.main(["generar", "--org", "o", "--fecha", "2026-12-17", "--raiz", str(tmp_path / "nada")]) == 2
+    assert "--raiz" in capsys.readouterr().err
+
+
+def test_extra_inexistente_o_invalido_da_error_claro(tmp_path, capsys, monkeypatch):
+    _org(tmp_path)
+    monkeypatch.setattr(reportes, "_autor", lambda *a, **k: "x")
+    base = ["generar", "--org", "org", "--fecha", "2026-12-17", "--raiz", str(tmp_path)]
+    assert reportes.main(base + ["--extra", str(tmp_path / "no.json")]) == 2
+    mal = tmp_path / "mal.json"
+    mal.write_text("{no")
+    assert reportes.main(base + ["--extra", str(mal)]) == 2
+    assert capsys.readouterr().err.count("error:") == 2

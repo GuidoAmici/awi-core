@@ -8,13 +8,11 @@ Two layers:
   *_DIR     — absolute Path, used by operational scripts on the live AWI instance
 """
 
-import os
 from pathlib import Path
 
 # ── AWI root ──────────────────────────────────────────────────────────────────
-# AWI_ROOT_OVERRIDE lets a worktree run a script against the real instance (which holds _data/).
-# Otherwise resolves from this file's location: shared/scripts/ → shared/ → skills/ → .claude/ → root
-AWI_ROOT = Path(os.environ.get("AWI_ROOT_OVERRIDE") or Path(__file__).resolve().parents[4])
+# Resolves from this file's location: shared/scripts/ → shared/ → skills/ → .claude/ → root
+AWI_ROOT = Path(__file__).resolve().parents[4]
 
 # ── Relative dir strings (for scaffolding) ────────────────────────────────────
 USERS_RELDIR                  = "_data/users"
