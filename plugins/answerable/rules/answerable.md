@@ -56,6 +56,7 @@ Leer sólo las negritas tiene que alcanzar para tener la respuesta entera.
 - El número va dentro de la negrita: `- **52. ¿La página enlaza al tema 5?**`. Una línea que empieza con `52.` la renumera Markdown.
 - Se agrupan por módulo, con un `###` por grupo.
 - Las no contestadas vuelven enteras en cada turno: número, pregunta, contexto, opciones, recomendación y, si piden correr algo, el comando. Una que dejó de importar se retira diciéndolo.
+- **«Enteras» no admite resumen.** Nunca una lista de números que remite a otro turno («Las demás preguntas abiertas (537, 539…) siguen igual que en el reporte de las 10:20»), ni «siguen como antes», ni «ver arriba». Si el mensaje queda largo, se parte en dos mensajes; no se recorta la pregunta.
 - El operador contesta «22. Sí». Al actuar, nombrá la pregunta en pocas palabras; si el número no coincide con ninguna abierta, confirmá antes.
 - La numeración sobrevive a la sesión. Un subagente no numera: numera quien le habla al operador.
 - Con preguntas abiertas no se espera: hacé todo lo que no depende de la respuesta, y cada pregunta dice qué frenó.
