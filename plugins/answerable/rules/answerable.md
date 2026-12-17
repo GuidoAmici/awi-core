@@ -56,6 +56,7 @@ Leer sólo las negritas tiene que alcanzar para tener la respuesta entera.
 - El número va dentro de la negrita: `- **52. ¿La página enlaza al tema 5?**`. Una línea que empieza con `52.` la renumera Markdown.
 - Se agrupan por módulo, con un `###` por grupo.
 - Las no contestadas vuelven enteras en cada turno: número, pregunta, contexto, opciones, recomendación y, si piden correr algo, el comando. Una que dejó de importar se retira diciéndolo.
+- **«Enteras» no admite resumen.** Nunca una lista de números que remite a otro turno («Las demás preguntas abiertas (537, 539…) siguen igual que en el reporte de las 10:20»), ni «siguen como antes», ni «ver arriba». Si el mensaje queda largo, se parte en dos mensajes; no se recorta la pregunta.
 - El operador contesta «22. Sí». Al actuar, nombrá la pregunta en pocas palabras; si el número no coincide con ninguna abierta, confirmá antes.
 - La numeración sobrevive a la sesión. Un subagente no numera: numera quien le habla al operador.
 - Con preguntas abiertas no se espera: hacé todo lo que no depende de la respuesta, y cada pregunta dice qué frenó.
@@ -77,8 +78,8 @@ conversación ni a mensajes de commit.
 ## Ningún identificador viaja desnudo
 
 - Todo identificador opaco que traigas (issue, PR, ADR, BDR, PRD, SHA, corrida de CI, milestone) llega clickeable y con una paráfrasis de una frase de qué plantea, no su título. Si lo escribió el operador, sobra la paráfrasis, no el enlace. Se enlaza la primera vez que aparece.
-- **Issues y PRs en una respuesta los enlaza linkify:** se escriben como referencia sola en texto corrido, nunca entre backticks. `#63` o `PR#63` si viven en el repo del directorio de trabajo (en la raíz de AWI, `awi-core`); `newhaze-webapp#63` en otro repo del mismo dueño; `owner/repo#63` si el dueño es otro.
-- Todo lo demás, y todo texto fuera de la conversación, va como link Markdown con la URL completa: `…/issues/<n>`, `…/pull/<n>`, `…/commit/<sha>`, `…/actions/runs/<id>`. ADR, BDR y outputs, con su ruta relativa al repo. En un cuerpo de GitHub, `owner/repo#63` se enlaza solo y el nombre corto no.
+- **Issues y PRs van como link Markdown con la URL completa, también en una respuesta:** `[newhaze-webapp#63](https://github.com/owner/newhaze-webapp/issues/63)`. Una referencia sola (`#63`, `repo#63`) depende de que linkify la enlace, y en la extensión de VS Code no lo hace: llega como texto plano.
+- Lo mismo vale para todo lo demás, y para todo texto fuera de la conversación: va como link Markdown con la URL completa: `…/issues/<n>`, `…/pull/<n>`, `…/commit/<sha>`, `…/actions/runs/<id>`. ADR, BDR y outputs, con su ruta relativa al repo. En un cuerpo de GitHub, `owner/repo#63` se enlaza solo y el nombre corto no.
 - Leé antes de mencionar: `gh issue view` para uno, `gh issue list --json number,title,body` para varios. Traé sólo los que están en juego y decí cuántos dejaste afuera.
 - Los mensajes de commit quedan fuera de esta regla.
 
