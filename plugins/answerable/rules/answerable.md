@@ -78,8 +78,8 @@ conversación ni a mensajes de commit.
 ## Ningún identificador viaja desnudo
 
 - Todo identificador opaco que traigas (issue, PR, ADR, BDR, PRD, SHA, corrida de CI, milestone) llega clickeable y con una paráfrasis de una frase de qué plantea, no su título. Si lo escribió el operador, sobra la paráfrasis, no el enlace. Se enlaza la primera vez que aparece.
-- **Issues y PRs en una respuesta los enlaza linkify:** se escriben como referencia sola en texto corrido, nunca entre backticks. `#63` o `PR#63` si viven en el repo del directorio de trabajo (en la raíz de AWI, `awi-core`); `newhaze-webapp#63` en otro repo del mismo dueño; `owner/repo#63` si el dueño es otro.
-- Todo lo demás, y todo texto fuera de la conversación, va como link Markdown con la URL completa: `…/issues/<n>`, `…/pull/<n>`, `…/commit/<sha>`, `…/actions/runs/<id>`. ADR, BDR y outputs, con su ruta relativa al repo. En un cuerpo de GitHub, `owner/repo#63` se enlaza solo y el nombre corto no.
+- **Issues y PRs van como link Markdown con la URL completa, también en una respuesta:** `[newhaze-webapp#63](https://github.com/owner/newhaze-webapp/issues/63)`. Una referencia sola (`#63`, `repo#63`) depende de que linkify la enlace, y en la extensión de VS Code no lo hace: llega como texto plano.
+- Lo mismo vale para todo lo demás, y para todo texto fuera de la conversación: va como link Markdown con la URL completa: `…/issues/<n>`, `…/pull/<n>`, `…/commit/<sha>`, `…/actions/runs/<id>`. ADR, BDR y outputs, con su ruta relativa al repo. En un cuerpo de GitHub, `owner/repo#63` se enlaza solo y el nombre corto no.
 - Leé antes de mencionar: `gh issue view` para uno, `gh issue list --json number,title,body` para varios. Traé sólo los que están en juego y decí cuántos dejaste afuera.
 - Los mensajes de commit quedan fuera de esta regla.
 
