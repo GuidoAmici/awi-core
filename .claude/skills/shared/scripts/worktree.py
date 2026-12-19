@@ -31,7 +31,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from paths import AWI_ROOT, ORGANIZATIONS_DIR
+from paths import AWI_ROOT, ORGANIZATIONS_DIR, USERS_DIR
 
 # El lease no se versiona: es estado de esta máquina. `.claude/tmp/` ya está en
 # .gitignore por la misma razón.
@@ -84,9 +84,12 @@ def fetch_sin_prompt(cwd: Path) -> None:
 def all_codebases() -> dict[str, Path]:
     """Todos los codebases montados, por nombre. `<org>/<codebase>` desambigua."""
     found: dict[str, Path] = {}
-    if not ORGANIZATIONS_DIR.exists():
-        return found
-    for org in sorted(ORGANIZATIONS_DIR.iterdir()):
+    # Los codebases de una org y los personales de un usuario (`<github-id>/<nombre>`).
+    duenos = []
+    for base in (ORGANIZATIONS_DIR, USERS_DIR):
+        if base.exists():
+            duenos.extend(sorted(p for p in base.iterdir() if p.is_dir()))
+    for org in duenos:
         codebase_dir = org / "codebase"
         if not codebase_dir.is_dir():
             continue
