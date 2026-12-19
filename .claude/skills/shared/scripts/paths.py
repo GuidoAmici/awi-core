@@ -19,6 +19,7 @@ USERS_RELDIR                  = "_data/users"
 USER_PROFILE_INFERENCE_SUBDIR = "agenda/user-profile-inference"  # relative to user root (_data/users/<github-id>/), not AWI root
 USER_SUBMODULES_FILE   = "user-submodules.json"
 ORGANIZATIONS_RELDIR   = "_data/organizations"
+REPORTES_SUBDIR        = "agenda/reportes"  # relative to an org root (_data/organizations/<org>/)
 SESIONES_RELDIR        = "_data/sesiones"   # perfil AWI asociado a cada sesión de Claude Code
 
 SYSTEM_AWI_RELDIR      = "_system/agentic-workflow-integrator"

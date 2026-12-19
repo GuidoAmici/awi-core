@@ -36,6 +36,8 @@ def mounted_submodule_paths() -> list[tuple[str, Path]]:
         # Un codebase personal es código: no se commitea solo al cambiar de cuenta.
         if entry.get("type") == "codebase":
             continue
+        if entry.get("upstream"):
+            continue  # repo de terceros que sólo se trae: no hay nada nuestro que empujar
         path = AWI_ROOT / entry.get("path", "")
         if path.exists() and any(path.iterdir()):
             results.append((name, path))
