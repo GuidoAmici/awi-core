@@ -47,6 +47,9 @@ class Repo:
     #: shared context floats on purpose, because its value is being up to date.
     #: See ADR 0012.
     rev: str | None = None
+    #: Codebase propio del operador, sin organización: vive dentro de su repo de
+    #: usuario (`_data/users/<github-id>/codebase/<name>`) y `parent` es su github-id.
+    personal: bool = False
 
     @property
     def is_codebase(self) -> bool:
@@ -194,6 +197,35 @@ def materialise_target(
     return "cloned", None
 
 
+def excluir_del_repo_del_usuario(awi_root: Path, repo: Repo) -> bool:
+    """Que el repo del usuario no pueda tragarse un codebase personal.
+
+    El clon vive dentro del repo del usuario, que versiona otras cosas en
+    `codebase/`. Sin esto, un `git add -A` ahí lo registraría como repo embebido.
+    La ruta va en `.git/info/exclude`: es local a esta máquina, no ensucia el
+    árbol ni agrega un archivo versionado, y es idempotente. Devuelve True si la
+    dejó escrita (o ya estaba), False si no aplica o el repo del usuario no existe.
+    """
+    if not repo.personal:
+        return False
+    user_root = awi_root / "_data" / "users" / repo.parent
+    try:
+        rel = repo.path.relative_to(user_root).as_posix()
+    except ValueError:
+        return False
+    if not (user_root / ".git").is_dir():
+        return False
+    exclude = user_root / ".git" / "info" / "exclude"
+    linea = f"/{rel}/"
+    actuales = exclude.read_text().splitlines() if exclude.exists() else []
+    if linea not in actuales:
+        exclude.parent.mkdir(parents=True, exist_ok=True)
+        previo = exclude.read_text() if exclude.exists() else ""
+        sep = "" if not previo or previo.endswith("\n") else "\n"
+        exclude.write_text(previo + sep + linea + "\n")
+    return True
+
+
 def _at_rev(path: Path, rev: str) -> bool:
     """True if HEAD resolves to the same commit as `rev`.
 
@@ -261,7 +293,22 @@ def plan(awi_root: Path) -> tuple[list[Repo], list[str]]:
     active = active_entries(raw)
 
     top: list[Repo] = []
+    personales: list[Repo] = []
     for name, entry in active.items():
+        # Un codebase personal es código, no contexto: nunca va con los de primer
+        # nivel (que el autosync publica). Se resuelve aparte, como codebase.
+        if entry_type(entry) == "codebase":
+            personales.append(
+                Repo(
+                    name=name,
+                    url=entry["url"],
+                    branch=entry.get("branch", "main"),
+                    path=awi_root / entry["path"],
+                    parent=github_id,
+                    personal=True,
+                )
+            )
+            continue
         # `rev` sólo aplica a un system-repo, que es una dependencia. Un org
         # workspace es contexto compartido y flota en la punta a propósito:
         # pinearlo sería congelar lo que su valor exige que esté al día.
@@ -309,4 +356,4 @@ def plan(awi_root: Path) -> tuple[list[Repo], list[str]]:
                 f"declared in {name}/{CODEBASES_FILE}"
             )
 
-    return top + codebases, warnings
+    return top + personales + codebases, warnings

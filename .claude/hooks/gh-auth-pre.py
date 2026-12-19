@@ -33,6 +33,9 @@ def mounted_submodule_paths() -> list[tuple[str, Path]]:
     raw = json.loads(submodules_file.read_text())
     results = []
     for name, entry in raw.items():
+        # Un codebase personal es código: no se commitea solo al cambiar de cuenta.
+        if entry.get("type") == "codebase":
+            continue
         path = AWI_ROOT / entry.get("path", "")
         if path.exists() and any(path.iterdir()):
             results.append((name, path))

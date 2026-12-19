@@ -25,4 +25,6 @@ Mostrá la salida tal cual.
 
 **Prender** sólo registra la elección: después corré `/awi:init` para clonarlo. **Apagar** no borra el directorio (nada de acá es un submódulo, ver [ADR 0009](../../../docs/adr/0009-manifiestos-json-en-lugar-de-submodulos.md)): antes de apagar un repo de contexto, publicalo con `context_sync.py push --repo <nombre>`; borrar la carpeta, si hace falta, es decisión del operador.
 
+Un codebase personal (código propio, sin org) se declara con `"type": "codebase"` y `path` bajo `_data/users/<github-id>/codebase/` ([ADR 0032](../../../docs/adr/0032-un-codebase-puede-ser-personal.md)); se prende, se apaga y se lista por su nombre.
+
 Una org o repo de sistema nuevo se agrega a mano en `user-submodules.json`, o con `/awi:org nueva|importar`.

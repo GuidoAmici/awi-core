@@ -50,6 +50,10 @@ _Evitar_: lista de repos, config de la org.
 El repo de una organización, clonado bajo `_data/organizations/<name>/`. Declarado en `user-submodules.json` con `"type": "org-workspace"`. Su issue tracker de GitHub es la fuente de verdad del trabajo con alcance de esa org.
 _Evitar_: entity, client repo, submódulo de org.
 
+**Codebase personal**:
+Repo de código del operador sin organización, clonado bajo `_data/users/<github-id>/codebase/<name>/`. Declarado con `"type": "codebase"`; nunca entra al autosync de contexto. Ver [ADR 0032](docs/adr/0032-un-codebase-puede-ser-personal.md).
+_Evitar_: repo suelto.
+
 **System Repo**:
 Un repo de contenido compartido del framework (por ejemplo, bibliotecas de agentes), clonado bajo `_system/<name>/`. Declarado con `"type": "system-repo"`.
 _Evitar_: workframe, submódulo de framework.

@@ -30,6 +30,7 @@ from paths import AWI_ROOT
 from manifest import (
     Repo,
     active_entries,
+    excluir_del_repo_del_usuario,
     inactive_entries,
     is_mounted,
     load_submodules,
@@ -46,6 +47,8 @@ def run_pass(repos: list[Repo], errors: list[str]) -> int:
         label = repo.name if not repo.is_codebase else f"{repo.parent}/{repo.name}"
         print(f"  → {label}...", end=" ", flush=True)
         status, err = materialise_target(repo.path, repo.url, repo.branch, repo.rev)
+        if status in ("cloned", "present"):
+            excluir_del_repo_del_usuario(AWI_ROOT, repo)
         if status == "cloned":
             print(f"cloned ({repo.rev or repo.branch})")
             cloned += 1
